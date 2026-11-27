@@ -509,3 +509,11 @@ validate`, contract check (hash only). `npm run test:rate-limit` (new: creates
 a loopback disposable database, applies all migrations, runs real sign-in
 requests in two processes) and `npm run test:migrations` need
 `MIGRATION_TEST_ADMIN_URL`.
+Rollout 2026-11-27 (approved by the user): Neon had never applied
+`20261016000000_repair_schema`, so `prisma migrate deploy` would also have run
+that corrective migration. Instead only this migration's SQL was executed
+(`prisma db execute`) and recorded with `prisma migrate resolve --applied
+20261127000000_add_rate_limit`. `repair_schema` remains pending on Neon and
+needs its own reviewed reconciliation (see the migration workflow). The local
+database tests could not run (no local QA password, Docker did not start); the
+limiter was verified on the live API instead.
