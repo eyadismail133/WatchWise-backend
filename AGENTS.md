@@ -128,3 +128,8 @@ Documentation-only change (no code or config): README records the production
 domains (`watchwise-api.eioverse.com` on Vercel, frontend on Hostinger at
 `watchwise.eioverse.com`). When adding a frontend origin, update Vercel
 `TRUSTED_ORIGINS` and redeploy; verify CORS and sign-in from the real frontend.
+
+Dependency update 2026-11-27 (Claude, at the user's request; relay not run): use
+type-narrowing filters such as `(x) => x !== null`, not `filter(Boolean)`, in
+procedure outputs so the generated contract stays accurate. After a Better Auth
+upgrade, compare `getAuthTables` with the Prisma auth models before deploying.

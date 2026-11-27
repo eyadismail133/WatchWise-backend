@@ -31,7 +31,7 @@ export const favoriteRouter = router({
       }),
     );
 
-    return titles.filter(Boolean);
+    return titles.filter((title) => title !== null);
   }),
 
   isFavorite: protectedProcedure.input(tmdbRefInput).query(async ({ ctx, input }) => {

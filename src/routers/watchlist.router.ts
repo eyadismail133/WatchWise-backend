@@ -45,7 +45,7 @@ export const watchlistRouter = router({
         }),
       );
 
-      return titles.filter(Boolean);
+      return titles.filter((title) => title !== null);
     }),
 
   // Lightweight per-user status index: lets the UI badge every card from one

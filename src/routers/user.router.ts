@@ -233,7 +233,7 @@ export const userRouter = router({
         })
       );
 
-      return titles.filter(Boolean);
+      return titles.filter((title) => title !== null);
     }),
 
   // Get featured favorites for a profile

@@ -414,3 +414,16 @@ sweep ran the real Express app against a fake TMDB server: 33 procedure calls,
 including invalid-input (400) and anonymous protected-call (401) cases, all
 returned the expected status with no unknown TMDB paths requested. Prisma
 validation remains blocked in the build environment; the schema is unchanged.
+
+## Dependency security update: 2026-11-27
+
+`npm audit fix` (non-breaking) upgraded `better-auth` 1.6.11 → 1.7.28 (fixes the
+critical OAuth-proxy/magic-link account takeover advisories, patched from 1.7.7),
+plus `axios`, `body-parser`, `fast-uri`, `@hono/node-server` and others. Better
+Auth 1.7's default tables match `prisma/schema.prisma`, so no migration is needed.
+The three list procedures now filter with `(title) => title !== null` instead of
+`filter(Boolean)`, so the contract types no longer claim null items (runtime
+output is unchanged). Checks: build, 16 tests, `prisma validate`, contract
+generate/check, `git diff --check`. Remaining audit items need breaking changes
+and are left: `zod` 3 (needs the v4 migration), `effect` via `prisma` (npm's fix
+would downgrade Prisma) and `minimatch` via `nodemon` (dev only).
