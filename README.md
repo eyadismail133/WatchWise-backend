@@ -463,3 +463,14 @@ Hostinger's vulnerability scanner flagged `@trpc/server` 11.17.0
 in `experimental_nextAppDirCaller`). Upgraded to 11.32.2 here and in the
 frontend. The regenerated contract only spells out the error shape per router.
 Checks: build, 19 tests, contract generate/check.
+
+## Public MCP server: 2026-11-27
+
+`POST /api/mcp` is a stateless, read-only MCP server (Streamable HTTP, JSON
+responses) built with `@modelcontextprotocol/sdk`. Tools: `search_titles`,
+`get_trending`, `get_title_details`, all backed by the cached TMDB service; no
+session or user data is read. GET/DELETE return 405. Links in tool output use
+the first `TRUSTED_ORIGINS` entry. The frontend publishes the matching server
+card at `/.well-known/mcp/server-card.json`.
+Checks: build, 22 tests (new `test/mcp.test.ts`: initialize, tools/list,
+tools/call with mocked TMDB, 405 on GET), contract check (hash only).

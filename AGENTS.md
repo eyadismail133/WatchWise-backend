@@ -148,3 +148,7 @@ that never read `ctx`. Never cache mutations or anything user-specific.
 tRPC 2026-11-27: keep `@trpc/server` here and `@trpc/server`/`@trpc/client`/
 `@trpc/react-query` in the frontend on the same version; upgrade them together
 and regenerate the contract.
+
+MCP 2026-11-27: `src/mcp.ts` must stay read-only and must not read `ctx`,
+cookies or user data. When adding or renaming a tool, update the server card in
+the frontend's `scripts/prerender.mjs` and `test/mcp.test.ts`.
