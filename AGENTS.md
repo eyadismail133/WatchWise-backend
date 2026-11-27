@@ -152,3 +152,13 @@ and regenerate the contract.
 MCP 2026-11-27: `src/mcp.ts` must stay read-only and must not read `ctx`,
 cookies or user data. When adding or renaming a tool, update the server card in
 the frontend's `scripts/prerender.mjs` and `test/mcp.test.ts`.
+
+## Auth rate-limit workflow: 2026-11-27
+
+- Keep `rateLimit.storage = "database"`; memory storage does nothing useful on
+  serverless. Keep `"/**"` as the last `customRules` key (first match wins) and
+  keep the per-IP guard so a missing IP never creates a shared bucket.
+- Changes to the rules need `npm test` plus `npm run test:rate-limit` with a
+  loopback `MIGRATION_TEST_ADMIN_URL`.
+- Schema changes to `RateLimit` follow the migration workflow above; production
+  migrations need the user's explicit approval and run before the code deploy.

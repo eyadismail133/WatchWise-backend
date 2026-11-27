@@ -474,3 +474,38 @@ the first `TRUSTED_ORIGINS` entry. The frontend publishes the matching server
 card at `/.well-known/mcp/server-card.json`.
 Checks: build, 22 tests (new `test/mcp.test.ts`: initialize, tools/list,
 tools/call with mocked TMDB, 405 on GET), contract check (hash only).
+
+## Database-backed auth rate limiting: 2026-11-27
+
+Better Auth's default limiter kept counters in each serverless instance's
+memory, so on Vercel it gave no real brute-force protection (12 wrong
+passwords in 90 s were all accepted). Counters now live in the `rateLimit`
+table (`prisma/migrations/20261127000000_add_rate_limit`, additive only).
+
+Rules (`lib/auth.ts`, `authRateLimit`), all per client IP:
+
+| Route | Limit |
+| --- | --- |
+| `/sign-in/email` | 5 per 5 min |
+| `/sign-up/email`, `/change-password`, `/change-email` | 3 per 10 min |
+| other auth routes | 100 per min |
+| `/get-session` | not limited (called on every page view) |
+
+The client IP comes from `x-vercel-forwarded-for` (set by Vercel), then
+`x-forwarded-for`. A request without exactly one IP in those headers is not
+limited rather than sharing one global bucket, which would let anyone lock
+everyone out. Limiting is on in production; `AUTH_RATE_LIMIT=on` enables it
+elsewhere. `@prisma/client`, `@prisma/adapter-pg` and `prisma` are now all
+7.10.1 and `generated/` was regenerated with that version.
+
+**Rollout order:** apply the migration to the production database *before*
+deploying this code (`npx prisma migrate deploy` with the production
+`DATABASE_URL`); with the code first, every auth request would fail. After
+deploying, check the logs for Better Auth's "could not determine a client IP"
+warning, and confirm a 6th wrong sign-in within 5 minutes returns 429.
+
+Checks: build, 27 unit tests (new `test/auth-rate-limit.test.ts`), `prisma
+validate`, contract check (hash only). `npm run test:rate-limit` (new: creates
+a loopback disposable database, applies all migrations, runs real sign-in
+requests in two processes) and `npm run test:migrations` need
+`MIGRATION_TEST_ADMIN_URL`.
