@@ -522,5 +522,7 @@ prisma/schema.prisma` against Neon returned an empty migration, so production
 already matches the full schema and `repair_schema` must not run its DDL there.
 Only its history row is missing; reconcile with
 `npx prisma migrate resolve --applied 20261016000000_repair_schema` (metadata
-only, no table or data change). Not yet run: blocked by the session's
-permission policy, left for the user.
+only, no table or data change). Run by the user on 2026-11-28; `prisma migrate
+status` now reports "Database schema is up to date!". Run future migrations
+with the direct (non-pooler) Neon URL: the pooler can leave Prisma's advisory
+lock held on a reused connection.
