@@ -256,6 +256,19 @@ and `NODE_ENV=production`; session cookies are HTTP-only, secure, and
 `sameSite=none`. Verify browser cookie behavior on intended domains. Deployment,
 production migrations, and backfills are separate authorized actions.
 
+### Production domains: 2026-11-27
+
+| Part | Host | Address |
+| --- | --- | --- |
+| Backend (this repo) | Vercel, custom domain | `https://watchwise-api.eioverse.com` |
+| Frontend | Hostinger | `https://watchwise.eioverse.com` |
+
+Both are subdomains of `eioverse.com`, so browsers treat the auth cookies as
+same-site. Vercel production env: `BETTER_AUTH_URL=https://watchwise-api.eioverse.com`,
+`TRUSTED_ORIGINS=https://watchwise.eioverse.com` (comma-separate further
+origins). DNS: `watchwise-api` CNAME to Vercel in the Hostinger zone. A push to
+`main` triggers the Vercel production deploy that picks up env changes.
+
 ## Assessment baseline: 2026-10-15
 
 Source: `main` at `ed81891`, before these documentation changes.

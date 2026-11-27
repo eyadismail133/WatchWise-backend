@@ -121,3 +121,10 @@ is unchanged. GPT-6.1 Sol review was not run in this session.
 Second pass 2026-11-06: map upstream errors inside `cachedGet` only; use
 `TMDB_BASE_URL` with a fake server for end-to-end checks instead of live keys.
 Build, 16 tests and contract check pass.
+
+## Hosting record: 2026-11-27
+
+Documentation-only change (no code or config): README records the production
+domains (`watchwise-api.eioverse.com` on Vercel, frontend on Hostinger at
+`watchwise.eioverse.com`). When adding a frontend origin, update Vercel
+`TRUSTED_ORIGINS` and redeploy; verify CORS and sign-in from the real frontend.
