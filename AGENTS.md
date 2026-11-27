@@ -144,3 +144,7 @@ When adding or changing a `movie.*` procedure, update `src/cache-policy.ts`;
 `test/cache-policy.test.ts` enforces that the list equals the router's public
 procedures. Only add procedures whose output is identical for every caller and
 that never read `ctx`. Never cache mutations or anything user-specific.
+
+tRPC 2026-11-27: keep `@trpc/server` here and `@trpc/server`/`@trpc/client`/
+`@trpc/react-query` in the frontend on the same version; upgrade them together
+and regenerate the contract.

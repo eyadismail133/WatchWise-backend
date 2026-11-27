@@ -455,3 +455,11 @@ changes cut that for public TMDB data:
 and the cache list disagree. Checks: build, 19 tests, contract check, and a local
 run confirming headers (public batch cached with `Vary: Origin, ...`, mixed batch
 uncached).
+
+## tRPC security update: 2026-11-27
+
+Hostinger's vulnerability scanner flagged `@trpc/server` 11.17.0
+(GHSA-wx68-jchj-87rh, WebSocket crash; GHSA-pmm4-m3wj-qm6r, prototype pollution
+in `experimental_nextAppDirCaller`). Upgraded to 11.32.2 here and in the
+frontend. The regenerated contract only spells out the error shape per router.
+Checks: build, 19 tests, contract generate/check.
