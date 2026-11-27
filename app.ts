@@ -5,6 +5,7 @@ import { auth } from "./lib/auth.js";
 import * as trpcExpress from "@trpc/server/adapters/express";
 import { appRouter } from "./src/router.js";
 import { createContext } from "./src/context.js";
+import { isPublicBatch, PUBLIC_CACHE_CONTROL } from "./src/cache-policy.js";
 
 export const app = express();
 
@@ -23,11 +24,30 @@ app.use(
 app.use(express.json());
 
 app.all("/api/auth/{*any}", toNodeHandler(auth));
+// tRPC replaces cors' `Vary: Origin` with its own value. Keep Origin in it so a
+// cached response never serves one origin's Access-Control-Allow-Origin to another.
+app.use("/api/trpc", (_request, response, next) => {
+  const setHeader = response.setHeader.bind(response);
+  response.setHeader = (name, value) => {
+    if (name.toLowerCase() === "vary" && !/\borigin\b/i.test(String(value))) {
+      return setHeader(name, `Origin, ${String(value)}`);
+    }
+    return setHeader(name, value);
+  };
+  next();
+});
 app.use(
   "/api/trpc",
   trpcExpress.createExpressMiddleware({
     router: appRouter,
     createContext,
+    // Let the Vercel edge cache successful batches of public TMDB queries.
+    responseMeta({ paths, type, errors }) {
+      if (type === "query" && errors.length === 0 && paths && isPublicBatch(paths)) {
+        return { headers: { "cache-control": PUBLIC_CACHE_CONTROL } };
+      }
+      return {};
+    },
   }),
 );
 

@@ -137,3 +137,10 @@ upgrade, compare `getAuthTables` with the Prisma auth models before deploying.
 Overrides 2026-11-27: remove the `effect`/`minimatch` overrides once Prisma and
 nodemon ship patched dependencies. Do not commit `prisma generate` output from a
 CLI newer than `@prisma/client`.
+
+## Edge caching workflow: 2026-11-27
+
+When adding or changing a `movie.*` procedure, update `src/cache-policy.ts`;
+`test/cache-policy.test.ts` enforces that the list equals the router's public
+procedures. Only add procedures whose output is identical for every caller and
+that never read `ctx`. Never cache mutations or anything user-specific.

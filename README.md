@@ -435,3 +435,23 @@ under `nodemon`. Both advisories are cleared; the only remaining audit item is
 source hash changed), `nodemon --version`. Note: the `prisma` CLI is 7.10.1 while
 `@prisma/client` and the committed `generated/` client stay 7.8.0; regenerate
 only together with a deliberate `@prisma/client` upgrade.
+
+## Edge caching for public data: 2026-11-27
+
+Measured from Europe on the live site: warm API calls took about 0.5 s (the
+Vercel function and Neon both run in US East), and cold starts 2.6 to 3 s. Two
+changes cut that for public TMDB data:
+
+- `src/cache-policy.ts` lists the public `movie.*` procedures (they never read
+  `ctx`). A tRPC batch made only of these skips the Better Auth session lookup
+  in `createContext`, so it makes no database round trip.
+- Such batches get `Cache-Control: public, max-age=0, s-maxage=300,
+  stale-while-revalidate=3600`, so Vercel's edge serves them from the nearest
+  region. Mixed or user-specific batches are never cached. A small middleware
+  keeps `Origin` in `Vary` (tRPC overwrites the value cors sets), so a cached
+  response never carries another origin's CORS header.
+
+`test/cache-policy.test.ts` fails if a movie procedure's public/protected status
+and the cache list disagree. Checks: build, 19 tests, contract check, and a local
+run confirming headers (public batch cached with `Vary: Origin, ...`, mixed batch
+uncached).
