@@ -12,7 +12,6 @@
     "contract:generate": "tsx scripts/generate-contract.ts",
     "contract:check": "tsx scripts/generate-contract.ts --check"
   },
-
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -44,5 +43,13 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.22.2",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.5"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.9"
+    }
   }
 }

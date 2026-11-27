@@ -427,3 +427,11 @@ output is unchanged). Checks: build, 16 tests, `prisma validate`, contract
 generate/check, `git diff --check`. Remaining audit items need breaking changes
 and are left: `zod` 3 (needs the v4 migration), `effect` via `prisma` (npm's fix
 would downgrade Prisma) and `minimatch` via `nodemon` (dev only).
+
+Follow-up 2026-11-27: `package.json` `overrides` pin `effect` 3.22.5 under
+`@prisma/config` (Prisma 7.10.1 pins vulnerable 3.20.0) and `minimatch` ^11.0.9
+under `nodemon`. Both advisories are cleared; the only remaining audit item is
+`zod` 3. Checks: build, 16 tests, `prisma validate`, contract check (only the
+source hash changed), `nodemon --version`. Note: the `prisma` CLI is 7.10.1 while
+`@prisma/client` and the committed `generated/` client stay 7.8.0; regenerate
+only together with a deliberate `@prisma/client` upgrade.

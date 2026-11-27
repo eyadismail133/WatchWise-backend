@@ -133,3 +133,7 @@ Dependency update 2026-11-27 (Claude, at the user's request; relay not run): use
 type-narrowing filters such as `(x) => x !== null`, not `filter(Boolean)`, in
 procedure outputs so the generated contract stays accurate. After a Better Auth
 upgrade, compare `getAuthTables` with the Prisma auth models before deploying.
+
+Overrides 2026-11-27: remove the `effect`/`minimatch` overrides once Prisma and
+nodemon ship patched dependencies. Do not commit `prisma generate` output from a
+CLI newer than `@prisma/client`.
