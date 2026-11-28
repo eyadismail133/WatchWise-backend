@@ -161,3 +161,9 @@ Process semantics unchanged. Adds one additive migration. Implemented directly
 by Claude at the user's request. `npm run test:migrations` still has to run
 with the local QA admin URL. The production migration needs the user's explicit
 go-ahead, and it runs before the code deploy.
+
+## Social phase 3 change record: 2026-11-28
+
+Process semantics unchanged. Adds one additive migration, including an enum
+`ADD VALUE`. Implemented directly by Claude at the user's request. The
+production migration runs before the code deploy, with the user's go-ahead.

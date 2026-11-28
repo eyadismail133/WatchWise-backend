@@ -315,6 +315,14 @@ exports.Prisma.NotificationScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.ActivityReactionScalarFieldEnum = {
+  id: 'id',
+  activityId: 'activityId',
+  userId: 'userId',
+  type: 'type',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -397,7 +405,16 @@ exports.NotificationType = exports.$Enums.NotificationType = {
   new_follower: 'new_follower',
   suggestion_received: 'suggestion_received',
   suggestion_watched: 'suggestion_watched',
-  friend_watched_from_list: 'friend_watched_from_list'
+  friend_watched_from_list: 'friend_watched_from_list',
+  activity_reaction: 'activity_reaction'
+};
+
+exports.ReactionType = exports.$Enums.ReactionType = {
+  fire: 'fire',
+  love: 'love',
+  laugh: 'laugh',
+  wow: 'wow',
+  sad: 'sad'
 };
 
 exports.Prisma.ModelName = {
@@ -415,7 +432,8 @@ exports.Prisma.ModelName = {
   Verification: 'Verification',
   RateLimit: 'RateLimit',
   TitleSuggestion: 'TitleSuggestion',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  ActivityReaction: 'ActivityReaction'
 };
 
 /**

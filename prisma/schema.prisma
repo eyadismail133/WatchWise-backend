@@ -58,6 +58,15 @@ enum NotificationType {
   suggestion_received
   suggestion_watched
   friend_watched_from_list
+  activity_reaction
+}
+
+enum ReactionType {
+  fire
+  love
+  laugh
+  wow
+  sad
 }
 
 enum SuggestionStatus {
@@ -100,6 +109,7 @@ model User {
   suggestionsReceived TitleSuggestion[] @relation("SuggestionRecipient")
   notifications       Notification[]    @relation("NotificationRecipient")
   notificationsCaused Notification[]    @relation("NotificationActor")
+  reactions           ActivityReaction[]
 
   sessions           Session[]
   accounts           Account[]
@@ -289,7 +299,8 @@ model Activity {
   metadata  Json?
   createdAt DateTime       @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reactions ActivityReaction[]
 
   @@index([userId, createdAt])
   @@index([createdAt])
@@ -416,4 +427,20 @@ model Notification {
   @@index([userId, readAt])
   @@index([actorId])
   @@map("notifications")
+}
+
+// One emoji reaction per person per feed item; picking another one replaces it.
+model ActivityReaction {
+  id         Int          @id @default(autoincrement())
+  activityId Int
+  userId     Int
+  type       ReactionType
+  createdAt  DateTime     @default(now())
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([activityId, userId])
+  @@index([userId])
+  @@map("activity_reactions")
 }

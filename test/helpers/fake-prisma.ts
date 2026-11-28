@@ -15,16 +15,18 @@ export interface FakeDb {
   suggestions: Row[];
   notifications: Row[];
   activities: Row[];
+  reactions: Row[];
 }
 
 export function emptyDb(): FakeDb {
-  return { users: [], follows: [], watchlistItems: [], favorites: [], tasteProfiles: [], suggestions: [], notifications: [], activities: [] };
+  return { users: [], follows: [], watchlistItems: [], favorites: [], tasteProfiles: [], suggestions: [], notifications: [], activities: [], reactions: [] };
 }
 
 const COMPOUND_KEYS: Record<string, string[]> = {
   userId_tmdbId_mediaType: ["userId", "tmdbId", "mediaType"],
   senderId_recipientId_tmdbId_mediaType: ["senderId", "recipientId", "tmdbId", "mediaType"],
   followerId_followingId: ["followerId", "followingId"],
+  activityId_userId: ["activityId", "userId"],
 };
 
 export function installFakePrisma(prisma: unknown, db: FakeDb) {
@@ -34,6 +36,7 @@ export function installFakePrisma(prisma: unknown, db: FakeDb) {
       following: (r) => db.users.find((u) => u.id === r.followingId),
     },
     watchlistItems: { user: (r) => db.users.find((u) => u.id === r.userId) },
+    activities: { user: (r) => db.users.find((u) => u.id === r.userId) },
     suggestions: {
       sender: (r) => db.users.find((u) => u.id === r.senderId),
       recipient: (r) => db.users.find((u) => u.id === r.recipientId),
@@ -75,6 +78,7 @@ export function installFakePrisma(prisma: unknown, db: FakeDb) {
         if ("notIn" in cond && cond.notIn.includes(v)) return false;
         if ("not" in cond && v === cond.not) return false;
         if ("gte" in cond && !(v >= cond.gte)) return false;
+        if ("lt" in cond && !(v < cond.lt)) return false;
         if ("contains" in cond && !String(v ?? "").toLowerCase().includes(String(cond.contains).toLowerCase())) return false;
         return true;
       }
@@ -162,4 +166,5 @@ export function installFakePrisma(prisma: unknown, db: FakeDb) {
   Object.assign(p.titleSuggestion, delegate("suggestions", () => ({ status: "pending", note: null, respondedAt: null })));
   Object.assign(p.notification, delegate("notifications", () => ({ readAt: null, tmdbId: null, mediaType: null, suggestionId: null })));
   Object.assign(p.activity, delegate("activities"));
+  Object.assign(p.activityReaction, delegate("reactions"));
 }

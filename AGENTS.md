@@ -191,3 +191,12 @@ privacy-gated (watchlist + activity public for "friend watched" fan-out).
 Router tests for them use `test/helpers/fake-prisma.ts`; extend the fake rather
 than pointing tests at a real database. Apply additive migrations to Neon
 before deploying code that reads the new tables.
+
+## Stats and reactions workflow: 2026-11-28
+
+Keep stats, badges and Wrapped as pure functions in
+`src/services/profile-stats.ts`, with I/O in `src/services/stats-data.ts`.
+Bound TMDB lookups (`DETAIL_LIMIT`, limited concurrency). Stats follow
+`isWatchlistPublic`; Wrapped needs both flags (or the owner). Never add these
+procedures to the public edge-cache allowlist. Reactions follow
+`isActivityPublic` and notify only on a first reaction.

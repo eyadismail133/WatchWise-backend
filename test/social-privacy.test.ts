@@ -74,6 +74,7 @@ Object.assign(db.activity, {
     activities.filter((a) => (where.userId as { in: number[] }).in.includes(a.userId)).map((a) => ({ ...a, user: users.find((u) => u.id === a.userId) })),
 });
 Object.assign(db.tasteProfile, { findMany: async () => [] });
+Object.assign(db.activityReaction, { findMany: async () => [] });
 
 const callerFor = (userId: number | null) => appRouter.createCaller({ session: null, user: null, userId });
 

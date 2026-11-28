@@ -4,6 +4,10 @@ import { router, protectedProcedure, publicProcedure, rateLimitedProcedure } fro
 import prisma from "../../lib/prisma.js";
 import { getDetails, type MediaType } from "../../services/tmdb.js";
 import { avatarUploadParams, cloudinaryConfigProblem, isOwnAvatarUrl, readCloudinaryConfig } from "../services/cloudinary.js";
+import { computeProfileStats, computeWrapped } from "../services/profile-stats.js";
+import { loadStatEntries } from "../services/stats-data.js";
+import { loadMatchInputs, socialUserSelect } from "../services/social-data.js";
+import { computeTasteMatch, matchLabel } from "../services/taste-match.js";
 
 const RESERVED_USERNAMES = new Set([
   "admin", "api", "me", "settings", "feed", "users", "profile",
@@ -272,5 +276,70 @@ export const userRouter = router({
         take: 5,
       });
       return favorites;
+    }),
+
+  // Taste DNA, counts and badges for a profile (respects watchlist privacy)
+  profileStats: publicProcedure
+    .input(z.object({ username: z.string() }))
+    .query(async ({ input, ctx }) => {
+      const user = await prisma.user.findUnique({
+        where: { username: input.username.toLowerCase() },
+        select: { id: true, isWatchlistPublic: true },
+      });
+      if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
+      if (ctx.userId !== user.id && !user.isWatchlistPublic) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This user's watchlist is private." });
+      }
+      const [entries, followers, suggestionsWatched] = await Promise.all([
+        loadStatEntries(user.id),
+        prisma.follow.count({ where: { followingId: user.id } }),
+        prisma.titleSuggestion.count({ where: { senderId: user.id, status: "watched" } }),
+      ]);
+      return computeProfileStats(entries, { followers, suggestionsWatched });
+    }),
+
+  // Year in review (needs both watchlist and activity to be public, or the owner)
+  wrapped: publicProcedure
+    .input(z.object({ username: z.string(), year: z.number().int().min(2020).max(2100) }))
+    .query(async ({ input, ctx }) => {
+      const user = await prisma.user.findUnique({
+        where: { username: input.username.toLowerCase() },
+        select: { id: true, name: true, username: true, image: true, avatar: true, isWatchlistPublic: true, isActivityPublic: true },
+      });
+      if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
+      const isOwner = ctx.userId === user.id;
+      if (!isOwner && !(user.isWatchlistPublic && user.isActivityPublic)) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This user's year in review is private." });
+      }
+      if (input.year > new Date().getUTCFullYear()) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "That year hasn't happened yet." });
+      }
+
+      const entries = await loadStatEntries(user.id, { year: input.year });
+      const wrapped = computeWrapped(entries, input.year);
+
+      // Closest taste among people they follow who have public watchlists.
+      const following = await prisma.follow.findMany({
+        where: { followerId: user.id, following: { isWatchlistPublic: true } },
+        select: { followingId: true },
+        take: 40,
+      });
+      let tasteTwin: { user: { id: number; name: string; username: string | null; image: string | null; avatar: string | null }; percent: number; label: string } | null = null;
+      if (following.length) {
+        const ids = following.map((f) => f.followingId);
+        const [inputs, people] = await Promise.all([
+          loadMatchInputs([user.id, ...ids]),
+          prisma.user.findMany({ where: { id: { in: ids } }, select: socialUserSelect }),
+        ]);
+        for (const person of people) {
+          const { percent } = computeTasteMatch(inputs.get(user.id)!, inputs.get(person.id)!);
+          if (percent != null && percent >= 50 && (!tasteTwin || percent > tasteTwin.percent)) {
+            tasteTwin = { user: person, percent, label: matchLabel(percent) };
+          }
+        }
+      }
+
+      const { isWatchlistPublic: _w, isActivityPublic: _a, ...publicUser } = user;
+      return { user: publicUser, ...wrapped, tasteTwin };
     }),
 });

@@ -644,3 +644,30 @@ migration on Neon). Implemented directly by Claude at the user's request.
 2026-11-28 with the user's approval. It was the only pending migration;
 `prisma migrate deploy` applied it and `prisma migrate status` then reported
 "Database schema is up to date!". The code was deployed afterwards.
+
+## Social phase 3: reactions, Taste DNA, badges, Wrapped: 2026-11-28
+
+**Schema change (additive):** migration
+`prisma/migrations/20261128120000_add_activity_reactions` adds the
+`activity_reactions` table (one reaction per person per activity) and the
+`ReactionType` enum. It also adds the `activity_reaction` value to
+`NotificationType`. No existing rows change.
+
+| Procedure | Access | What it does |
+| --- | --- | --- |
+| `activity.react` | signed in, rate-limited | Set, switch or clear (`type: null`) my reaction (`fire`, `love`, `laugh`, `wow`, `sad`) on an activity I can see. The owner is notified on a first reaction only, once while unread, and never for their own activity |
+| `activity.feed` / `activity.userActivity` | as before | Each item now has `reactions: { counts, mine }` |
+| `user.profileStats` | public; owner or public watchlist | Counts, movie hours, average rating and distribution, weighted genre DNA, decades, top directors, languages, a taste personality and 11+ badges with progress |
+| `user.wrapped` | public; owner, or watchlist *and* activity public | Year in review: titles watched (from `marked_watched` activity), movie hours, top genres and personality, favorite of the year, busiest month, the "hot take" (rating furthest from TMDB's score), first and latest watch, and the closest taste twin among people they follow with public watchlists |
+
+Pure logic is in `src/services/profile-stats.ts`; data loading is in
+`src/services/stats-data.ts`. TMDB details are fetched for at most 120 of the
+newest watched or favorite titles, six at a time. The rest still count, and
+`sampleSize` says how many had details. TV runtime is per episode, so hours
+cover movies only. These responses depend on privacy, so they are not
+edge-cached.
+
+Checks: `npx tsc --noEmit`, `npm run build`, `npm test` 78/78 (new:
+`profile-stats`, `reactions-stats`), `npx prisma validate`,
+`npm run contract:generate`. `npm run test:migrations` still needs the local
+QA password.

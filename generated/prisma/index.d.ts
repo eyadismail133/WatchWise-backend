@@ -88,6 +88,11 @@ export type TitleSuggestion = $Result.DefaultSelection<Prisma.$TitleSuggestionPa
  * 
  */
 export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
+/**
+ * Model ActivityReaction
+ * 
+ */
+export type ActivityReaction = $Result.DefaultSelection<Prisma.$ActivityReactionPayload>
 
 /**
  * Enums
@@ -167,10 +172,22 @@ export const NotificationType: {
   new_follower: 'new_follower',
   suggestion_received: 'suggestion_received',
   suggestion_watched: 'suggestion_watched',
-  friend_watched_from_list: 'friend_watched_from_list'
+  friend_watched_from_list: 'friend_watched_from_list',
+  activity_reaction: 'activity_reaction'
 };
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const ReactionType: {
+  fire: 'fire',
+  love: 'love',
+  laugh: 'laugh',
+  wow: 'wow',
+  sad: 'sad'
+};
+
+export type ReactionType = (typeof ReactionType)[keyof typeof ReactionType]
 
 
 export const SuggestionStatus: {
@@ -219,6 +236,10 @@ export const ActivityType: typeof $Enums.ActivityType
 export type NotificationType = $Enums.NotificationType
 
 export const NotificationType: typeof $Enums.NotificationType
+
+export type ReactionType = $Enums.ReactionType
+
+export const ReactionType: typeof $Enums.ReactionType
 
 export type SuggestionStatus = $Enums.SuggestionStatus
 
@@ -494,6 +515,16 @@ export class PrismaClient<
     * ```
     */
   get notification(): Prisma.NotificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.activityReaction`: Exposes CRUD operations for the **ActivityReaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ActivityReactions
+    * const activityReactions = await prisma.activityReaction.findMany()
+    * ```
+    */
+  get activityReaction(): Prisma.ActivityReactionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -955,7 +986,8 @@ export namespace Prisma {
     Verification: 'Verification',
     RateLimit: 'RateLimit',
     TitleSuggestion: 'TitleSuggestion',
-    Notification: 'Notification'
+    Notification: 'Notification',
+    ActivityReaction: 'ActivityReaction'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -971,7 +1003,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "title" | "watchlistItem" | "favorite" | "tasteProfile" | "recommendation" | "follow" | "comment" | "activity" | "session" | "account" | "verification" | "rateLimit" | "titleSuggestion" | "notification"
+      modelProps: "user" | "title" | "watchlistItem" | "favorite" | "tasteProfile" | "recommendation" | "follow" | "comment" | "activity" | "session" | "account" | "verification" | "rateLimit" | "titleSuggestion" | "notification" | "activityReaction"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2085,6 +2117,80 @@ export namespace Prisma {
           }
         }
       }
+      ActivityReaction: {
+        payload: Prisma.$ActivityReactionPayload<ExtArgs>
+        fields: Prisma.ActivityReactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ActivityReactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ActivityReactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload>
+          }
+          findFirst: {
+            args: Prisma.ActivityReactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ActivityReactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload>
+          }
+          findMany: {
+            args: Prisma.ActivityReactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload>[]
+          }
+          create: {
+            args: Prisma.ActivityReactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload>
+          }
+          createMany: {
+            args: Prisma.ActivityReactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ActivityReactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload>[]
+          }
+          delete: {
+            args: Prisma.ActivityReactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload>
+          }
+          update: {
+            args: Prisma.ActivityReactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ActivityReactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ActivityReactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ActivityReactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ActivityReactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ActivityReactionPayload>
+          }
+          aggregate: {
+            args: Prisma.ActivityReactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateActivityReaction>
+          }
+          groupBy: {
+            args: Prisma.ActivityReactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ActivityReactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ActivityReactionCountArgs<ExtArgs>
+            result: $Utils.Optional<ActivityReactionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2223,6 +2329,7 @@ export namespace Prisma {
     rateLimit?: RateLimitOmit
     titleSuggestion?: TitleSuggestionOmit
     notification?: NotificationOmit
+    activityReaction?: ActivityReactionOmit
   }
 
   /* Types for Logging */
@@ -2314,6 +2421,7 @@ export namespace Prisma {
     suggestionsReceived: number
     notifications: number
     notificationsCaused: number
+    reactions: number
     sessions: number
     accounts: number
   }
@@ -2330,6 +2438,7 @@ export namespace Prisma {
     suggestionsReceived?: boolean | UserCountOutputTypeCountSuggestionsReceivedArgs
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
     notificationsCaused?: boolean | UserCountOutputTypeCountNotificationsCausedArgs
+    reactions?: boolean | UserCountOutputTypeCountReactionsArgs
     sessions?: boolean | UserCountOutputTypeCountSessionsArgs
     accounts?: boolean | UserCountOutputTypeCountAccountsArgs
   }
@@ -2425,6 +2534,13 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ActivityReactionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SessionWhereInput
   }
@@ -2505,6 +2621,37 @@ export namespace Prisma {
    */
   export type CommentCountOutputTypeCountRepliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CommentWhereInput
+  }
+
+
+  /**
+   * Count Type ActivityCountOutputType
+   */
+
+  export type ActivityCountOutputType = {
+    reactions: number
+  }
+
+  export type ActivityCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reactions?: boolean | ActivityCountOutputTypeCountReactionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ActivityCountOutputType without action
+   */
+  export type ActivityCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityCountOutputType
+     */
+    select?: ActivityCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ActivityCountOutputType without action
+   */
+  export type ActivityCountOutputTypeCountReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ActivityReactionWhereInput
   }
 
 
@@ -2833,6 +2980,7 @@ export namespace Prisma {
     suggestionsReceived?: boolean | User$suggestionsReceivedArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     notificationsCaused?: boolean | User$notificationsCausedArgs<ExtArgs>
+    reactions?: boolean | User$reactionsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     accounts?: boolean | User$accountsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -2906,6 +3054,7 @@ export namespace Prisma {
     suggestionsReceived?: boolean | User$suggestionsReceivedArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     notificationsCaused?: boolean | User$notificationsCausedArgs<ExtArgs>
+    reactions?: boolean | User$reactionsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     accounts?: boolean | User$accountsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -2928,6 +3077,7 @@ export namespace Prisma {
       suggestionsReceived: Prisma.$TitleSuggestionPayload<ExtArgs>[]
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
       notificationsCaused: Prisma.$NotificationPayload<ExtArgs>[]
+      reactions: Prisma.$ActivityReactionPayload<ExtArgs>[]
       sessions: Prisma.$SessionPayload<ExtArgs>[]
       accounts: Prisma.$AccountPayload<ExtArgs>[]
     }
@@ -3353,6 +3503,7 @@ export namespace Prisma {
     suggestionsReceived<T extends User$suggestionsReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$suggestionsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notificationsCaused<T extends User$notificationsCausedArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsCausedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reactions<T extends User$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accounts<T extends User$accountsArgs<ExtArgs> = {}>(args?: Subset<T, User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -4072,6 +4223,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.reactions
+   */
+  export type User$reactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    where?: ActivityReactionWhereInput
+    orderBy?: ActivityReactionOrderByWithRelationInput | ActivityReactionOrderByWithRelationInput[]
+    cursor?: ActivityReactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ActivityReactionScalarFieldEnum | ActivityReactionScalarFieldEnum[]
   }
 
   /**
@@ -12827,6 +13002,8 @@ export namespace Prisma {
     metadata?: boolean
     createdAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    reactions?: boolean | Activity$reactionsArgs<ExtArgs>
+    _count?: boolean | ActivityCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["activity"]>
 
   export type ActivitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -12864,6 +13041,8 @@ export namespace Prisma {
   export type ActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "type" | "tmdbId" | "mediaType" | "metadata" | "createdAt", ExtArgs["result"]["activity"]>
   export type ActivityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    reactions?: boolean | Activity$reactionsArgs<ExtArgs>
+    _count?: boolean | ActivityCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ActivityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -12876,6 +13055,7 @@ export namespace Prisma {
     name: "Activity"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
+      reactions: Prisma.$ActivityReactionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -13280,6 +13460,7 @@ export namespace Prisma {
   export interface Prisma__ActivityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reactions<T extends Activity$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, Activity$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13714,6 +13895,30 @@ export namespace Prisma {
      * Limit how many Activities to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Activity.reactions
+   */
+  export type Activity$reactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    where?: ActivityReactionWhereInput
+    orderBy?: ActivityReactionOrderByWithRelationInput | ActivityReactionOrderByWithRelationInput[]
+    cursor?: ActivityReactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ActivityReactionScalarFieldEnum | ActivityReactionScalarFieldEnum[]
   }
 
   /**
@@ -20510,6 +20715,1119 @@ export namespace Prisma {
 
 
   /**
+   * Model ActivityReaction
+   */
+
+  export type AggregateActivityReaction = {
+    _count: ActivityReactionCountAggregateOutputType | null
+    _avg: ActivityReactionAvgAggregateOutputType | null
+    _sum: ActivityReactionSumAggregateOutputType | null
+    _min: ActivityReactionMinAggregateOutputType | null
+    _max: ActivityReactionMaxAggregateOutputType | null
+  }
+
+  export type ActivityReactionAvgAggregateOutputType = {
+    id: number | null
+    activityId: number | null
+    userId: number | null
+  }
+
+  export type ActivityReactionSumAggregateOutputType = {
+    id: number | null
+    activityId: number | null
+    userId: number | null
+  }
+
+  export type ActivityReactionMinAggregateOutputType = {
+    id: number | null
+    activityId: number | null
+    userId: number | null
+    type: $Enums.ReactionType | null
+    createdAt: Date | null
+  }
+
+  export type ActivityReactionMaxAggregateOutputType = {
+    id: number | null
+    activityId: number | null
+    userId: number | null
+    type: $Enums.ReactionType | null
+    createdAt: Date | null
+  }
+
+  export type ActivityReactionCountAggregateOutputType = {
+    id: number
+    activityId: number
+    userId: number
+    type: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ActivityReactionAvgAggregateInputType = {
+    id?: true
+    activityId?: true
+    userId?: true
+  }
+
+  export type ActivityReactionSumAggregateInputType = {
+    id?: true
+    activityId?: true
+    userId?: true
+  }
+
+  export type ActivityReactionMinAggregateInputType = {
+    id?: true
+    activityId?: true
+    userId?: true
+    type?: true
+    createdAt?: true
+  }
+
+  export type ActivityReactionMaxAggregateInputType = {
+    id?: true
+    activityId?: true
+    userId?: true
+    type?: true
+    createdAt?: true
+  }
+
+  export type ActivityReactionCountAggregateInputType = {
+    id?: true
+    activityId?: true
+    userId?: true
+    type?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ActivityReactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ActivityReaction to aggregate.
+     */
+    where?: ActivityReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ActivityReactions to fetch.
+     */
+    orderBy?: ActivityReactionOrderByWithRelationInput | ActivityReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ActivityReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ActivityReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ActivityReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ActivityReactions
+    **/
+    _count?: true | ActivityReactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ActivityReactionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ActivityReactionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ActivityReactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ActivityReactionMaxAggregateInputType
+  }
+
+  export type GetActivityReactionAggregateType<T extends ActivityReactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateActivityReaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateActivityReaction[P]>
+      : GetScalarType<T[P], AggregateActivityReaction[P]>
+  }
+
+
+
+
+  export type ActivityReactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ActivityReactionWhereInput
+    orderBy?: ActivityReactionOrderByWithAggregationInput | ActivityReactionOrderByWithAggregationInput[]
+    by: ActivityReactionScalarFieldEnum[] | ActivityReactionScalarFieldEnum
+    having?: ActivityReactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ActivityReactionCountAggregateInputType | true
+    _avg?: ActivityReactionAvgAggregateInputType
+    _sum?: ActivityReactionSumAggregateInputType
+    _min?: ActivityReactionMinAggregateInputType
+    _max?: ActivityReactionMaxAggregateInputType
+  }
+
+  export type ActivityReactionGroupByOutputType = {
+    id: number
+    activityId: number
+    userId: number
+    type: $Enums.ReactionType
+    createdAt: Date
+    _count: ActivityReactionCountAggregateOutputType | null
+    _avg: ActivityReactionAvgAggregateOutputType | null
+    _sum: ActivityReactionSumAggregateOutputType | null
+    _min: ActivityReactionMinAggregateOutputType | null
+    _max: ActivityReactionMaxAggregateOutputType | null
+  }
+
+  type GetActivityReactionGroupByPayload<T extends ActivityReactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ActivityReactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ActivityReactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ActivityReactionGroupByOutputType[P]>
+            : GetScalarType<T[P], ActivityReactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ActivityReactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    activityId?: boolean
+    userId?: boolean
+    type?: boolean
+    createdAt?: boolean
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["activityReaction"]>
+
+  export type ActivityReactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    activityId?: boolean
+    userId?: boolean
+    type?: boolean
+    createdAt?: boolean
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["activityReaction"]>
+
+  export type ActivityReactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    activityId?: boolean
+    userId?: boolean
+    type?: boolean
+    createdAt?: boolean
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["activityReaction"]>
+
+  export type ActivityReactionSelectScalar = {
+    id?: boolean
+    activityId?: boolean
+    userId?: boolean
+    type?: boolean
+    createdAt?: boolean
+  }
+
+  export type ActivityReactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "activityId" | "userId" | "type" | "createdAt", ExtArgs["result"]["activityReaction"]>
+  export type ActivityReactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ActivityReactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ActivityReactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ActivityReactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ActivityReaction"
+    objects: {
+      activity: Prisma.$ActivityPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      activityId: number
+      userId: number
+      type: $Enums.ReactionType
+      createdAt: Date
+    }, ExtArgs["result"]["activityReaction"]>
+    composites: {}
+  }
+
+  type ActivityReactionGetPayload<S extends boolean | null | undefined | ActivityReactionDefaultArgs> = $Result.GetResult<Prisma.$ActivityReactionPayload, S>
+
+  type ActivityReactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ActivityReactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ActivityReactionCountAggregateInputType | true
+    }
+
+  export interface ActivityReactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ActivityReaction'], meta: { name: 'ActivityReaction' } }
+    /**
+     * Find zero or one ActivityReaction that matches the filter.
+     * @param {ActivityReactionFindUniqueArgs} args - Arguments to find a ActivityReaction
+     * @example
+     * // Get one ActivityReaction
+     * const activityReaction = await prisma.activityReaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ActivityReactionFindUniqueArgs>(args: SelectSubset<T, ActivityReactionFindUniqueArgs<ExtArgs>>): Prisma__ActivityReactionClient<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ActivityReaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ActivityReactionFindUniqueOrThrowArgs} args - Arguments to find a ActivityReaction
+     * @example
+     * // Get one ActivityReaction
+     * const activityReaction = await prisma.activityReaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ActivityReactionFindUniqueOrThrowArgs>(args: SelectSubset<T, ActivityReactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ActivityReactionClient<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ActivityReaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ActivityReactionFindFirstArgs} args - Arguments to find a ActivityReaction
+     * @example
+     * // Get one ActivityReaction
+     * const activityReaction = await prisma.activityReaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ActivityReactionFindFirstArgs>(args?: SelectSubset<T, ActivityReactionFindFirstArgs<ExtArgs>>): Prisma__ActivityReactionClient<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ActivityReaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ActivityReactionFindFirstOrThrowArgs} args - Arguments to find a ActivityReaction
+     * @example
+     * // Get one ActivityReaction
+     * const activityReaction = await prisma.activityReaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ActivityReactionFindFirstOrThrowArgs>(args?: SelectSubset<T, ActivityReactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ActivityReactionClient<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ActivityReactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ActivityReactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ActivityReactions
+     * const activityReactions = await prisma.activityReaction.findMany()
+     * 
+     * // Get first 10 ActivityReactions
+     * const activityReactions = await prisma.activityReaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const activityReactionWithIdOnly = await prisma.activityReaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ActivityReactionFindManyArgs>(args?: SelectSubset<T, ActivityReactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ActivityReaction.
+     * @param {ActivityReactionCreateArgs} args - Arguments to create a ActivityReaction.
+     * @example
+     * // Create one ActivityReaction
+     * const ActivityReaction = await prisma.activityReaction.create({
+     *   data: {
+     *     // ... data to create a ActivityReaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends ActivityReactionCreateArgs>(args: SelectSubset<T, ActivityReactionCreateArgs<ExtArgs>>): Prisma__ActivityReactionClient<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ActivityReactions.
+     * @param {ActivityReactionCreateManyArgs} args - Arguments to create many ActivityReactions.
+     * @example
+     * // Create many ActivityReactions
+     * const activityReaction = await prisma.activityReaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ActivityReactionCreateManyArgs>(args?: SelectSubset<T, ActivityReactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ActivityReactions and returns the data saved in the database.
+     * @param {ActivityReactionCreateManyAndReturnArgs} args - Arguments to create many ActivityReactions.
+     * @example
+     * // Create many ActivityReactions
+     * const activityReaction = await prisma.activityReaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ActivityReactions and only return the `id`
+     * const activityReactionWithIdOnly = await prisma.activityReaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ActivityReactionCreateManyAndReturnArgs>(args?: SelectSubset<T, ActivityReactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ActivityReaction.
+     * @param {ActivityReactionDeleteArgs} args - Arguments to delete one ActivityReaction.
+     * @example
+     * // Delete one ActivityReaction
+     * const ActivityReaction = await prisma.activityReaction.delete({
+     *   where: {
+     *     // ... filter to delete one ActivityReaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ActivityReactionDeleteArgs>(args: SelectSubset<T, ActivityReactionDeleteArgs<ExtArgs>>): Prisma__ActivityReactionClient<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ActivityReaction.
+     * @param {ActivityReactionUpdateArgs} args - Arguments to update one ActivityReaction.
+     * @example
+     * // Update one ActivityReaction
+     * const activityReaction = await prisma.activityReaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ActivityReactionUpdateArgs>(args: SelectSubset<T, ActivityReactionUpdateArgs<ExtArgs>>): Prisma__ActivityReactionClient<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ActivityReactions.
+     * @param {ActivityReactionDeleteManyArgs} args - Arguments to filter ActivityReactions to delete.
+     * @example
+     * // Delete a few ActivityReactions
+     * const { count } = await prisma.activityReaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ActivityReactionDeleteManyArgs>(args?: SelectSubset<T, ActivityReactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ActivityReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ActivityReactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ActivityReactions
+     * const activityReaction = await prisma.activityReaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ActivityReactionUpdateManyArgs>(args: SelectSubset<T, ActivityReactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ActivityReactions and returns the data updated in the database.
+     * @param {ActivityReactionUpdateManyAndReturnArgs} args - Arguments to update many ActivityReactions.
+     * @example
+     * // Update many ActivityReactions
+     * const activityReaction = await prisma.activityReaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ActivityReactions and only return the `id`
+     * const activityReactionWithIdOnly = await prisma.activityReaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ActivityReactionUpdateManyAndReturnArgs>(args: SelectSubset<T, ActivityReactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ActivityReaction.
+     * @param {ActivityReactionUpsertArgs} args - Arguments to update or create a ActivityReaction.
+     * @example
+     * // Update or create a ActivityReaction
+     * const activityReaction = await prisma.activityReaction.upsert({
+     *   create: {
+     *     // ... data to create a ActivityReaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ActivityReaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ActivityReactionUpsertArgs>(args: SelectSubset<T, ActivityReactionUpsertArgs<ExtArgs>>): Prisma__ActivityReactionClient<$Result.GetResult<Prisma.$ActivityReactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ActivityReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ActivityReactionCountArgs} args - Arguments to filter ActivityReactions to count.
+     * @example
+     * // Count the number of ActivityReactions
+     * const count = await prisma.activityReaction.count({
+     *   where: {
+     *     // ... the filter for the ActivityReactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ActivityReactionCountArgs>(
+      args?: Subset<T, ActivityReactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ActivityReactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ActivityReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ActivityReactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ActivityReactionAggregateArgs>(args: Subset<T, ActivityReactionAggregateArgs>): Prisma.PrismaPromise<GetActivityReactionAggregateType<T>>
+
+    /**
+     * Group by ActivityReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ActivityReactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ActivityReactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ActivityReactionGroupByArgs['orderBy'] }
+        : { orderBy?: ActivityReactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ActivityReactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetActivityReactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ActivityReaction model
+   */
+  readonly fields: ActivityReactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ActivityReaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ActivityReactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    activity<T extends ActivityDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ActivityDefaultArgs<ExtArgs>>): Prisma__ActivityClient<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ActivityReaction model
+   */
+  interface ActivityReactionFieldRefs {
+    readonly id: FieldRef<"ActivityReaction", 'Int'>
+    readonly activityId: FieldRef<"ActivityReaction", 'Int'>
+    readonly userId: FieldRef<"ActivityReaction", 'Int'>
+    readonly type: FieldRef<"ActivityReaction", 'ReactionType'>
+    readonly createdAt: FieldRef<"ActivityReaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ActivityReaction findUnique
+   */
+  export type ActivityReactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ActivityReaction to fetch.
+     */
+    where: ActivityReactionWhereUniqueInput
+  }
+
+  /**
+   * ActivityReaction findUniqueOrThrow
+   */
+  export type ActivityReactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ActivityReaction to fetch.
+     */
+    where: ActivityReactionWhereUniqueInput
+  }
+
+  /**
+   * ActivityReaction findFirst
+   */
+  export type ActivityReactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ActivityReaction to fetch.
+     */
+    where?: ActivityReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ActivityReactions to fetch.
+     */
+    orderBy?: ActivityReactionOrderByWithRelationInput | ActivityReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ActivityReactions.
+     */
+    cursor?: ActivityReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ActivityReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ActivityReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ActivityReactions.
+     */
+    distinct?: ActivityReactionScalarFieldEnum | ActivityReactionScalarFieldEnum[]
+  }
+
+  /**
+   * ActivityReaction findFirstOrThrow
+   */
+  export type ActivityReactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ActivityReaction to fetch.
+     */
+    where?: ActivityReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ActivityReactions to fetch.
+     */
+    orderBy?: ActivityReactionOrderByWithRelationInput | ActivityReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ActivityReactions.
+     */
+    cursor?: ActivityReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ActivityReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ActivityReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ActivityReactions.
+     */
+    distinct?: ActivityReactionScalarFieldEnum | ActivityReactionScalarFieldEnum[]
+  }
+
+  /**
+   * ActivityReaction findMany
+   */
+  export type ActivityReactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ActivityReactions to fetch.
+     */
+    where?: ActivityReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ActivityReactions to fetch.
+     */
+    orderBy?: ActivityReactionOrderByWithRelationInput | ActivityReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ActivityReactions.
+     */
+    cursor?: ActivityReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ActivityReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ActivityReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ActivityReactions.
+     */
+    distinct?: ActivityReactionScalarFieldEnum | ActivityReactionScalarFieldEnum[]
+  }
+
+  /**
+   * ActivityReaction create
+   */
+  export type ActivityReactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ActivityReaction.
+     */
+    data: XOR<ActivityReactionCreateInput, ActivityReactionUncheckedCreateInput>
+  }
+
+  /**
+   * ActivityReaction createMany
+   */
+  export type ActivityReactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ActivityReactions.
+     */
+    data: ActivityReactionCreateManyInput | ActivityReactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ActivityReaction createManyAndReturn
+   */
+  export type ActivityReactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ActivityReactions.
+     */
+    data: ActivityReactionCreateManyInput | ActivityReactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ActivityReaction update
+   */
+  export type ActivityReactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ActivityReaction.
+     */
+    data: XOR<ActivityReactionUpdateInput, ActivityReactionUncheckedUpdateInput>
+    /**
+     * Choose, which ActivityReaction to update.
+     */
+    where: ActivityReactionWhereUniqueInput
+  }
+
+  /**
+   * ActivityReaction updateMany
+   */
+  export type ActivityReactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ActivityReactions.
+     */
+    data: XOR<ActivityReactionUpdateManyMutationInput, ActivityReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which ActivityReactions to update
+     */
+    where?: ActivityReactionWhereInput
+    /**
+     * Limit how many ActivityReactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ActivityReaction updateManyAndReturn
+   */
+  export type ActivityReactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * The data used to update ActivityReactions.
+     */
+    data: XOR<ActivityReactionUpdateManyMutationInput, ActivityReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which ActivityReactions to update
+     */
+    where?: ActivityReactionWhereInput
+    /**
+     * Limit how many ActivityReactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ActivityReaction upsert
+   */
+  export type ActivityReactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ActivityReaction to update in case it exists.
+     */
+    where: ActivityReactionWhereUniqueInput
+    /**
+     * In case the ActivityReaction found by the `where` argument doesn't exist, create a new ActivityReaction with this data.
+     */
+    create: XOR<ActivityReactionCreateInput, ActivityReactionUncheckedCreateInput>
+    /**
+     * In case the ActivityReaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ActivityReactionUpdateInput, ActivityReactionUncheckedUpdateInput>
+  }
+
+  /**
+   * ActivityReaction delete
+   */
+  export type ActivityReactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+    /**
+     * Filter which ActivityReaction to delete.
+     */
+    where: ActivityReactionWhereUniqueInput
+  }
+
+  /**
+   * ActivityReaction deleteMany
+   */
+  export type ActivityReactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ActivityReactions to delete
+     */
+    where?: ActivityReactionWhereInput
+    /**
+     * Limit how many ActivityReactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ActivityReaction without action
+   */
+  export type ActivityReactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ActivityReaction
+     */
+    select?: ActivityReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ActivityReaction
+     */
+    omit?: ActivityReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityReactionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -20761,6 +22079,17 @@ export namespace Prisma {
   };
 
   export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+  export const ActivityReactionScalarFieldEnum: {
+    id: 'id',
+    activityId: 'activityId',
+    userId: 'userId',
+    type: 'type',
+    createdAt: 'createdAt'
+  };
+
+  export type ActivityReactionScalarFieldEnum = (typeof ActivityReactionScalarFieldEnum)[keyof typeof ActivityReactionScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -21038,6 +22367,20 @@ export namespace Prisma {
    */
   export type ListEnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType[]'>
     
+
+
+  /**
+   * Reference to a field of type 'ReactionType'
+   */
+  export type EnumReactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReactionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReactionType[]'
+   */
+  export type ListEnumReactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReactionType[]'>
+    
   /**
    * Deep Input Types
    */
@@ -21074,6 +22417,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionListRelationFilter
     notifications?: NotificationListRelationFilter
     notificationsCaused?: NotificationListRelationFilter
+    reactions?: ActivityReactionListRelationFilter
     sessions?: SessionListRelationFilter
     accounts?: AccountListRelationFilter
   }
@@ -21106,6 +22450,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionOrderByRelationAggregateInput
     notifications?: NotificationOrderByRelationAggregateInput
     notificationsCaused?: NotificationOrderByRelationAggregateInput
+    reactions?: ActivityReactionOrderByRelationAggregateInput
     sessions?: SessionOrderByRelationAggregateInput
     accounts?: AccountOrderByRelationAggregateInput
   }
@@ -21141,6 +22486,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionListRelationFilter
     notifications?: NotificationListRelationFilter
     notificationsCaused?: NotificationListRelationFilter
+    reactions?: ActivityReactionListRelationFilter
     sessions?: SessionListRelationFilter
     accounts?: AccountListRelationFilter
   }, "id" | "email" | "username">
@@ -21841,6 +23187,7 @@ export namespace Prisma {
     metadata?: JsonNullableFilter<"Activity">
     createdAt?: DateTimeFilter<"Activity"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reactions?: ActivityReactionListRelationFilter
   }
 
   export type ActivityOrderByWithRelationInput = {
@@ -21852,6 +23199,7 @@ export namespace Prisma {
     metadata?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     user?: UserOrderByWithRelationInput
+    reactions?: ActivityReactionOrderByRelationAggregateInput
   }
 
   export type ActivityWhereUniqueInput = Prisma.AtLeast<{
@@ -21866,6 +23214,7 @@ export namespace Prisma {
     metadata?: JsonNullableFilter<"Activity">
     createdAt?: DateTimeFilter<"Activity"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reactions?: ActivityReactionListRelationFilter
   }, "id">
 
   export type ActivityOrderByWithAggregationInput = {
@@ -22339,6 +23688,67 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
   }
 
+  export type ActivityReactionWhereInput = {
+    AND?: ActivityReactionWhereInput | ActivityReactionWhereInput[]
+    OR?: ActivityReactionWhereInput[]
+    NOT?: ActivityReactionWhereInput | ActivityReactionWhereInput[]
+    id?: IntFilter<"ActivityReaction"> | number
+    activityId?: IntFilter<"ActivityReaction"> | number
+    userId?: IntFilter<"ActivityReaction"> | number
+    type?: EnumReactionTypeFilter<"ActivityReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"ActivityReaction"> | Date | string
+    activity?: XOR<ActivityScalarRelationFilter, ActivityWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ActivityReactionOrderByWithRelationInput = {
+    id?: SortOrder
+    activityId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+    activity?: ActivityOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type ActivityReactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    activityId_userId?: ActivityReactionActivityIdUserIdCompoundUniqueInput
+    AND?: ActivityReactionWhereInput | ActivityReactionWhereInput[]
+    OR?: ActivityReactionWhereInput[]
+    NOT?: ActivityReactionWhereInput | ActivityReactionWhereInput[]
+    activityId?: IntFilter<"ActivityReaction"> | number
+    userId?: IntFilter<"ActivityReaction"> | number
+    type?: EnumReactionTypeFilter<"ActivityReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"ActivityReaction"> | Date | string
+    activity?: XOR<ActivityScalarRelationFilter, ActivityWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "activityId_userId">
+
+  export type ActivityReactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    activityId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+    _count?: ActivityReactionCountOrderByAggregateInput
+    _avg?: ActivityReactionAvgOrderByAggregateInput
+    _max?: ActivityReactionMaxOrderByAggregateInput
+    _min?: ActivityReactionMinOrderByAggregateInput
+    _sum?: ActivityReactionSumOrderByAggregateInput
+  }
+
+  export type ActivityReactionScalarWhereWithAggregatesInput = {
+    AND?: ActivityReactionScalarWhereWithAggregatesInput | ActivityReactionScalarWhereWithAggregatesInput[]
+    OR?: ActivityReactionScalarWhereWithAggregatesInput[]
+    NOT?: ActivityReactionScalarWhereWithAggregatesInput | ActivityReactionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ActivityReaction"> | number
+    activityId?: IntWithAggregatesFilter<"ActivityReaction"> | number
+    userId?: IntWithAggregatesFilter<"ActivityReaction"> | number
+    type?: EnumReactionTypeWithAggregatesFilter<"ActivityReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeWithAggregatesFilter<"ActivityReaction"> | Date | string
+  }
+
   export type UserCreateInput = {
     name: string
     email: string
@@ -22366,6 +23776,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -22398,6 +23809,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -22429,6 +23841,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -22461,6 +23874,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -23206,6 +24620,7 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     user: UserCreateNestedOneWithoutActivitiesInput
+    reactions?: ActivityReactionCreateNestedManyWithoutActivityInput
   }
 
   export type ActivityUncheckedCreateInput = {
@@ -23216,6 +24631,7 @@ export namespace Prisma {
     mediaType?: $Enums.TmdbMediaType | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutActivityInput
   }
 
   export type ActivityUpdateInput = {
@@ -23225,6 +24641,7 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutActivitiesNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutActivityNestedInput
   }
 
   export type ActivityUncheckedUpdateInput = {
@@ -23235,6 +24652,7 @@ export namespace Prisma {
     mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutActivityNestedInput
   }
 
   export type ActivityCreateManyInput = {
@@ -23725,6 +25143,57 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ActivityReactionCreateInput = {
+    type: $Enums.ReactionType
+    createdAt?: Date | string
+    activity: ActivityCreateNestedOneWithoutReactionsInput
+    user: UserCreateNestedOneWithoutReactionsInput
+  }
+
+  export type ActivityReactionUncheckedCreateInput = {
+    id?: number
+    activityId: number
+    userId: number
+    type: $Enums.ReactionType
+    createdAt?: Date | string
+  }
+
+  export type ActivityReactionUpdateInput = {
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activity?: ActivityUpdateOneRequiredWithoutReactionsNestedInput
+    user?: UserUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type ActivityReactionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    activityId?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ActivityReactionCreateManyInput = {
+    id?: number
+    activityId: number
+    userId: number
+    type: $Enums.ReactionType
+    createdAt?: Date | string
+  }
+
+  export type ActivityReactionUpdateManyMutationInput = {
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ActivityReactionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    activityId?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -23849,6 +25318,12 @@ export namespace Prisma {
     none?: NotificationWhereInput
   }
 
+  export type ActivityReactionListRelationFilter = {
+    every?: ActivityReactionWhereInput
+    some?: ActivityReactionWhereInput
+    none?: ActivityReactionWhereInput
+  }
+
   export type SessionListRelationFilter = {
     every?: SessionWhereInput
     some?: SessionWhereInput
@@ -23895,6 +25370,10 @@ export namespace Prisma {
   }
 
   export type NotificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ActivityReactionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -25115,6 +26594,69 @@ export namespace Prisma {
     _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
   }
 
+  export type EnumReactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReactionTypeFilter<$PrismaModel> | $Enums.ReactionType
+  }
+
+  export type ActivityScalarRelationFilter = {
+    is?: ActivityWhereInput
+    isNot?: ActivityWhereInput
+  }
+
+  export type ActivityReactionActivityIdUserIdCompoundUniqueInput = {
+    activityId: number
+    userId: number
+  }
+
+  export type ActivityReactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    activityId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ActivityReactionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    activityId?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type ActivityReactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    activityId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ActivityReactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    activityId?: SortOrder
+    userId?: SortOrder
+    type?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ActivityReactionSumOrderByAggregateInput = {
+    id?: SortOrder
+    activityId?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type EnumReactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumReactionTypeFilter<$PrismaModel>
+  }
+
   export type WatchlistItemCreateNestedManyWithoutUserInput = {
     create?: XOR<WatchlistItemCreateWithoutUserInput, WatchlistItemUncheckedCreateWithoutUserInput> | WatchlistItemCreateWithoutUserInput[] | WatchlistItemUncheckedCreateWithoutUserInput[]
     connectOrCreate?: WatchlistItemCreateOrConnectWithoutUserInput | WatchlistItemCreateOrConnectWithoutUserInput[]
@@ -25196,6 +26738,13 @@ export namespace Prisma {
     connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
     createMany?: NotificationCreateManyActorInputEnvelope
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type ActivityReactionCreateNestedManyWithoutUserInput = {
+    create?: XOR<ActivityReactionCreateWithoutUserInput, ActivityReactionUncheckedCreateWithoutUserInput> | ActivityReactionCreateWithoutUserInput[] | ActivityReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ActivityReactionCreateOrConnectWithoutUserInput | ActivityReactionCreateOrConnectWithoutUserInput[]
+    createMany?: ActivityReactionCreateManyUserInputEnvelope
+    connect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
   }
 
   export type SessionCreateNestedManyWithoutUserInput = {
@@ -25293,6 +26842,13 @@ export namespace Prisma {
     connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
     createMany?: NotificationCreateManyActorInputEnvelope
     connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type ActivityReactionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ActivityReactionCreateWithoutUserInput, ActivityReactionUncheckedCreateWithoutUserInput> | ActivityReactionCreateWithoutUserInput[] | ActivityReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ActivityReactionCreateOrConnectWithoutUserInput | ActivityReactionCreateOrConnectWithoutUserInput[]
+    createMany?: ActivityReactionCreateManyUserInputEnvelope
+    connect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
   }
 
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
@@ -25497,6 +27053,20 @@ export namespace Prisma {
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
+  export type ActivityReactionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ActivityReactionCreateWithoutUserInput, ActivityReactionUncheckedCreateWithoutUserInput> | ActivityReactionCreateWithoutUserInput[] | ActivityReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ActivityReactionCreateOrConnectWithoutUserInput | ActivityReactionCreateOrConnectWithoutUserInput[]
+    upsert?: ActivityReactionUpsertWithWhereUniqueWithoutUserInput | ActivityReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ActivityReactionCreateManyUserInputEnvelope
+    set?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    disconnect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    delete?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    connect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    update?: ActivityReactionUpdateWithWhereUniqueWithoutUserInput | ActivityReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ActivityReactionUpdateManyWithWhereWithoutUserInput | ActivityReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ActivityReactionScalarWhereInput | ActivityReactionScalarWhereInput[]
+  }
+
   export type SessionUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -25695,6 +27265,20 @@ export namespace Prisma {
     update?: NotificationUpdateWithWhereUniqueWithoutActorInput | NotificationUpdateWithWhereUniqueWithoutActorInput[]
     updateMany?: NotificationUpdateManyWithWhereWithoutActorInput | NotificationUpdateManyWithWhereWithoutActorInput[]
     deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type ActivityReactionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ActivityReactionCreateWithoutUserInput, ActivityReactionUncheckedCreateWithoutUserInput> | ActivityReactionCreateWithoutUserInput[] | ActivityReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ActivityReactionCreateOrConnectWithoutUserInput | ActivityReactionCreateOrConnectWithoutUserInput[]
+    upsert?: ActivityReactionUpsertWithWhereUniqueWithoutUserInput | ActivityReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ActivityReactionCreateManyUserInputEnvelope
+    set?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    disconnect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    delete?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    connect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    update?: ActivityReactionUpdateWithWhereUniqueWithoutUserInput | ActivityReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ActivityReactionUpdateManyWithWhereWithoutUserInput | ActivityReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ActivityReactionScalarWhereInput | ActivityReactionScalarWhereInput[]
   }
 
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
@@ -26041,6 +27625,20 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type ActivityReactionCreateNestedManyWithoutActivityInput = {
+    create?: XOR<ActivityReactionCreateWithoutActivityInput, ActivityReactionUncheckedCreateWithoutActivityInput> | ActivityReactionCreateWithoutActivityInput[] | ActivityReactionUncheckedCreateWithoutActivityInput[]
+    connectOrCreate?: ActivityReactionCreateOrConnectWithoutActivityInput | ActivityReactionCreateOrConnectWithoutActivityInput[]
+    createMany?: ActivityReactionCreateManyActivityInputEnvelope
+    connect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+  }
+
+  export type ActivityReactionUncheckedCreateNestedManyWithoutActivityInput = {
+    create?: XOR<ActivityReactionCreateWithoutActivityInput, ActivityReactionUncheckedCreateWithoutActivityInput> | ActivityReactionCreateWithoutActivityInput[] | ActivityReactionUncheckedCreateWithoutActivityInput[]
+    connectOrCreate?: ActivityReactionCreateOrConnectWithoutActivityInput | ActivityReactionCreateOrConnectWithoutActivityInput[]
+    createMany?: ActivityReactionCreateManyActivityInputEnvelope
+    connect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+  }
+
   export type EnumActivityTypeFieldUpdateOperationsInput = {
     set?: $Enums.ActivityType
   }
@@ -26055,6 +27653,34 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutActivitiesInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutActivitiesInput, UserUpdateWithoutActivitiesInput>, UserUncheckedUpdateWithoutActivitiesInput>
+  }
+
+  export type ActivityReactionUpdateManyWithoutActivityNestedInput = {
+    create?: XOR<ActivityReactionCreateWithoutActivityInput, ActivityReactionUncheckedCreateWithoutActivityInput> | ActivityReactionCreateWithoutActivityInput[] | ActivityReactionUncheckedCreateWithoutActivityInput[]
+    connectOrCreate?: ActivityReactionCreateOrConnectWithoutActivityInput | ActivityReactionCreateOrConnectWithoutActivityInput[]
+    upsert?: ActivityReactionUpsertWithWhereUniqueWithoutActivityInput | ActivityReactionUpsertWithWhereUniqueWithoutActivityInput[]
+    createMany?: ActivityReactionCreateManyActivityInputEnvelope
+    set?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    disconnect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    delete?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    connect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    update?: ActivityReactionUpdateWithWhereUniqueWithoutActivityInput | ActivityReactionUpdateWithWhereUniqueWithoutActivityInput[]
+    updateMany?: ActivityReactionUpdateManyWithWhereWithoutActivityInput | ActivityReactionUpdateManyWithWhereWithoutActivityInput[]
+    deleteMany?: ActivityReactionScalarWhereInput | ActivityReactionScalarWhereInput[]
+  }
+
+  export type ActivityReactionUncheckedUpdateManyWithoutActivityNestedInput = {
+    create?: XOR<ActivityReactionCreateWithoutActivityInput, ActivityReactionUncheckedCreateWithoutActivityInput> | ActivityReactionCreateWithoutActivityInput[] | ActivityReactionUncheckedCreateWithoutActivityInput[]
+    connectOrCreate?: ActivityReactionCreateOrConnectWithoutActivityInput | ActivityReactionCreateOrConnectWithoutActivityInput[]
+    upsert?: ActivityReactionUpsertWithWhereUniqueWithoutActivityInput | ActivityReactionUpsertWithWhereUniqueWithoutActivityInput[]
+    createMany?: ActivityReactionCreateManyActivityInputEnvelope
+    set?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    disconnect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    delete?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    connect?: ActivityReactionWhereUniqueInput | ActivityReactionWhereUniqueInput[]
+    update?: ActivityReactionUpdateWithWhereUniqueWithoutActivityInput | ActivityReactionUpdateWithWhereUniqueWithoutActivityInput[]
+    updateMany?: ActivityReactionUpdateManyWithWhereWithoutActivityInput | ActivityReactionUpdateManyWithWhereWithoutActivityInput[]
+    deleteMany?: ActivityReactionScalarWhereInput | ActivityReactionScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -26213,6 +27839,38 @@ export namespace Prisma {
     delete?: TitleSuggestionWhereInput | boolean
     connect?: TitleSuggestionWhereUniqueInput
     update?: XOR<XOR<TitleSuggestionUpdateToOneWithWhereWithoutNotificationsInput, TitleSuggestionUpdateWithoutNotificationsInput>, TitleSuggestionUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type ActivityCreateNestedOneWithoutReactionsInput = {
+    create?: XOR<ActivityCreateWithoutReactionsInput, ActivityUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: ActivityCreateOrConnectWithoutReactionsInput
+    connect?: ActivityWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutReactionsInput = {
+    create?: XOR<UserCreateWithoutReactionsInput, UserUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReactionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumReactionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ReactionType
+  }
+
+  export type ActivityUpdateOneRequiredWithoutReactionsNestedInput = {
+    create?: XOR<ActivityCreateWithoutReactionsInput, ActivityUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: ActivityCreateOrConnectWithoutReactionsInput
+    upsert?: ActivityUpsertWithoutReactionsInput
+    connect?: ActivityWhereUniqueInput
+    update?: XOR<XOR<ActivityUpdateToOneWithWhereWithoutReactionsInput, ActivityUpdateWithoutReactionsInput>, ActivityUncheckedUpdateWithoutReactionsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutReactionsNestedInput = {
+    create?: XOR<UserCreateWithoutReactionsInput, UserUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReactionsInput
+    upsert?: UserUpsertWithoutReactionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReactionsInput, UserUpdateWithoutReactionsInput>, UserUncheckedUpdateWithoutReactionsInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -26669,6 +28327,23 @@ export namespace Prisma {
     _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumReactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReactionTypeFilter<$PrismaModel> | $Enums.ReactionType
+  }
+
+  export type NestedEnumReactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumReactionTypeFilter<$PrismaModel>
+  }
+
   export type WatchlistItemCreateWithoutUserInput = {
     tmdbId: number
     mediaType: $Enums.TmdbMediaType
@@ -26885,6 +28560,7 @@ export namespace Prisma {
     mediaType?: $Enums.TmdbMediaType | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    reactions?: ActivityReactionCreateNestedManyWithoutActivityInput
   }
 
   export type ActivityUncheckedCreateWithoutUserInput = {
@@ -26894,6 +28570,7 @@ export namespace Prisma {
     mediaType?: $Enums.TmdbMediaType | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutActivityInput
   }
 
   export type ActivityCreateOrConnectWithoutUserInput = {
@@ -27031,6 +28708,29 @@ export namespace Prisma {
 
   export type NotificationCreateManyActorInputEnvelope = {
     data: NotificationCreateManyActorInput | NotificationCreateManyActorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ActivityReactionCreateWithoutUserInput = {
+    type: $Enums.ReactionType
+    createdAt?: Date | string
+    activity: ActivityCreateNestedOneWithoutReactionsInput
+  }
+
+  export type ActivityReactionUncheckedCreateWithoutUserInput = {
+    id?: number
+    activityId: number
+    type: $Enums.ReactionType
+    createdAt?: Date | string
+  }
+
+  export type ActivityReactionCreateOrConnectWithoutUserInput = {
+    where: ActivityReactionWhereUniqueInput
+    create: XOR<ActivityReactionCreateWithoutUserInput, ActivityReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ActivityReactionCreateManyUserInputEnvelope = {
+    data: ActivityReactionCreateManyUserInput | ActivityReactionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -27440,6 +29140,33 @@ export namespace Prisma {
     data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutActorInput>
   }
 
+  export type ActivityReactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: ActivityReactionWhereUniqueInput
+    update: XOR<ActivityReactionUpdateWithoutUserInput, ActivityReactionUncheckedUpdateWithoutUserInput>
+    create: XOR<ActivityReactionCreateWithoutUserInput, ActivityReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ActivityReactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: ActivityReactionWhereUniqueInput
+    data: XOR<ActivityReactionUpdateWithoutUserInput, ActivityReactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ActivityReactionUpdateManyWithWhereWithoutUserInput = {
+    where: ActivityReactionScalarWhereInput
+    data: XOR<ActivityReactionUpdateManyMutationInput, ActivityReactionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ActivityReactionScalarWhereInput = {
+    AND?: ActivityReactionScalarWhereInput | ActivityReactionScalarWhereInput[]
+    OR?: ActivityReactionScalarWhereInput[]
+    NOT?: ActivityReactionScalarWhereInput | ActivityReactionScalarWhereInput[]
+    id?: IntFilter<"ActivityReaction"> | number
+    activityId?: IntFilter<"ActivityReaction"> | number
+    userId?: IntFilter<"ActivityReaction"> | number
+    type?: EnumReactionTypeFilter<"ActivityReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"ActivityReaction"> | Date | string
+  }
+
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
     where: SessionWhereUniqueInput
     update: XOR<SessionUpdateWithoutUserInput, SessionUncheckedUpdateWithoutUserInput>
@@ -27633,6 +29360,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -27664,6 +29392,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -27766,6 +29495,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -27797,6 +29527,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -27889,6 +29620,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -27920,6 +29652,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -27966,6 +29699,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -27997,6 +29731,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -28027,6 +29762,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -28058,6 +29794,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -28104,6 +29841,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -28135,6 +29873,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -28165,6 +29904,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -28196,6 +29936,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -28298,6 +30039,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -28329,6 +30071,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -28421,6 +30164,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -28452,6 +30196,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -28487,6 +30232,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -28518,6 +30264,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -28564,6 +30311,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -28595,6 +30343,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -28636,6 +30385,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -28667,6 +30417,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -28697,6 +30448,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -28728,6 +30480,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -28835,6 +30588,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -28866,6 +30620,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -28946,6 +30701,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -28977,6 +30733,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -28984,6 +30741,29 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutActivitiesInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutActivitiesInput, UserUncheckedCreateWithoutActivitiesInput>
+  }
+
+  export type ActivityReactionCreateWithoutActivityInput = {
+    type: $Enums.ReactionType
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutReactionsInput
+  }
+
+  export type ActivityReactionUncheckedCreateWithoutActivityInput = {
+    id?: number
+    userId: number
+    type: $Enums.ReactionType
+    createdAt?: Date | string
+  }
+
+  export type ActivityReactionCreateOrConnectWithoutActivityInput = {
+    where: ActivityReactionWhereUniqueInput
+    create: XOR<ActivityReactionCreateWithoutActivityInput, ActivityReactionUncheckedCreateWithoutActivityInput>
+  }
+
+  export type ActivityReactionCreateManyActivityInputEnvelope = {
+    data: ActivityReactionCreateManyActivityInput | ActivityReactionCreateManyActivityInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutActivitiesInput = {
@@ -29023,6 +30803,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -29054,8 +30835,25 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ActivityReactionUpsertWithWhereUniqueWithoutActivityInput = {
+    where: ActivityReactionWhereUniqueInput
+    update: XOR<ActivityReactionUpdateWithoutActivityInput, ActivityReactionUncheckedUpdateWithoutActivityInput>
+    create: XOR<ActivityReactionCreateWithoutActivityInput, ActivityReactionUncheckedCreateWithoutActivityInput>
+  }
+
+  export type ActivityReactionUpdateWithWhereUniqueWithoutActivityInput = {
+    where: ActivityReactionWhereUniqueInput
+    data: XOR<ActivityReactionUpdateWithoutActivityInput, ActivityReactionUncheckedUpdateWithoutActivityInput>
+  }
+
+  export type ActivityReactionUpdateManyWithWhereWithoutActivityInput = {
+    where: ActivityReactionScalarWhereInput
+    data: XOR<ActivityReactionUpdateManyMutationInput, ActivityReactionUncheckedUpdateManyWithoutActivityInput>
   }
 
   export type UserCreateWithoutSessionsInput = {
@@ -29085,6 +30883,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
 
@@ -29116,6 +30915,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -29162,6 +30962,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
 
@@ -29193,6 +30994,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -29223,6 +31025,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
   }
 
@@ -29254,6 +31057,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -29300,6 +31104,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
   }
 
@@ -29331,6 +31136,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -29360,6 +31166,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -29391,6 +31198,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -29426,6 +31234,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -29457,6 +31266,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -29534,6 +31344,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -29565,6 +31376,7 @@ export namespace Prisma {
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -29606,6 +31418,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -29637,6 +31450,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -29683,6 +31497,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -29714,6 +31529,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -29749,6 +31565,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
     suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
+    reactions?: ActivityReactionCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -29780,6 +31597,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
     suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ActivityReactionUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -29854,6 +31672,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -29885,6 +31704,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -29926,6 +31746,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
     suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
+    reactions?: ActivityReactionUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -29957,6 +31778,7 @@ export namespace Prisma {
     suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
     suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -29993,6 +31815,202 @@ export namespace Prisma {
     status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ActivityCreateWithoutReactionsInput = {
+    type: $Enums.ActivityType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutActivitiesInput
+  }
+
+  export type ActivityUncheckedCreateWithoutReactionsInput = {
+    id?: number
+    userId: number
+    type: $Enums.ActivityType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ActivityCreateOrConnectWithoutReactionsInput = {
+    where: ActivityWhereUniqueInput
+    create: XOR<ActivityCreateWithoutReactionsInput, ActivityUncheckedCreateWithoutReactionsInput>
+  }
+
+  export type UserCreateWithoutReactionsInput = {
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationCreateNestedManyWithoutUserInput
+    following?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutReactionsInput = {
+    id?: number
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileUncheckedCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationUncheckedCreateNestedManyWithoutUserInput
+    following?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutReactionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutReactionsInput, UserUncheckedCreateWithoutReactionsInput>
+  }
+
+  export type ActivityUpsertWithoutReactionsInput = {
+    update: XOR<ActivityUpdateWithoutReactionsInput, ActivityUncheckedUpdateWithoutReactionsInput>
+    create: XOR<ActivityCreateWithoutReactionsInput, ActivityUncheckedCreateWithoutReactionsInput>
+    where?: ActivityWhereInput
+  }
+
+  export type ActivityUpdateToOneWithWhereWithoutReactionsInput = {
+    where?: ActivityWhereInput
+    data: XOR<ActivityUpdateWithoutReactionsInput, ActivityUncheckedUpdateWithoutReactionsInput>
+  }
+
+  export type ActivityUpdateWithoutReactionsInput = {
+    type?: EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutActivitiesNestedInput
+  }
+
+  export type ActivityUncheckedUpdateWithoutReactionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    type?: EnumActivityTypeFieldUpdateOperationsInput | $Enums.ActivityType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutReactionsInput = {
+    update: XOR<UserUpdateWithoutReactionsInput, UserUncheckedUpdateWithoutReactionsInput>
+    create: XOR<UserCreateWithoutReactionsInput, UserUncheckedCreateWithoutReactionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutReactionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutReactionsInput, UserUncheckedUpdateWithoutReactionsInput>
+  }
+
+  export type UserUpdateWithoutReactionsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUpdateManyWithoutUserNestedInput
+    following?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutReactionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUncheckedUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUncheckedUpdateManyWithoutUserNestedInput
+    following?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type WatchlistItemCreateManyUserInput = {
@@ -30102,6 +32120,13 @@ export namespace Prisma {
     mediaType?: $Enums.TmdbMediaType | null
     suggestionId?: number | null
     readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type ActivityReactionCreateManyUserInput = {
+    id?: number
+    activityId: number
+    type: $Enums.ReactionType
     createdAt?: Date | string
   }
 
@@ -30303,6 +32328,7 @@ export namespace Prisma {
     mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reactions?: ActivityReactionUpdateManyWithoutActivityNestedInput
   }
 
   export type ActivityUncheckedUpdateWithoutUserInput = {
@@ -30312,6 +32338,7 @@ export namespace Prisma {
     mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reactions?: ActivityReactionUncheckedUpdateManyWithoutActivityNestedInput
   }
 
   export type ActivityUncheckedUpdateManyWithoutUserInput = {
@@ -30452,6 +32479,26 @@ export namespace Prisma {
     mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
     suggestionId?: NullableIntFieldUpdateOperationsInput | number | null
     readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ActivityReactionUpdateWithoutUserInput = {
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activity?: ActivityUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type ActivityReactionUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    activityId?: IntFieldUpdateOperationsInput | number
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ActivityReactionUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    activityId?: IntFieldUpdateOperationsInput | number
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -30675,6 +32722,33 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ActivityReactionCreateManyActivityInput = {
+    id?: number
+    userId: number
+    type: $Enums.ReactionType
+    createdAt?: Date | string
+  }
+
+  export type ActivityReactionUpdateWithoutActivityInput = {
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type ActivityReactionUncheckedUpdateWithoutActivityInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ActivityReactionUncheckedUpdateManyWithoutActivityInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    type?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type NotificationCreateManySuggestionInput = {
