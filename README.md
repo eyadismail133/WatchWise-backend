@@ -671,3 +671,8 @@ Checks: `npx tsc --noEmit`, `npm run build`, `npm test` 78/78 (new:
 `profile-stats`, `reactions-stats`), `npx prisma validate`,
 `npm run contract:generate`. `npm run test:migrations` still needs the local
 QA password.
+
+Rollout 2026-11-28, with the user's approval: `prisma migrate deploy` applied
+`20261128120000_add_activity_reactions` to Neon and `prisma migrate status`
+reported "Database schema is up to date!". The code was deployed afterwards.
+
