@@ -6,7 +6,6 @@ import * as trpcExpress from "@trpc/server/adapters/express";
 import { appRouter } from "./src/router.js";
 import { createContext } from "./src/context.js";
 import { isPublicBatch, PUBLIC_CACHE_CONTROL } from "./src/cache-policy.js";
-import { handleMcpNotAllowed, handleMcpPost } from "./src/mcp.js";
 
 export const app = express();
 
@@ -52,10 +51,12 @@ app.use(
   }),
 );
 
-// Public read-only MCP server for AI clients (see src/mcp.ts).
-app.post("/api/mcp", handleMcpPost);
-app.get("/api/mcp", handleMcpNotAllowed);
-app.delete("/api/mcp", handleMcpNotAllowed);
+// Public read-only MCP server for AI clients (see src/mcp.ts). Loaded on first
+// use so the MCP SDK stays out of every other route's cold start.
+const loadMcp = () => import("./src/mcp.js");
+app.post("/api/mcp", async (request, response) => (await loadMcp()).handleMcpPost(request, response));
+app.get("/api/mcp", async (request, response) => (await loadMcp()).handleMcpNotAllowed(request, response));
+app.delete("/api/mcp", async (request, response) => (await loadMcp()).handleMcpNotAllowed(request, response));
 
 app.get("/", (_request: Request, response: Response) => {
   response.send("Server is Live!");

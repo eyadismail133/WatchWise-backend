@@ -1,4 +1,5 @@
-import { openai } from "../lib/openai.js";
+// Loaded on first use so the OpenAI SDK stays out of other routes' cold start.
+const loadOpenAI = async () => (await import("../lib/openai.js")).openai;
 
 const MODEL = "qwen/qwen3.8-27b";
 
@@ -32,7 +33,7 @@ Favorite genres: ${input.topGenres?.join(", ") || "Unknown"}
 Favorite moods: ${input.topMoods?.join(", ") || "Unknown"}
 Recently watched: ${input.watchHistory?.join(", ") || "None"}`;
 
-  const completion = await openai.chat.completions.create({
+  const completion = await (await loadOpenAI()).chat.completions.create({
     model: MODEL,
     temperature: 0.8,
     response_format: { type: "json_object" },
@@ -110,7 +111,7 @@ Scoring guide:
     )
     .join("\n");
 
-  const completion = await openai.chat.completions.create({
+  const completion = await (await loadOpenAI()).chat.completions.create({
     model: MODEL,
     temperature: 0.7,
     response_format: { type: "json_object" },

@@ -526,3 +526,26 @@ only, no table or data change). Run by the user on 2026-11-28; `prisma migrate
 status` now reports "Database schema is up to date!". Run future migrations
 with the direct (non-pooler) Neon URL: the pooler can leave Prisma's advisory
 lock held on a reused connection.
+
+## Cold-start import trimming: 2026-11-28
+
+Vercel Speed Insights and Web Analytics show no data for this project. That is
+expected: both measure browser pages, and this project serves only an API. Use
+Observability → Functions (cold start, TTFB, duration) to measure the backend.
+
+Live measurements taken before this change against `watchwise-api.eioverse.com`:
+cold requests took about 2.4–2.7 s and warm requests about 0.3–0.5 s.
+`X-Vercel-Cache: HIT` showed that public tRPC batches are edge-cached. Functions
+run in `iad1`, next to the Neon database in `us-east-1`. Keep that region, since
+moving it would add a cross-region round trip to every query.
+
+The change: the MCP SDK (`/api/mcp`) and the OpenAI/Groq client (AI
+recommendation and taste-profile calls) now load on first use instead of at
+startup. Loading `app.ts` locally (tsx, median of 5 runs) went from about
+1,245 ms to about 985 ms. Better Auth is still the largest eager import, at
+about 550 ms. It is needed for session checks, so it stays eager.
+
+Checks: `npx tsc --noEmit`, `npm run build` and `npm test` (27/27) pass.
+`npm run contract:check` passes after regenerating the frontend contract; only
+the source hash in its header changed. Not yet run: the GPT-6.1 Sol review
+and a post-deploy cold-start measurement on Vercel.
