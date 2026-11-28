@@ -640,6 +640,7 @@ needs the local QA role's password, and live signed-in flows (they need the
 migration on Neon). Implemented directly by Claude at the user's request.
 
 **Rollout order:** apply this migration to Neon *before* deploying the code
-(`npx prisma migrate deploy` with the production `DATABASE_URL`). Since the
-2026-11-28 reconciliation, `prisma migrate status` on Neon is up to date, so
-this is the only pending migration.
+(`npx prisma migrate deploy` with the production `DATABASE_URL`). Done on
+2026-11-28 with the user's approval. It was the only pending migration;
+`prisma migrate deploy` applied it and `prisma migrate status` then reported
+"Database schema is up to date!". The code was deployed afterwards.
