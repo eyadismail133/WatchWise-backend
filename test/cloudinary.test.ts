@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import { avatarUploadParams, isOwnAvatarUrl, readCloudinaryConfig, signParams } from "../src/services/cloudinary.js";
+import { avatarUploadParams, cloudinaryConfigProblem, isOwnAvatarUrl, readCloudinaryConfig, signParams } from "../src/services/cloudinary.js";
 
 const config = { cloudName: "demo", apiKey: "123", apiSecret: "shh" };
 
@@ -12,6 +12,21 @@ test("reads CLOUDINARY_URL or the three separate variables, and nothing partial"
     config,
   );
   assert.equal(readCloudinaryConfig({ CLOUDINARY_CLOUD_NAME: "demo", CLOUDINARY_API_KEY: "123" }), null);
+});
+
+test("accepts the value exactly as Cloudinary's dashboard shows it, and rejects placeholders", () => {
+  assert.deepEqual(readCloudinaryConfig({ CLOUDINARY_URL: "CLOUDINARY_URL=cloudinary://123:shh@demo" }), config);
+  assert.deepEqual(readCloudinaryConfig({ CLOUDINARY_URL: ' "cloudinary://123:shh@demo" ' }), config);
+  assert.equal(readCloudinaryConfig({ CLOUDINARY_URL: "cloudinary://<your_api_key>:<your_api_secret>@demo" }), null);
+  assert.equal(readCloudinaryConfig({ CLOUDINARY_URL: "cloudinary://123:**********@demo" }), null);
+});
+
+test("config problems are explained without leaking the secret", () => {
+  const bad = cloudinaryConfigProblem({ CLOUDINARY_URL: "cloudinary://123:topsecret" });
+  assert.match(bad, /not in the form/);
+  assert.ok(!bad.includes("topsecret"));
+  assert.match(cloudinaryConfigProblem({}), /not set/);
+  assert.match(cloudinaryConfigProblem({ CLOUDINARY_CLOUD_NAME: "demo" }), /Missing CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET/);
 });
 
 test("signature follows Cloudinary's sorted key=value&... + secret SHA-1 rule", () => {

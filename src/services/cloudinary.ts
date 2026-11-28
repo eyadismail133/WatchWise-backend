@@ -15,18 +15,50 @@ export interface CloudinaryConfig {
 
 export const AVATAR_FOLDER = "watchwise/avatars";
 
+/**
+ * Normalises a pasted CLOUDINARY_URL: the Cloudinary dashboard shows it as
+ * `CLOUDINARY_URL=cloudinary://...`, and values are often pasted with quotes.
+ */
+function cleanCloudinaryUrl(raw: string): string {
+  return raw
+    .trim()
+    .replace(/^CLOUDINARY_URL\s*=\s*/i, "")
+    .replace(/^["']|["']$/g, "")
+    .trim();
+}
+
+function parseCloudinaryUrl(raw: string): CloudinaryConfig | null {
+  const match = /^cloudinary:\/\/([^:\s]+):([^@\s]+)@([^/?\s]+)\/?$/.exec(cleanCloudinaryUrl(raw));
+  if (!match) return null;
+  const [, apiKey, apiSecret, cloudName] = match;
+  // Placeholders copied from the dashboard before revealing the real values.
+  if ([apiKey, apiSecret, cloudName].some((v) => v.startsWith("<") || v.includes("*"))) return null;
+  return { apiKey, apiSecret, cloudName };
+}
+
 /** Reads CLOUDINARY_URL (cloudinary://key:secret@cloud) or the three separate variables. */
 export function readCloudinaryConfig(env: NodeJS.ProcessEnv = process.env): CloudinaryConfig | null {
-  const url = env.CLOUDINARY_URL?.trim();
-  if (url) {
-    const match = /^cloudinary:\/\/([^:]+):([^@]+)@(.+)$/.exec(url);
-    if (match) return { apiKey: match[1], apiSecret: match[2], cloudName: match[3] };
+  const url = env.CLOUDINARY_URL;
+  if (url?.trim()) {
+    const parsed = parseCloudinaryUrl(url);
+    if (parsed) return parsed;
   }
   const cloudName = env.CLOUDINARY_CLOUD_NAME?.trim();
   const apiKey = env.CLOUDINARY_API_KEY?.trim();
   const apiSecret = env.CLOUDINARY_API_SECRET?.trim();
   if (cloudName && apiKey && apiSecret) return { cloudName, apiKey, apiSecret };
   return null;
+}
+
+/** Why the config is missing, in words that never include a secret. */
+export function cloudinaryConfigProblem(env: NodeJS.ProcessEnv = process.env): string {
+  const url = env.CLOUDINARY_URL;
+  if (url?.trim()) {
+    return "CLOUDINARY_URL is set but is not in the form cloudinary://API_KEY:API_SECRET@CLOUD_NAME (check for placeholders or extra text).";
+  }
+  const missing = ["CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"].filter((k) => !env[k]?.trim());
+  if (missing.length < 3) return `Missing ${missing.join(", ")}.`;
+  return "CLOUDINARY_URL is not set in this deployment's environment.";
 }
 
 /** Cloudinary signature: SHA-1 of the alphabetically sorted `key=value` pairs joined by `&`, plus the secret. */

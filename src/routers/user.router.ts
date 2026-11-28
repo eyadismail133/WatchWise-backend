@@ -3,7 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { router, protectedProcedure, publicProcedure, rateLimitedProcedure } from "../trpc.js";
 import prisma from "../../lib/prisma.js";
 import { getDetails, type MediaType } from "../../services/tmdb.js";
-import { avatarUploadParams, isOwnAvatarUrl, readCloudinaryConfig } from "../services/cloudinary.js";
+import { avatarUploadParams, cloudinaryConfigProblem, isOwnAvatarUrl, readCloudinaryConfig } from "../services/cloudinary.js";
 
 const RESERVED_USERNAMES = new Set([
   "admin", "api", "me", "settings", "feed", "users", "profile",
@@ -103,7 +103,7 @@ export const userRouter = router({
     if (!config) {
       throw new TRPCError({
         code: "PRECONDITION_FAILED",
-        message: "Profile picture uploads are not configured on this server yet.",
+        message: `Profile picture uploads are not configured on this server yet. ${cloudinaryConfigProblem()}`,
       });
     }
     return avatarUploadParams(config, ctx.userId);

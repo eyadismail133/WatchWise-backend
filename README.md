@@ -598,3 +598,14 @@ The signed parameters now put the path in `public_id`
 dynamic folder modes. They also add `invalidate` so a replaced picture is not
 served from the CDN cache. Checks: `npm test` 47/47, `npx tsc --noEmit`,
 contract regenerated. A real upload still needs to be confirmed on the live site.
+
+## Cloudinary config parsing: 2026-11-28
+
+Live uploads reported "not configured" even though `CLOUDINARY_URL` was set
+in Vercel. `readCloudinaryConfig` now also accepts the value exactly as the
+Cloudinary dashboard shows it (`CLOUDINARY_URL=cloudinary://...`), with
+surrounding quotes and spaces. It still rejects copied placeholders
+(`<your_api_secret>`, masked `****`). When config is unusable, the error says
+why (not set / wrong form / which variables are missing) and never includes the
+secret. Checks: `npm test` 49/49, `npx tsc --noEmit`, contract regenerated.
+
