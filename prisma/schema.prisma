@@ -53,6 +53,20 @@ enum ActivityType {
   followed_user
 }
 
+enum NotificationType {
+  new_follower
+  suggestion_received
+  suggestion_watched
+  friend_watched_from_list
+}
+
+enum SuggestionStatus {
+  pending
+  added
+  watched
+  dismissed
+}
+
 model User {
   id                 Int                 @id @default(autoincrement())
   name               String              @db.VarChar(255)
@@ -81,6 +95,11 @@ model User {
   followers          Follow[]            @relation("Followers")
   comments           Comment[]
   activities         Activity[]
+
+  suggestionsSent     TitleSuggestion[] @relation("SuggestionSender")
+  suggestionsReceived TitleSuggestion[] @relation("SuggestionRecipient")
+  notifications       Notification[]    @relation("NotificationRecipient")
+  notificationsCaused Notification[]    @relation("NotificationActor")
 
   sessions           Session[]
   accounts           Account[]
@@ -353,4 +372,48 @@ model RateLimit {
   lastRequest BigInt
 
   @@map("rateLimit")
+}
+
+// "You should watch this": one person sends a title to someone who follows them.
+model TitleSuggestion {
+  id          Int              @id @default(autoincrement())
+  senderId    Int
+  recipientId Int
+  tmdbId      Int
+  mediaType   TmdbMediaType
+  note        String?          @db.VarChar(280)
+  status      SuggestionStatus @default(pending)
+  createdAt   DateTime         @default(now())
+  respondedAt DateTime?
+
+  sender        User           @relation("SuggestionSender", fields: [senderId], references: [id], onDelete: Cascade)
+  recipient     User           @relation("SuggestionRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  notifications Notification[]
+
+  // One suggestion per title per pair; sending again refreshes the note.
+  @@unique([senderId, recipientId, tmdbId, mediaType])
+  @@index([recipientId, status, createdAt])
+  @@index([recipientId, tmdbId, mediaType])
+  @@map("title_suggestions")
+}
+
+model Notification {
+  id           Int              @id @default(autoincrement())
+  userId       Int
+  actorId      Int
+  type         NotificationType
+  tmdbId       Int?
+  mediaType    TmdbMediaType?
+  suggestionId Int?
+  readAt       DateTime?
+  createdAt    DateTime         @default(now())
+
+  user       User             @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor      User             @relation("NotificationActor", fields: [actorId], references: [id], onDelete: Cascade)
+  suggestion TitleSuggestion? @relation(fields: [suggestionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+  @@index([actorId])
+  @@map("notifications")
 }

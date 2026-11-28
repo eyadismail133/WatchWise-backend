@@ -154,3 +154,10 @@ request (the Codex → Antigravity relay was not used). There was no schema
 change and no migration, so `test:migrations` was not needed. Gates and
 limitations are recorded in README. `npm exec -- prisma validate` passes. Run the GPT-6.1 Sol review before
 landing.
+
+## Social phase 2 change record: 2026-11-28
+
+Process semantics unchanged. Adds one additive migration. Implemented directly
+by Claude at the user's request. `npm run test:migrations` still has to run
+with the local QA admin URL. The production migration needs the user's explicit
+go-ahead, and it runs before the code deploy.

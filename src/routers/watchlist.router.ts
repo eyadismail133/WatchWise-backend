@@ -4,6 +4,7 @@ import prisma from "../../lib/prisma.js";
 import { getDetails, type MediaType } from "../../services/tmdb.js";
 import { protectedProcedure, router } from "../trpc.js";
 import { recordActivity } from "../services/activity.js";
+import { onTitleWatched } from "../services/social-events.js";
 import { ActivityType } from "../../generated/prisma/index.js";
 
 const tmdbRefInput = z.object({
@@ -87,6 +88,10 @@ export const watchlistRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
+      const before = await prisma.watchlistItem.findUnique({
+        where: { userId_tmdbId_mediaType: { userId: ctx.userId, tmdbId: input.tmdbId, mediaType: input.mediaType } },
+        select: { status: true },
+      });
       const item = await prisma.watchlistItem.upsert({
         where: {
           userId_tmdbId_mediaType: {
@@ -128,6 +133,10 @@ export const watchlistRouter = router({
           ...(posterPath && { posterPath }),
         },
       });
+
+      if (input.status === "watched" && before?.status !== "watched") {
+        await onTitleWatched(ctx.userId, { tmdbId: input.tmdbId, mediaType: input.mediaType });
+      }
 
       return item;
     }),
@@ -180,6 +189,10 @@ export const watchlistRouter = router({
             metadata: { rating: input.userRating, ...(titleName && { titleName }), ...(posterPath && { posterPath }) },
           });
         }
+      }
+
+      if (input.status === "watched" && existing.status !== "watched") {
+        await onTitleWatched(ctx.userId, { tmdbId: existing.tmdbId, mediaType: existing.mediaType });
       }
 
       return updated;

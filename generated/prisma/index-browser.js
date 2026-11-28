@@ -291,6 +291,30 @@ exports.Prisma.RateLimitScalarFieldEnum = {
   lastRequest: 'lastRequest'
 };
 
+exports.Prisma.TitleSuggestionScalarFieldEnum = {
+  id: 'id',
+  senderId: 'senderId',
+  recipientId: 'recipientId',
+  tmdbId: 'tmdbId',
+  mediaType: 'mediaType',
+  note: 'note',
+  status: 'status',
+  createdAt: 'createdAt',
+  respondedAt: 'respondedAt'
+};
+
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  actorId: 'actorId',
+  type: 'type',
+  tmdbId: 'tmdbId',
+  mediaType: 'mediaType',
+  suggestionId: 'suggestionId',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -362,6 +386,20 @@ exports.ActivityType = exports.$Enums.ActivityType = {
   followed_user: 'followed_user'
 };
 
+exports.SuggestionStatus = exports.$Enums.SuggestionStatus = {
+  pending: 'pending',
+  added: 'added',
+  watched: 'watched',
+  dismissed: 'dismissed'
+};
+
+exports.NotificationType = exports.$Enums.NotificationType = {
+  new_follower: 'new_follower',
+  suggestion_received: 'suggestion_received',
+  suggestion_watched: 'suggestion_watched',
+  friend_watched_from_list: 'friend_watched_from_list'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Title: 'Title',
@@ -375,7 +413,9 @@ exports.Prisma.ModelName = {
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
-  RateLimit: 'RateLimit'
+  RateLimit: 'RateLimit',
+  TitleSuggestion: 'TitleSuggestion',
+  Notification: 'Notification'
 };
 
 /**

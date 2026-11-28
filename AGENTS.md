@@ -181,3 +181,13 @@ it with unit tests. Router privacy tests use the in-memory Prisma fake in
 `test/social-privacy.test.ts`; keep its dead-loopback `DATABASE_URL` so tests
 can never reach Neon. Avatar uploads stay server-signed: never accept
 arbitrary image URLs in `user.updateProfile`.
+
+## Suggestions and notifications workflow: 2026-11-28
+
+Only followers can receive a user's suggestions; keep that check server-side in
+`suggestion.send`. Notification side effects live in
+`src/services/social-events.ts` and must stay best-effort, deduplicated and
+privacy-gated (watchlist + activity public for "friend watched" fan-out).
+Router tests for them use `test/helpers/fake-prisma.ts`; extend the fake rather
+than pointing tests at a real database. Apply additive migrations to Neon
+before deploying code that reads the new tables.

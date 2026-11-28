@@ -609,3 +609,37 @@ surrounding quotes and spaces. It still rejects copied placeholders
 why (not set / wrong form / which variables are missing) and never includes the
 secret. Checks: `npm test` 49/49, `npx tsc --noEmit`, contract regenerated.
 
+## Social phase 2: Blend, send to a friend, notifications: 2026-11-28
+
+**Schema change (additive):** migration
+`prisma/migrations/20261128000000_add_suggestions_notifications` adds the
+`title_suggestions` and `notifications` tables and the `SuggestionStatus` /
+`NotificationType` enums. No existing table or column changes. The checked-in
+client under `generated/prisma` is regenerated.
+
+| Procedure | Access | What it does |
+| --- | --- | --- |
+| `social.blend` | signed in | Watch-together view with another user: `bothWant`, `forMe` (they loved, I never saved), `forThem`, `onTheirList`, `onMyList`, plus match % and label. Their watchlist must be public (`FORBIDDEN` otherwise) |
+| `suggestion.recipients` | signed in | People who follow me (only they can receive my suggestions), with `alreadySent` for a title |
+| `suggestion.send` | signed in, rate-limited | Send a title to up to 10 followers with an optional 280-character note. Re-sending refreshes it (and reopens a dismissed one); people who already watched it are skipped |
+| `suggestion.inbox` / `suggestion.sent` | signed in | Received (open or all) and sent suggestions, cursor-paginated, scoped to the caller |
+| `suggestion.respond` | recipient only | `add` puts it on the watchlist (never downgrades a watched title); `dismiss` hides it |
+| `notification.list` / `unreadCount` / `markRead` | signed in | My notifications only; `markRead` with no ids marks all read |
+
+Notifications are created best-effort in `src/services/social-events.ts`:
+- **new follower:** once while unread.
+- **suggestion received:** one unread notification per suggestion.
+- **suggestion watched:** when the recipient marks it watched; the suggestion becomes `watched`.
+- **friend watched a title on your list:** sent to followers who have it as want-to-watch. Only when the watcher's watchlist *and* activity are public, at most 200 recipients, and deduplicated for 30 days.
+
+Checks: `npx tsc --noEmit`, `npm run build`, `npm test` 64/64 (new: `blend`,
+`suggestions-notifications` with the in-memory Prisma fake in
+`test/helpers/fake-prisma.ts`), `npx prisma validate`,
+`npm run contract:generate`. Not run here: `npm run test:migrations`, which
+needs the local QA role's password, and live signed-in flows (they need the
+migration on Neon). Implemented directly by Claude at the user's request.
+
+**Rollout order:** apply this migration to Neon *before* deploying the code
+(`npx prisma migrate deploy` with the production `DATABASE_URL`). Since the
+2026-11-28 reconciliation, `prisma migrate status` on Neon is up to date, so
+this is the only pending migration.

@@ -78,6 +78,16 @@ export type Verification = $Result.DefaultSelection<Prisma.$VerificationPayload>
  * 
  */
 export type RateLimit = $Result.DefaultSelection<Prisma.$RateLimitPayload>
+/**
+ * Model TitleSuggestion
+ * 
+ */
+export type TitleSuggestion = $Result.DefaultSelection<Prisma.$TitleSuggestionPayload>
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
 
 /**
  * Enums
@@ -152,6 +162,26 @@ export const ActivityType: {
 
 export type ActivityType = (typeof ActivityType)[keyof typeof ActivityType]
 
+
+export const NotificationType: {
+  new_follower: 'new_follower',
+  suggestion_received: 'suggestion_received',
+  suggestion_watched: 'suggestion_watched',
+  friend_watched_from_list: 'friend_watched_from_list'
+};
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
+
+
+export const SuggestionStatus: {
+  pending: 'pending',
+  added: 'added',
+  watched: 'watched',
+  dismissed: 'dismissed'
+};
+
+export type SuggestionStatus = (typeof SuggestionStatus)[keyof typeof SuggestionStatus]
+
 }
 
 export type UserRole = $Enums.UserRole
@@ -185,6 +215,14 @@ export const RecommendationFeedback: typeof $Enums.RecommendationFeedback
 export type ActivityType = $Enums.ActivityType
 
 export const ActivityType: typeof $Enums.ActivityType
+
+export type NotificationType = $Enums.NotificationType
+
+export const NotificationType: typeof $Enums.NotificationType
+
+export type SuggestionStatus = $Enums.SuggestionStatus
+
+export const SuggestionStatus: typeof $Enums.SuggestionStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -436,6 +474,26 @@ export class PrismaClient<
     * ```
     */
   get rateLimit(): Prisma.RateLimitDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.titleSuggestion`: Exposes CRUD operations for the **TitleSuggestion** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TitleSuggestions
+    * const titleSuggestions = await prisma.titleSuggestion.findMany()
+    * ```
+    */
+  get titleSuggestion(): Prisma.TitleSuggestionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Notifications
+    * const notifications = await prisma.notification.findMany()
+    * ```
+    */
+  get notification(): Prisma.NotificationDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -895,7 +953,9 @@ export namespace Prisma {
     Session: 'Session',
     Account: 'Account',
     Verification: 'Verification',
-    RateLimit: 'RateLimit'
+    RateLimit: 'RateLimit',
+    TitleSuggestion: 'TitleSuggestion',
+    Notification: 'Notification'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -911,7 +971,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "title" | "watchlistItem" | "favorite" | "tasteProfile" | "recommendation" | "follow" | "comment" | "activity" | "session" | "account" | "verification" | "rateLimit"
+      modelProps: "user" | "title" | "watchlistItem" | "favorite" | "tasteProfile" | "recommendation" | "follow" | "comment" | "activity" | "session" | "account" | "verification" | "rateLimit" | "titleSuggestion" | "notification"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1877,6 +1937,154 @@ export namespace Prisma {
           }
         }
       }
+      TitleSuggestion: {
+        payload: Prisma.$TitleSuggestionPayload<ExtArgs>
+        fields: Prisma.TitleSuggestionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TitleSuggestionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TitleSuggestionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload>
+          }
+          findFirst: {
+            args: Prisma.TitleSuggestionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TitleSuggestionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload>
+          }
+          findMany: {
+            args: Prisma.TitleSuggestionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload>[]
+          }
+          create: {
+            args: Prisma.TitleSuggestionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload>
+          }
+          createMany: {
+            args: Prisma.TitleSuggestionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TitleSuggestionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload>[]
+          }
+          delete: {
+            args: Prisma.TitleSuggestionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload>
+          }
+          update: {
+            args: Prisma.TitleSuggestionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload>
+          }
+          deleteMany: {
+            args: Prisma.TitleSuggestionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TitleSuggestionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TitleSuggestionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload>[]
+          }
+          upsert: {
+            args: Prisma.TitleSuggestionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TitleSuggestionPayload>
+          }
+          aggregate: {
+            args: Prisma.TitleSuggestionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTitleSuggestion>
+          }
+          groupBy: {
+            args: Prisma.TitleSuggestionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TitleSuggestionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TitleSuggestionCountArgs<ExtArgs>
+            result: $Utils.Optional<TitleSuggestionCountAggregateOutputType> | number
+          }
+        }
+      }
+      Notification: {
+        payload: Prisma.$NotificationPayload<ExtArgs>
+        fields: Prisma.NotificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findFirst: {
+            args: Prisma.NotificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findMany: {
+            args: Prisma.NotificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          create: {
+            args: Prisma.NotificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          createMany: {
+            args: Prisma.NotificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          delete: {
+            args: Prisma.NotificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          update: {
+            args: Prisma.NotificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          upsert: {
+            args: Prisma.NotificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          aggregate: {
+            args: Prisma.NotificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNotification>
+          }
+          groupBy: {
+            args: Prisma.NotificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NotificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NotificationCountArgs<ExtArgs>
+            result: $Utils.Optional<NotificationCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2013,6 +2221,8 @@ export namespace Prisma {
     account?: AccountOmit
     verification?: VerificationOmit
     rateLimit?: RateLimitOmit
+    titleSuggestion?: TitleSuggestionOmit
+    notification?: NotificationOmit
   }
 
   /* Types for Logging */
@@ -2100,6 +2310,10 @@ export namespace Prisma {
     followers: number
     comments: number
     activities: number
+    suggestionsSent: number
+    suggestionsReceived: number
+    notifications: number
+    notificationsCaused: number
     sessions: number
     accounts: number
   }
@@ -2112,6 +2326,10 @@ export namespace Prisma {
     followers?: boolean | UserCountOutputTypeCountFollowersArgs
     comments?: boolean | UserCountOutputTypeCountCommentsArgs
     activities?: boolean | UserCountOutputTypeCountActivitiesArgs
+    suggestionsSent?: boolean | UserCountOutputTypeCountSuggestionsSentArgs
+    suggestionsReceived?: boolean | UserCountOutputTypeCountSuggestionsReceivedArgs
+    notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+    notificationsCaused?: boolean | UserCountOutputTypeCountNotificationsCausedArgs
     sessions?: boolean | UserCountOutputTypeCountSessionsArgs
     accounts?: boolean | UserCountOutputTypeCountAccountsArgs
   }
@@ -2174,6 +2392,34 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ActivityWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSuggestionsSentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TitleSuggestionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSuggestionsReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TitleSuggestionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountNotificationsCausedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
   }
 
   /**
@@ -2259,6 +2505,37 @@ export namespace Prisma {
    */
   export type CommentCountOutputTypeCountRepliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CommentWhereInput
+  }
+
+
+  /**
+   * Count Type TitleSuggestionCountOutputType
+   */
+
+  export type TitleSuggestionCountOutputType = {
+    notifications: number
+  }
+
+  export type TitleSuggestionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    notifications?: boolean | TitleSuggestionCountOutputTypeCountNotificationsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * TitleSuggestionCountOutputType without action
+   */
+  export type TitleSuggestionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestionCountOutputType
+     */
+    select?: TitleSuggestionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * TitleSuggestionCountOutputType without action
+   */
+  export type TitleSuggestionCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
   }
 
 
@@ -2552,6 +2829,10 @@ export namespace Prisma {
     followers?: boolean | User$followersArgs<ExtArgs>
     comments?: boolean | User$commentsArgs<ExtArgs>
     activities?: boolean | User$activitiesArgs<ExtArgs>
+    suggestionsSent?: boolean | User$suggestionsSentArgs<ExtArgs>
+    suggestionsReceived?: boolean | User$suggestionsReceivedArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
+    notificationsCaused?: boolean | User$notificationsCausedArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     accounts?: boolean | User$accountsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -2621,6 +2902,10 @@ export namespace Prisma {
     followers?: boolean | User$followersArgs<ExtArgs>
     comments?: boolean | User$commentsArgs<ExtArgs>
     activities?: boolean | User$activitiesArgs<ExtArgs>
+    suggestionsSent?: boolean | User$suggestionsSentArgs<ExtArgs>
+    suggestionsReceived?: boolean | User$suggestionsReceivedArgs<ExtArgs>
+    notifications?: boolean | User$notificationsArgs<ExtArgs>
+    notificationsCaused?: boolean | User$notificationsCausedArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     accounts?: boolean | User$accountsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -2639,6 +2924,10 @@ export namespace Prisma {
       followers: Prisma.$FollowPayload<ExtArgs>[]
       comments: Prisma.$CommentPayload<ExtArgs>[]
       activities: Prisma.$ActivityPayload<ExtArgs>[]
+      suggestionsSent: Prisma.$TitleSuggestionPayload<ExtArgs>[]
+      suggestionsReceived: Prisma.$TitleSuggestionPayload<ExtArgs>[]
+      notifications: Prisma.$NotificationPayload<ExtArgs>[]
+      notificationsCaused: Prisma.$NotificationPayload<ExtArgs>[]
       sessions: Prisma.$SessionPayload<ExtArgs>[]
       accounts: Prisma.$AccountPayload<ExtArgs>[]
     }
@@ -3060,6 +3349,10 @@ export namespace Prisma {
     followers<T extends User$followersArgs<ExtArgs> = {}>(args?: Subset<T, User$followersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     comments<T extends User$commentsArgs<ExtArgs> = {}>(args?: Subset<T, User$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     activities<T extends User$activitiesArgs<ExtArgs> = {}>(args?: Subset<T, User$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    suggestionsSent<T extends User$suggestionsSentArgs<ExtArgs> = {}>(args?: Subset<T, User$suggestionsSentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    suggestionsReceived<T extends User$suggestionsReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$suggestionsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notificationsCaused<T extends User$notificationsCausedArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsCausedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accounts<T extends User$accountsArgs<ExtArgs> = {}>(args?: Subset<T, User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -3683,6 +3976,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
+  }
+
+  /**
+   * User.suggestionsSent
+   */
+  export type User$suggestionsSentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    where?: TitleSuggestionWhereInput
+    orderBy?: TitleSuggestionOrderByWithRelationInput | TitleSuggestionOrderByWithRelationInput[]
+    cursor?: TitleSuggestionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TitleSuggestionScalarFieldEnum | TitleSuggestionScalarFieldEnum[]
+  }
+
+  /**
+   * User.suggestionsReceived
+   */
+  export type User$suggestionsReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    where?: TitleSuggestionWhereInput
+    orderBy?: TitleSuggestionOrderByWithRelationInput | TitleSuggestionOrderByWithRelationInput[]
+    cursor?: TitleSuggestionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TitleSuggestionScalarFieldEnum | TitleSuggestionScalarFieldEnum[]
+  }
+
+  /**
+   * User.notifications
+   */
+  export type User$notificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * User.notificationsCaused
+   */
+  export type User$notificationsCausedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
   }
 
   /**
@@ -17722,6 +18111,2405 @@ export namespace Prisma {
 
 
   /**
+   * Model TitleSuggestion
+   */
+
+  export type AggregateTitleSuggestion = {
+    _count: TitleSuggestionCountAggregateOutputType | null
+    _avg: TitleSuggestionAvgAggregateOutputType | null
+    _sum: TitleSuggestionSumAggregateOutputType | null
+    _min: TitleSuggestionMinAggregateOutputType | null
+    _max: TitleSuggestionMaxAggregateOutputType | null
+  }
+
+  export type TitleSuggestionAvgAggregateOutputType = {
+    id: number | null
+    senderId: number | null
+    recipientId: number | null
+    tmdbId: number | null
+  }
+
+  export type TitleSuggestionSumAggregateOutputType = {
+    id: number | null
+    senderId: number | null
+    recipientId: number | null
+    tmdbId: number | null
+  }
+
+  export type TitleSuggestionMinAggregateOutputType = {
+    id: number | null
+    senderId: number | null
+    recipientId: number | null
+    tmdbId: number | null
+    mediaType: $Enums.TmdbMediaType | null
+    note: string | null
+    status: $Enums.SuggestionStatus | null
+    createdAt: Date | null
+    respondedAt: Date | null
+  }
+
+  export type TitleSuggestionMaxAggregateOutputType = {
+    id: number | null
+    senderId: number | null
+    recipientId: number | null
+    tmdbId: number | null
+    mediaType: $Enums.TmdbMediaType | null
+    note: string | null
+    status: $Enums.SuggestionStatus | null
+    createdAt: Date | null
+    respondedAt: Date | null
+  }
+
+  export type TitleSuggestionCountAggregateOutputType = {
+    id: number
+    senderId: number
+    recipientId: number
+    tmdbId: number
+    mediaType: number
+    note: number
+    status: number
+    createdAt: number
+    respondedAt: number
+    _all: number
+  }
+
+
+  export type TitleSuggestionAvgAggregateInputType = {
+    id?: true
+    senderId?: true
+    recipientId?: true
+    tmdbId?: true
+  }
+
+  export type TitleSuggestionSumAggregateInputType = {
+    id?: true
+    senderId?: true
+    recipientId?: true
+    tmdbId?: true
+  }
+
+  export type TitleSuggestionMinAggregateInputType = {
+    id?: true
+    senderId?: true
+    recipientId?: true
+    tmdbId?: true
+    mediaType?: true
+    note?: true
+    status?: true
+    createdAt?: true
+    respondedAt?: true
+  }
+
+  export type TitleSuggestionMaxAggregateInputType = {
+    id?: true
+    senderId?: true
+    recipientId?: true
+    tmdbId?: true
+    mediaType?: true
+    note?: true
+    status?: true
+    createdAt?: true
+    respondedAt?: true
+  }
+
+  export type TitleSuggestionCountAggregateInputType = {
+    id?: true
+    senderId?: true
+    recipientId?: true
+    tmdbId?: true
+    mediaType?: true
+    note?: true
+    status?: true
+    createdAt?: true
+    respondedAt?: true
+    _all?: true
+  }
+
+  export type TitleSuggestionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TitleSuggestion to aggregate.
+     */
+    where?: TitleSuggestionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TitleSuggestions to fetch.
+     */
+    orderBy?: TitleSuggestionOrderByWithRelationInput | TitleSuggestionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TitleSuggestionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TitleSuggestions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TitleSuggestions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TitleSuggestions
+    **/
+    _count?: true | TitleSuggestionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TitleSuggestionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TitleSuggestionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TitleSuggestionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TitleSuggestionMaxAggregateInputType
+  }
+
+  export type GetTitleSuggestionAggregateType<T extends TitleSuggestionAggregateArgs> = {
+        [P in keyof T & keyof AggregateTitleSuggestion]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTitleSuggestion[P]>
+      : GetScalarType<T[P], AggregateTitleSuggestion[P]>
+  }
+
+
+
+
+  export type TitleSuggestionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TitleSuggestionWhereInput
+    orderBy?: TitleSuggestionOrderByWithAggregationInput | TitleSuggestionOrderByWithAggregationInput[]
+    by: TitleSuggestionScalarFieldEnum[] | TitleSuggestionScalarFieldEnum
+    having?: TitleSuggestionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TitleSuggestionCountAggregateInputType | true
+    _avg?: TitleSuggestionAvgAggregateInputType
+    _sum?: TitleSuggestionSumAggregateInputType
+    _min?: TitleSuggestionMinAggregateInputType
+    _max?: TitleSuggestionMaxAggregateInputType
+  }
+
+  export type TitleSuggestionGroupByOutputType = {
+    id: number
+    senderId: number
+    recipientId: number
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note: string | null
+    status: $Enums.SuggestionStatus
+    createdAt: Date
+    respondedAt: Date | null
+    _count: TitleSuggestionCountAggregateOutputType | null
+    _avg: TitleSuggestionAvgAggregateOutputType | null
+    _sum: TitleSuggestionSumAggregateOutputType | null
+    _min: TitleSuggestionMinAggregateOutputType | null
+    _max: TitleSuggestionMaxAggregateOutputType | null
+  }
+
+  type GetTitleSuggestionGroupByPayload<T extends TitleSuggestionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TitleSuggestionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TitleSuggestionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TitleSuggestionGroupByOutputType[P]>
+            : GetScalarType<T[P], TitleSuggestionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TitleSuggestionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    senderId?: boolean
+    recipientId?: boolean
+    tmdbId?: boolean
+    mediaType?: boolean
+    note?: boolean
+    status?: boolean
+    createdAt?: boolean
+    respondedAt?: boolean
+    sender?: boolean | UserDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+    notifications?: boolean | TitleSuggestion$notificationsArgs<ExtArgs>
+    _count?: boolean | TitleSuggestionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["titleSuggestion"]>
+
+  export type TitleSuggestionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    senderId?: boolean
+    recipientId?: boolean
+    tmdbId?: boolean
+    mediaType?: boolean
+    note?: boolean
+    status?: boolean
+    createdAt?: boolean
+    respondedAt?: boolean
+    sender?: boolean | UserDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["titleSuggestion"]>
+
+  export type TitleSuggestionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    senderId?: boolean
+    recipientId?: boolean
+    tmdbId?: boolean
+    mediaType?: boolean
+    note?: boolean
+    status?: boolean
+    createdAt?: boolean
+    respondedAt?: boolean
+    sender?: boolean | UserDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["titleSuggestion"]>
+
+  export type TitleSuggestionSelectScalar = {
+    id?: boolean
+    senderId?: boolean
+    recipientId?: boolean
+    tmdbId?: boolean
+    mediaType?: boolean
+    note?: boolean
+    status?: boolean
+    createdAt?: boolean
+    respondedAt?: boolean
+  }
+
+  export type TitleSuggestionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "senderId" | "recipientId" | "tmdbId" | "mediaType" | "note" | "status" | "createdAt" | "respondedAt", ExtArgs["result"]["titleSuggestion"]>
+  export type TitleSuggestionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sender?: boolean | UserDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+    notifications?: boolean | TitleSuggestion$notificationsArgs<ExtArgs>
+    _count?: boolean | TitleSuggestionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type TitleSuggestionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sender?: boolean | UserDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type TitleSuggestionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sender?: boolean | UserDefaultArgs<ExtArgs>
+    recipient?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $TitleSuggestionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TitleSuggestion"
+    objects: {
+      sender: Prisma.$UserPayload<ExtArgs>
+      recipient: Prisma.$UserPayload<ExtArgs>
+      notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      senderId: number
+      recipientId: number
+      tmdbId: number
+      mediaType: $Enums.TmdbMediaType
+      note: string | null
+      status: $Enums.SuggestionStatus
+      createdAt: Date
+      respondedAt: Date | null
+    }, ExtArgs["result"]["titleSuggestion"]>
+    composites: {}
+  }
+
+  type TitleSuggestionGetPayload<S extends boolean | null | undefined | TitleSuggestionDefaultArgs> = $Result.GetResult<Prisma.$TitleSuggestionPayload, S>
+
+  type TitleSuggestionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TitleSuggestionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TitleSuggestionCountAggregateInputType | true
+    }
+
+  export interface TitleSuggestionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TitleSuggestion'], meta: { name: 'TitleSuggestion' } }
+    /**
+     * Find zero or one TitleSuggestion that matches the filter.
+     * @param {TitleSuggestionFindUniqueArgs} args - Arguments to find a TitleSuggestion
+     * @example
+     * // Get one TitleSuggestion
+     * const titleSuggestion = await prisma.titleSuggestion.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TitleSuggestionFindUniqueArgs>(args: SelectSubset<T, TitleSuggestionFindUniqueArgs<ExtArgs>>): Prisma__TitleSuggestionClient<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TitleSuggestion that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TitleSuggestionFindUniqueOrThrowArgs} args - Arguments to find a TitleSuggestion
+     * @example
+     * // Get one TitleSuggestion
+     * const titleSuggestion = await prisma.titleSuggestion.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TitleSuggestionFindUniqueOrThrowArgs>(args: SelectSubset<T, TitleSuggestionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TitleSuggestionClient<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TitleSuggestion that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TitleSuggestionFindFirstArgs} args - Arguments to find a TitleSuggestion
+     * @example
+     * // Get one TitleSuggestion
+     * const titleSuggestion = await prisma.titleSuggestion.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TitleSuggestionFindFirstArgs>(args?: SelectSubset<T, TitleSuggestionFindFirstArgs<ExtArgs>>): Prisma__TitleSuggestionClient<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TitleSuggestion that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TitleSuggestionFindFirstOrThrowArgs} args - Arguments to find a TitleSuggestion
+     * @example
+     * // Get one TitleSuggestion
+     * const titleSuggestion = await prisma.titleSuggestion.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TitleSuggestionFindFirstOrThrowArgs>(args?: SelectSubset<T, TitleSuggestionFindFirstOrThrowArgs<ExtArgs>>): Prisma__TitleSuggestionClient<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TitleSuggestions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TitleSuggestionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TitleSuggestions
+     * const titleSuggestions = await prisma.titleSuggestion.findMany()
+     * 
+     * // Get first 10 TitleSuggestions
+     * const titleSuggestions = await prisma.titleSuggestion.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const titleSuggestionWithIdOnly = await prisma.titleSuggestion.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TitleSuggestionFindManyArgs>(args?: SelectSubset<T, TitleSuggestionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TitleSuggestion.
+     * @param {TitleSuggestionCreateArgs} args - Arguments to create a TitleSuggestion.
+     * @example
+     * // Create one TitleSuggestion
+     * const TitleSuggestion = await prisma.titleSuggestion.create({
+     *   data: {
+     *     // ... data to create a TitleSuggestion
+     *   }
+     * })
+     * 
+     */
+    create<T extends TitleSuggestionCreateArgs>(args: SelectSubset<T, TitleSuggestionCreateArgs<ExtArgs>>): Prisma__TitleSuggestionClient<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TitleSuggestions.
+     * @param {TitleSuggestionCreateManyArgs} args - Arguments to create many TitleSuggestions.
+     * @example
+     * // Create many TitleSuggestions
+     * const titleSuggestion = await prisma.titleSuggestion.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TitleSuggestionCreateManyArgs>(args?: SelectSubset<T, TitleSuggestionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TitleSuggestions and returns the data saved in the database.
+     * @param {TitleSuggestionCreateManyAndReturnArgs} args - Arguments to create many TitleSuggestions.
+     * @example
+     * // Create many TitleSuggestions
+     * const titleSuggestion = await prisma.titleSuggestion.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TitleSuggestions and only return the `id`
+     * const titleSuggestionWithIdOnly = await prisma.titleSuggestion.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TitleSuggestionCreateManyAndReturnArgs>(args?: SelectSubset<T, TitleSuggestionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TitleSuggestion.
+     * @param {TitleSuggestionDeleteArgs} args - Arguments to delete one TitleSuggestion.
+     * @example
+     * // Delete one TitleSuggestion
+     * const TitleSuggestion = await prisma.titleSuggestion.delete({
+     *   where: {
+     *     // ... filter to delete one TitleSuggestion
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TitleSuggestionDeleteArgs>(args: SelectSubset<T, TitleSuggestionDeleteArgs<ExtArgs>>): Prisma__TitleSuggestionClient<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TitleSuggestion.
+     * @param {TitleSuggestionUpdateArgs} args - Arguments to update one TitleSuggestion.
+     * @example
+     * // Update one TitleSuggestion
+     * const titleSuggestion = await prisma.titleSuggestion.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TitleSuggestionUpdateArgs>(args: SelectSubset<T, TitleSuggestionUpdateArgs<ExtArgs>>): Prisma__TitleSuggestionClient<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TitleSuggestions.
+     * @param {TitleSuggestionDeleteManyArgs} args - Arguments to filter TitleSuggestions to delete.
+     * @example
+     * // Delete a few TitleSuggestions
+     * const { count } = await prisma.titleSuggestion.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TitleSuggestionDeleteManyArgs>(args?: SelectSubset<T, TitleSuggestionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TitleSuggestions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TitleSuggestionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TitleSuggestions
+     * const titleSuggestion = await prisma.titleSuggestion.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TitleSuggestionUpdateManyArgs>(args: SelectSubset<T, TitleSuggestionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TitleSuggestions and returns the data updated in the database.
+     * @param {TitleSuggestionUpdateManyAndReturnArgs} args - Arguments to update many TitleSuggestions.
+     * @example
+     * // Update many TitleSuggestions
+     * const titleSuggestion = await prisma.titleSuggestion.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TitleSuggestions and only return the `id`
+     * const titleSuggestionWithIdOnly = await prisma.titleSuggestion.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TitleSuggestionUpdateManyAndReturnArgs>(args: SelectSubset<T, TitleSuggestionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TitleSuggestion.
+     * @param {TitleSuggestionUpsertArgs} args - Arguments to update or create a TitleSuggestion.
+     * @example
+     * // Update or create a TitleSuggestion
+     * const titleSuggestion = await prisma.titleSuggestion.upsert({
+     *   create: {
+     *     // ... data to create a TitleSuggestion
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TitleSuggestion we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TitleSuggestionUpsertArgs>(args: SelectSubset<T, TitleSuggestionUpsertArgs<ExtArgs>>): Prisma__TitleSuggestionClient<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TitleSuggestions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TitleSuggestionCountArgs} args - Arguments to filter TitleSuggestions to count.
+     * @example
+     * // Count the number of TitleSuggestions
+     * const count = await prisma.titleSuggestion.count({
+     *   where: {
+     *     // ... the filter for the TitleSuggestions we want to count
+     *   }
+     * })
+    **/
+    count<T extends TitleSuggestionCountArgs>(
+      args?: Subset<T, TitleSuggestionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TitleSuggestionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TitleSuggestion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TitleSuggestionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TitleSuggestionAggregateArgs>(args: Subset<T, TitleSuggestionAggregateArgs>): Prisma.PrismaPromise<GetTitleSuggestionAggregateType<T>>
+
+    /**
+     * Group by TitleSuggestion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TitleSuggestionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TitleSuggestionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TitleSuggestionGroupByArgs['orderBy'] }
+        : { orderBy?: TitleSuggestionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TitleSuggestionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTitleSuggestionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TitleSuggestion model
+   */
+  readonly fields: TitleSuggestionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TitleSuggestion.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TitleSuggestionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    sender<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    recipient<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    notifications<T extends TitleSuggestion$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, TitleSuggestion$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TitleSuggestion model
+   */
+  interface TitleSuggestionFieldRefs {
+    readonly id: FieldRef<"TitleSuggestion", 'Int'>
+    readonly senderId: FieldRef<"TitleSuggestion", 'Int'>
+    readonly recipientId: FieldRef<"TitleSuggestion", 'Int'>
+    readonly tmdbId: FieldRef<"TitleSuggestion", 'Int'>
+    readonly mediaType: FieldRef<"TitleSuggestion", 'TmdbMediaType'>
+    readonly note: FieldRef<"TitleSuggestion", 'String'>
+    readonly status: FieldRef<"TitleSuggestion", 'SuggestionStatus'>
+    readonly createdAt: FieldRef<"TitleSuggestion", 'DateTime'>
+    readonly respondedAt: FieldRef<"TitleSuggestion", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TitleSuggestion findUnique
+   */
+  export type TitleSuggestionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    /**
+     * Filter, which TitleSuggestion to fetch.
+     */
+    where: TitleSuggestionWhereUniqueInput
+  }
+
+  /**
+   * TitleSuggestion findUniqueOrThrow
+   */
+  export type TitleSuggestionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    /**
+     * Filter, which TitleSuggestion to fetch.
+     */
+    where: TitleSuggestionWhereUniqueInput
+  }
+
+  /**
+   * TitleSuggestion findFirst
+   */
+  export type TitleSuggestionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    /**
+     * Filter, which TitleSuggestion to fetch.
+     */
+    where?: TitleSuggestionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TitleSuggestions to fetch.
+     */
+    orderBy?: TitleSuggestionOrderByWithRelationInput | TitleSuggestionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TitleSuggestions.
+     */
+    cursor?: TitleSuggestionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TitleSuggestions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TitleSuggestions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TitleSuggestions.
+     */
+    distinct?: TitleSuggestionScalarFieldEnum | TitleSuggestionScalarFieldEnum[]
+  }
+
+  /**
+   * TitleSuggestion findFirstOrThrow
+   */
+  export type TitleSuggestionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    /**
+     * Filter, which TitleSuggestion to fetch.
+     */
+    where?: TitleSuggestionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TitleSuggestions to fetch.
+     */
+    orderBy?: TitleSuggestionOrderByWithRelationInput | TitleSuggestionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TitleSuggestions.
+     */
+    cursor?: TitleSuggestionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TitleSuggestions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TitleSuggestions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TitleSuggestions.
+     */
+    distinct?: TitleSuggestionScalarFieldEnum | TitleSuggestionScalarFieldEnum[]
+  }
+
+  /**
+   * TitleSuggestion findMany
+   */
+  export type TitleSuggestionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    /**
+     * Filter, which TitleSuggestions to fetch.
+     */
+    where?: TitleSuggestionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TitleSuggestions to fetch.
+     */
+    orderBy?: TitleSuggestionOrderByWithRelationInput | TitleSuggestionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TitleSuggestions.
+     */
+    cursor?: TitleSuggestionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TitleSuggestions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TitleSuggestions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TitleSuggestions.
+     */
+    distinct?: TitleSuggestionScalarFieldEnum | TitleSuggestionScalarFieldEnum[]
+  }
+
+  /**
+   * TitleSuggestion create
+   */
+  export type TitleSuggestionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TitleSuggestion.
+     */
+    data: XOR<TitleSuggestionCreateInput, TitleSuggestionUncheckedCreateInput>
+  }
+
+  /**
+   * TitleSuggestion createMany
+   */
+  export type TitleSuggestionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TitleSuggestions.
+     */
+    data: TitleSuggestionCreateManyInput | TitleSuggestionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TitleSuggestion createManyAndReturn
+   */
+  export type TitleSuggestionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * The data used to create many TitleSuggestions.
+     */
+    data: TitleSuggestionCreateManyInput | TitleSuggestionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TitleSuggestion update
+   */
+  export type TitleSuggestionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TitleSuggestion.
+     */
+    data: XOR<TitleSuggestionUpdateInput, TitleSuggestionUncheckedUpdateInput>
+    /**
+     * Choose, which TitleSuggestion to update.
+     */
+    where: TitleSuggestionWhereUniqueInput
+  }
+
+  /**
+   * TitleSuggestion updateMany
+   */
+  export type TitleSuggestionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TitleSuggestions.
+     */
+    data: XOR<TitleSuggestionUpdateManyMutationInput, TitleSuggestionUncheckedUpdateManyInput>
+    /**
+     * Filter which TitleSuggestions to update
+     */
+    where?: TitleSuggestionWhereInput
+    /**
+     * Limit how many TitleSuggestions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TitleSuggestion updateManyAndReturn
+   */
+  export type TitleSuggestionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * The data used to update TitleSuggestions.
+     */
+    data: XOR<TitleSuggestionUpdateManyMutationInput, TitleSuggestionUncheckedUpdateManyInput>
+    /**
+     * Filter which TitleSuggestions to update
+     */
+    where?: TitleSuggestionWhereInput
+    /**
+     * Limit how many TitleSuggestions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TitleSuggestion upsert
+   */
+  export type TitleSuggestionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TitleSuggestion to update in case it exists.
+     */
+    where: TitleSuggestionWhereUniqueInput
+    /**
+     * In case the TitleSuggestion found by the `where` argument doesn't exist, create a new TitleSuggestion with this data.
+     */
+    create: XOR<TitleSuggestionCreateInput, TitleSuggestionUncheckedCreateInput>
+    /**
+     * In case the TitleSuggestion was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TitleSuggestionUpdateInput, TitleSuggestionUncheckedUpdateInput>
+  }
+
+  /**
+   * TitleSuggestion delete
+   */
+  export type TitleSuggestionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    /**
+     * Filter which TitleSuggestion to delete.
+     */
+    where: TitleSuggestionWhereUniqueInput
+  }
+
+  /**
+   * TitleSuggestion deleteMany
+   */
+  export type TitleSuggestionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TitleSuggestions to delete
+     */
+    where?: TitleSuggestionWhereInput
+    /**
+     * Limit how many TitleSuggestions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TitleSuggestion.notifications
+   */
+  export type TitleSuggestion$notificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * TitleSuggestion without action
+   */
+  export type TitleSuggestionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Notification
+   */
+
+  export type AggregateNotification = {
+    _count: NotificationCountAggregateOutputType | null
+    _avg: NotificationAvgAggregateOutputType | null
+    _sum: NotificationSumAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  export type NotificationAvgAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    actorId: number | null
+    tmdbId: number | null
+    suggestionId: number | null
+  }
+
+  export type NotificationSumAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    actorId: number | null
+    tmdbId: number | null
+    suggestionId: number | null
+  }
+
+  export type NotificationMinAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    actorId: number | null
+    type: $Enums.NotificationType | null
+    tmdbId: number | null
+    mediaType: $Enums.TmdbMediaType | null
+    suggestionId: number | null
+    readAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type NotificationMaxAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    actorId: number | null
+    type: $Enums.NotificationType | null
+    tmdbId: number | null
+    mediaType: $Enums.TmdbMediaType | null
+    suggestionId: number | null
+    readAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type NotificationCountAggregateOutputType = {
+    id: number
+    userId: number
+    actorId: number
+    type: number
+    tmdbId: number
+    mediaType: number
+    suggestionId: number
+    readAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type NotificationAvgAggregateInputType = {
+    id?: true
+    userId?: true
+    actorId?: true
+    tmdbId?: true
+    suggestionId?: true
+  }
+
+  export type NotificationSumAggregateInputType = {
+    id?: true
+    userId?: true
+    actorId?: true
+    tmdbId?: true
+    suggestionId?: true
+  }
+
+  export type NotificationMinAggregateInputType = {
+    id?: true
+    userId?: true
+    actorId?: true
+    type?: true
+    tmdbId?: true
+    mediaType?: true
+    suggestionId?: true
+    readAt?: true
+    createdAt?: true
+  }
+
+  export type NotificationMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    actorId?: true
+    type?: true
+    tmdbId?: true
+    mediaType?: true
+    suggestionId?: true
+    readAt?: true
+    createdAt?: true
+  }
+
+  export type NotificationCountAggregateInputType = {
+    id?: true
+    userId?: true
+    actorId?: true
+    type?: true
+    tmdbId?: true
+    mediaType?: true
+    suggestionId?: true
+    readAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type NotificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notification to aggregate.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Notifications
+    **/
+    _count?: true | NotificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: NotificationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: NotificationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NotificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type GetNotificationAggregateType<T extends NotificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateNotification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNotification[P]>
+      : GetScalarType<T[P], AggregateNotification[P]>
+  }
+
+
+
+
+  export type NotificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithAggregationInput | NotificationOrderByWithAggregationInput[]
+    by: NotificationScalarFieldEnum[] | NotificationScalarFieldEnum
+    having?: NotificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NotificationCountAggregateInputType | true
+    _avg?: NotificationAvgAggregateInputType
+    _sum?: NotificationSumAggregateInputType
+    _min?: NotificationMinAggregateInputType
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type NotificationGroupByOutputType = {
+    id: number
+    userId: number
+    actorId: number
+    type: $Enums.NotificationType
+    tmdbId: number | null
+    mediaType: $Enums.TmdbMediaType | null
+    suggestionId: number | null
+    readAt: Date | null
+    createdAt: Date
+    _count: NotificationCountAggregateOutputType | null
+    _avg: NotificationAvgAggregateOutputType | null
+    _sum: NotificationSumAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  type GetNotificationGroupByPayload<T extends NotificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NotificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NotificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+            : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    actorId?: boolean
+    type?: boolean
+    tmdbId?: boolean
+    mediaType?: boolean
+    suggestionId?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | UserDefaultArgs<ExtArgs>
+    suggestion?: boolean | Notification$suggestionArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    actorId?: boolean
+    type?: boolean
+    tmdbId?: boolean
+    mediaType?: boolean
+    suggestionId?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | UserDefaultArgs<ExtArgs>
+    suggestion?: boolean | Notification$suggestionArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    actorId?: boolean
+    type?: boolean
+    tmdbId?: boolean
+    mediaType?: boolean
+    suggestionId?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | UserDefaultArgs<ExtArgs>
+    suggestion?: boolean | Notification$suggestionArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    actorId?: boolean
+    type?: boolean
+    tmdbId?: boolean
+    mediaType?: boolean
+    suggestionId?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "actorId" | "type" | "tmdbId" | "mediaType" | "suggestionId" | "readAt" | "createdAt", ExtArgs["result"]["notification"]>
+  export type NotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | UserDefaultArgs<ExtArgs>
+    suggestion?: boolean | Notification$suggestionArgs<ExtArgs>
+  }
+  export type NotificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | UserDefaultArgs<ExtArgs>
+    suggestion?: boolean | Notification$suggestionArgs<ExtArgs>
+  }
+  export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    actor?: boolean | UserDefaultArgs<ExtArgs>
+    suggestion?: boolean | Notification$suggestionArgs<ExtArgs>
+  }
+
+  export type $NotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Notification"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      actor: Prisma.$UserPayload<ExtArgs>
+      suggestion: Prisma.$TitleSuggestionPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      userId: number
+      actorId: number
+      type: $Enums.NotificationType
+      tmdbId: number | null
+      mediaType: $Enums.TmdbMediaType | null
+      suggestionId: number | null
+      readAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["notification"]>
+    composites: {}
+  }
+
+  type NotificationGetPayload<S extends boolean | null | undefined | NotificationDefaultArgs> = $Result.GetResult<Prisma.$NotificationPayload, S>
+
+  type NotificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NotificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NotificationCountAggregateInputType | true
+    }
+
+  export interface NotificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Notification'], meta: { name: 'Notification' } }
+    /**
+     * Find zero or one Notification that matches the filter.
+     * @param {NotificationFindUniqueArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NotificationFindUniqueArgs>(args: SelectSubset<T, NotificationFindUniqueArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Notification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NotificationFindUniqueOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NotificationFindUniqueOrThrowArgs>(args: SelectSubset<T, NotificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NotificationFindFirstArgs>(args?: SelectSubset<T, NotificationFindFirstArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NotificationFindFirstOrThrowArgs>(args?: SelectSubset<T, NotificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Notifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Notifications
+     * const notifications = await prisma.notification.findMany()
+     * 
+     * // Get first 10 Notifications
+     * const notifications = await prisma.notification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const notificationWithIdOnly = await prisma.notification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NotificationFindManyArgs>(args?: SelectSubset<T, NotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Notification.
+     * @param {NotificationCreateArgs} args - Arguments to create a Notification.
+     * @example
+     * // Create one Notification
+     * const Notification = await prisma.notification.create({
+     *   data: {
+     *     // ... data to create a Notification
+     *   }
+     * })
+     * 
+     */
+    create<T extends NotificationCreateArgs>(args: SelectSubset<T, NotificationCreateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Notifications.
+     * @param {NotificationCreateManyArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NotificationCreateManyArgs>(args?: SelectSubset<T, NotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Notifications and returns the data saved in the database.
+     * @param {NotificationCreateManyAndReturnArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Notifications and only return the `id`
+     * const notificationWithIdOnly = await prisma.notification.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NotificationCreateManyAndReturnArgs>(args?: SelectSubset<T, NotificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Notification.
+     * @param {NotificationDeleteArgs} args - Arguments to delete one Notification.
+     * @example
+     * // Delete one Notification
+     * const Notification = await prisma.notification.delete({
+     *   where: {
+     *     // ... filter to delete one Notification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NotificationDeleteArgs>(args: SelectSubset<T, NotificationDeleteArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Notification.
+     * @param {NotificationUpdateArgs} args - Arguments to update one Notification.
+     * @example
+     * // Update one Notification
+     * const notification = await prisma.notification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NotificationUpdateArgs>(args: SelectSubset<T, NotificationUpdateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Notifications.
+     * @param {NotificationDeleteManyArgs} args - Arguments to filter Notifications to delete.
+     * @example
+     * // Delete a few Notifications
+     * const { count } = await prisma.notification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NotificationDeleteManyArgs>(args?: SelectSubset<T, NotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NotificationUpdateManyArgs>(args: SelectSubset<T, NotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications and returns the data updated in the database.
+     * @param {NotificationUpdateManyAndReturnArgs} args - Arguments to update many Notifications.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Notifications and only return the `id`
+     * const notificationWithIdOnly = await prisma.notification.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NotificationUpdateManyAndReturnArgs>(args: SelectSubset<T, NotificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Notification.
+     * @param {NotificationUpsertArgs} args - Arguments to update or create a Notification.
+     * @example
+     * // Update or create a Notification
+     * const notification = await prisma.notification.upsert({
+     *   create: {
+     *     // ... data to create a Notification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Notification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NotificationUpsertArgs>(args: SelectSubset<T, NotificationUpsertArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationCountArgs} args - Arguments to filter Notifications to count.
+     * @example
+     * // Count the number of Notifications
+     * const count = await prisma.notification.count({
+     *   where: {
+     *     // ... the filter for the Notifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends NotificationCountArgs>(
+      args?: Subset<T, NotificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NotificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NotificationAggregateArgs>(args: Subset<T, NotificationAggregateArgs>): Prisma.PrismaPromise<GetNotificationAggregateType<T>>
+
+    /**
+     * Group by Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NotificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NotificationGroupByArgs['orderBy'] }
+        : { orderBy?: NotificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NotificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNotificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Notification model
+   */
+  readonly fields: NotificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Notification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    actor<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    suggestion<T extends Notification$suggestionArgs<ExtArgs> = {}>(args?: Subset<T, Notification$suggestionArgs<ExtArgs>>): Prisma__TitleSuggestionClient<$Result.GetResult<Prisma.$TitleSuggestionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Notification model
+   */
+  interface NotificationFieldRefs {
+    readonly id: FieldRef<"Notification", 'Int'>
+    readonly userId: FieldRef<"Notification", 'Int'>
+    readonly actorId: FieldRef<"Notification", 'Int'>
+    readonly type: FieldRef<"Notification", 'NotificationType'>
+    readonly tmdbId: FieldRef<"Notification", 'Int'>
+    readonly mediaType: FieldRef<"Notification", 'TmdbMediaType'>
+    readonly suggestionId: FieldRef<"Notification", 'Int'>
+    readonly readAt: FieldRef<"Notification", 'DateTime'>
+    readonly createdAt: FieldRef<"Notification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Notification findUnique
+   */
+  export type NotificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findUniqueOrThrow
+   */
+  export type NotificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findFirst
+   */
+  export type NotificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findFirstOrThrow
+   */
+  export type NotificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findMany
+   */
+  export type NotificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notifications to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification create
+   */
+  export type NotificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Notification.
+     */
+    data: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+  }
+
+  /**
+   * Notification createMany
+   */
+  export type NotificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Notification createManyAndReturn
+   */
+  export type NotificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Notification update
+   */
+  export type NotificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Notification.
+     */
+    data: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+    /**
+     * Choose, which Notification to update.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification updateMany
+   */
+  export type NotificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification updateManyAndReturn
+   */
+  export type NotificationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Notification upsert
+   */
+  export type NotificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Notification to update in case it exists.
+     */
+    where: NotificationWhereUniqueInput
+    /**
+     * In case the Notification found by the `where` argument doesn't exist, create a new Notification with this data.
+     */
+    create: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+    /**
+     * In case the Notification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+  }
+
+  /**
+   * Notification delete
+   */
+  export type NotificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter which Notification to delete.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification deleteMany
+   */
+  export type NotificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notifications to delete
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification.suggestion
+   */
+  export type Notification$suggestionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TitleSuggestion
+     */
+    select?: TitleSuggestionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TitleSuggestion
+     */
+    omit?: TitleSuggestionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TitleSuggestionInclude<ExtArgs> | null
+    where?: TitleSuggestionWhereInput
+  }
+
+  /**
+   * Notification without action
+   */
+  export type NotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -17943,6 +20731,36 @@ export namespace Prisma {
   };
 
   export type RateLimitScalarFieldEnum = (typeof RateLimitScalarFieldEnum)[keyof typeof RateLimitScalarFieldEnum]
+
+
+  export const TitleSuggestionScalarFieldEnum: {
+    id: 'id',
+    senderId: 'senderId',
+    recipientId: 'recipientId',
+    tmdbId: 'tmdbId',
+    mediaType: 'mediaType',
+    note: 'note',
+    status: 'status',
+    createdAt: 'createdAt',
+    respondedAt: 'respondedAt'
+  };
+
+  export type TitleSuggestionScalarFieldEnum = (typeof TitleSuggestionScalarFieldEnum)[keyof typeof TitleSuggestionScalarFieldEnum]
+
+
+  export const NotificationScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    actorId: 'actorId',
+    type: 'type',
+    tmdbId: 'tmdbId',
+    mediaType: 'mediaType',
+    suggestionId: 'suggestionId',
+    readAt: 'readAt',
+    createdAt: 'createdAt'
+  };
+
+  export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -18192,6 +21010,34 @@ export namespace Prisma {
    */
   export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
     
+
+
+  /**
+   * Reference to a field of type 'SuggestionStatus'
+   */
+  export type EnumSuggestionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SuggestionStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'SuggestionStatus[]'
+   */
+  export type ListEnumSuggestionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SuggestionStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'NotificationType'
+   */
+  export type EnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType'>
+    
+
+
+  /**
+   * Reference to a field of type 'NotificationType[]'
+   */
+  export type ListEnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NotificationType[]'>
+    
   /**
    * Deep Input Types
    */
@@ -18224,6 +21070,10 @@ export namespace Prisma {
     followers?: FollowListRelationFilter
     comments?: CommentListRelationFilter
     activities?: ActivityListRelationFilter
+    suggestionsSent?: TitleSuggestionListRelationFilter
+    suggestionsReceived?: TitleSuggestionListRelationFilter
+    notifications?: NotificationListRelationFilter
+    notificationsCaused?: NotificationListRelationFilter
     sessions?: SessionListRelationFilter
     accounts?: AccountListRelationFilter
   }
@@ -18252,6 +21102,10 @@ export namespace Prisma {
     followers?: FollowOrderByRelationAggregateInput
     comments?: CommentOrderByRelationAggregateInput
     activities?: ActivityOrderByRelationAggregateInput
+    suggestionsSent?: TitleSuggestionOrderByRelationAggregateInput
+    suggestionsReceived?: TitleSuggestionOrderByRelationAggregateInput
+    notifications?: NotificationOrderByRelationAggregateInput
+    notificationsCaused?: NotificationOrderByRelationAggregateInput
     sessions?: SessionOrderByRelationAggregateInput
     accounts?: AccountOrderByRelationAggregateInput
   }
@@ -18283,6 +21137,10 @@ export namespace Prisma {
     followers?: FollowListRelationFilter
     comments?: CommentListRelationFilter
     activities?: ActivityListRelationFilter
+    suggestionsSent?: TitleSuggestionListRelationFilter
+    suggestionsReceived?: TitleSuggestionListRelationFilter
+    notifications?: NotificationListRelationFilter
+    notificationsCaused?: NotificationListRelationFilter
     sessions?: SessionListRelationFilter
     accounts?: AccountListRelationFilter
   }, "id" | "email" | "username">
@@ -19314,6 +22172,173 @@ export namespace Prisma {
     lastRequest?: BigIntWithAggregatesFilter<"RateLimit"> | bigint | number
   }
 
+  export type TitleSuggestionWhereInput = {
+    AND?: TitleSuggestionWhereInput | TitleSuggestionWhereInput[]
+    OR?: TitleSuggestionWhereInput[]
+    NOT?: TitleSuggestionWhereInput | TitleSuggestionWhereInput[]
+    id?: IntFilter<"TitleSuggestion"> | number
+    senderId?: IntFilter<"TitleSuggestion"> | number
+    recipientId?: IntFilter<"TitleSuggestion"> | number
+    tmdbId?: IntFilter<"TitleSuggestion"> | number
+    mediaType?: EnumTmdbMediaTypeFilter<"TitleSuggestion"> | $Enums.TmdbMediaType
+    note?: StringNullableFilter<"TitleSuggestion"> | string | null
+    status?: EnumSuggestionStatusFilter<"TitleSuggestion"> | $Enums.SuggestionStatus
+    createdAt?: DateTimeFilter<"TitleSuggestion"> | Date | string
+    respondedAt?: DateTimeNullableFilter<"TitleSuggestion"> | Date | string | null
+    sender?: XOR<UserScalarRelationFilter, UserWhereInput>
+    recipient?: XOR<UserScalarRelationFilter, UserWhereInput>
+    notifications?: NotificationListRelationFilter
+  }
+
+  export type TitleSuggestionOrderByWithRelationInput = {
+    id?: SortOrder
+    senderId?: SortOrder
+    recipientId?: SortOrder
+    tmdbId?: SortOrder
+    mediaType?: SortOrder
+    note?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    respondedAt?: SortOrderInput | SortOrder
+    sender?: UserOrderByWithRelationInput
+    recipient?: UserOrderByWithRelationInput
+    notifications?: NotificationOrderByRelationAggregateInput
+  }
+
+  export type TitleSuggestionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    senderId_recipientId_tmdbId_mediaType?: TitleSuggestionSenderIdRecipientIdTmdbIdMediaTypeCompoundUniqueInput
+    AND?: TitleSuggestionWhereInput | TitleSuggestionWhereInput[]
+    OR?: TitleSuggestionWhereInput[]
+    NOT?: TitleSuggestionWhereInput | TitleSuggestionWhereInput[]
+    senderId?: IntFilter<"TitleSuggestion"> | number
+    recipientId?: IntFilter<"TitleSuggestion"> | number
+    tmdbId?: IntFilter<"TitleSuggestion"> | number
+    mediaType?: EnumTmdbMediaTypeFilter<"TitleSuggestion"> | $Enums.TmdbMediaType
+    note?: StringNullableFilter<"TitleSuggestion"> | string | null
+    status?: EnumSuggestionStatusFilter<"TitleSuggestion"> | $Enums.SuggestionStatus
+    createdAt?: DateTimeFilter<"TitleSuggestion"> | Date | string
+    respondedAt?: DateTimeNullableFilter<"TitleSuggestion"> | Date | string | null
+    sender?: XOR<UserScalarRelationFilter, UserWhereInput>
+    recipient?: XOR<UserScalarRelationFilter, UserWhereInput>
+    notifications?: NotificationListRelationFilter
+  }, "id" | "senderId_recipientId_tmdbId_mediaType">
+
+  export type TitleSuggestionOrderByWithAggregationInput = {
+    id?: SortOrder
+    senderId?: SortOrder
+    recipientId?: SortOrder
+    tmdbId?: SortOrder
+    mediaType?: SortOrder
+    note?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    respondedAt?: SortOrderInput | SortOrder
+    _count?: TitleSuggestionCountOrderByAggregateInput
+    _avg?: TitleSuggestionAvgOrderByAggregateInput
+    _max?: TitleSuggestionMaxOrderByAggregateInput
+    _min?: TitleSuggestionMinOrderByAggregateInput
+    _sum?: TitleSuggestionSumOrderByAggregateInput
+  }
+
+  export type TitleSuggestionScalarWhereWithAggregatesInput = {
+    AND?: TitleSuggestionScalarWhereWithAggregatesInput | TitleSuggestionScalarWhereWithAggregatesInput[]
+    OR?: TitleSuggestionScalarWhereWithAggregatesInput[]
+    NOT?: TitleSuggestionScalarWhereWithAggregatesInput | TitleSuggestionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"TitleSuggestion"> | number
+    senderId?: IntWithAggregatesFilter<"TitleSuggestion"> | number
+    recipientId?: IntWithAggregatesFilter<"TitleSuggestion"> | number
+    tmdbId?: IntWithAggregatesFilter<"TitleSuggestion"> | number
+    mediaType?: EnumTmdbMediaTypeWithAggregatesFilter<"TitleSuggestion"> | $Enums.TmdbMediaType
+    note?: StringNullableWithAggregatesFilter<"TitleSuggestion"> | string | null
+    status?: EnumSuggestionStatusWithAggregatesFilter<"TitleSuggestion"> | $Enums.SuggestionStatus
+    createdAt?: DateTimeWithAggregatesFilter<"TitleSuggestion"> | Date | string
+    respondedAt?: DateTimeNullableWithAggregatesFilter<"TitleSuggestion"> | Date | string | null
+  }
+
+  export type NotificationWhereInput = {
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    id?: IntFilter<"Notification"> | number
+    userId?: IntFilter<"Notification"> | number
+    actorId?: IntFilter<"Notification"> | number
+    type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    tmdbId?: IntNullableFilter<"Notification"> | number | null
+    mediaType?: EnumTmdbMediaTypeNullableFilter<"Notification"> | $Enums.TmdbMediaType | null
+    suggestionId?: IntNullableFilter<"Notification"> | number | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    actor?: XOR<UserScalarRelationFilter, UserWhereInput>
+    suggestion?: XOR<TitleSuggestionNullableScalarRelationFilter, TitleSuggestionWhereInput> | null
+  }
+
+  export type NotificationOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    tmdbId?: SortOrderInput | SortOrder
+    mediaType?: SortOrderInput | SortOrder
+    suggestionId?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    actor?: UserOrderByWithRelationInput
+    suggestion?: TitleSuggestionOrderByWithRelationInput
+  }
+
+  export type NotificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    userId?: IntFilter<"Notification"> | number
+    actorId?: IntFilter<"Notification"> | number
+    type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    tmdbId?: IntNullableFilter<"Notification"> | number | null
+    mediaType?: EnumTmdbMediaTypeNullableFilter<"Notification"> | $Enums.TmdbMediaType | null
+    suggestionId?: IntNullableFilter<"Notification"> | number | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    actor?: XOR<UserScalarRelationFilter, UserWhereInput>
+    suggestion?: XOR<TitleSuggestionNullableScalarRelationFilter, TitleSuggestionWhereInput> | null
+  }, "id">
+
+  export type NotificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    tmdbId?: SortOrderInput | SortOrder
+    mediaType?: SortOrderInput | SortOrder
+    suggestionId?: SortOrderInput | SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: NotificationCountOrderByAggregateInput
+    _avg?: NotificationAvgOrderByAggregateInput
+    _max?: NotificationMaxOrderByAggregateInput
+    _min?: NotificationMinOrderByAggregateInput
+    _sum?: NotificationSumOrderByAggregateInput
+  }
+
+  export type NotificationScalarWhereWithAggregatesInput = {
+    AND?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    OR?: NotificationScalarWhereWithAggregatesInput[]
+    NOT?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Notification"> | number
+    userId?: IntWithAggregatesFilter<"Notification"> | number
+    actorId?: IntWithAggregatesFilter<"Notification"> | number
+    type?: EnumNotificationTypeWithAggregatesFilter<"Notification"> | $Enums.NotificationType
+    tmdbId?: IntNullableWithAggregatesFilter<"Notification"> | number | null
+    mediaType?: EnumTmdbMediaTypeNullableWithAggregatesFilter<"Notification"> | $Enums.TmdbMediaType | null
+    suggestionId?: IntNullableWithAggregatesFilter<"Notification"> | number | null
+    readAt?: DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
+  }
+
   export type UserCreateInput = {
     name: string
     email: string
@@ -19337,6 +22362,10 @@ export namespace Prisma {
     followers?: FollowCreateNestedManyWithoutFollowingInput
     comments?: CommentCreateNestedManyWithoutUserInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -19365,6 +22394,10 @@ export namespace Prisma {
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -19392,6 +22425,10 @@ export namespace Prisma {
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -19420,6 +22457,10 @@ export namespace Prisma {
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -20523,6 +23564,167 @@ export namespace Prisma {
     lastRequest?: BigIntFieldUpdateOperationsInput | bigint | number
   }
 
+  export type TitleSuggestionCreateInput = {
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+    sender: UserCreateNestedOneWithoutSuggestionsSentInput
+    recipient: UserCreateNestedOneWithoutSuggestionsReceivedInput
+    notifications?: NotificationCreateNestedManyWithoutSuggestionInput
+  }
+
+  export type TitleSuggestionUncheckedCreateInput = {
+    id?: number
+    senderId: number
+    recipientId: number
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+    notifications?: NotificationUncheckedCreateNestedManyWithoutSuggestionInput
+  }
+
+  export type TitleSuggestionUpdateInput = {
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sender?: UserUpdateOneRequiredWithoutSuggestionsSentNestedInput
+    recipient?: UserUpdateOneRequiredWithoutSuggestionsReceivedNestedInput
+    notifications?: NotificationUpdateManyWithoutSuggestionNestedInput
+  }
+
+  export type TitleSuggestionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    senderId?: IntFieldUpdateOperationsInput | number
+    recipientId?: IntFieldUpdateOperationsInput | number
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notifications?: NotificationUncheckedUpdateManyWithoutSuggestionNestedInput
+  }
+
+  export type TitleSuggestionCreateManyInput = {
+    id?: number
+    senderId: number
+    recipientId: number
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+  }
+
+  export type TitleSuggestionUpdateManyMutationInput = {
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TitleSuggestionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    senderId?: IntFieldUpdateOperationsInput | number
+    recipientId?: IntFieldUpdateOperationsInput | number
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type NotificationCreateInput = {
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutNotificationsInput
+    actor: UserCreateNestedOneWithoutNotificationsCausedInput
+    suggestion?: TitleSuggestionCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateInput = {
+    id?: number
+    userId: number
+    actorId: number
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    suggestionId?: number | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateInput = {
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotificationsNestedInput
+    actor?: UserUpdateOneRequiredWithoutNotificationsCausedNestedInput
+    suggestion?: TitleSuggestionUpdateOneWithoutNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    actorId?: IntFieldUpdateOperationsInput | number
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    suggestionId?: NullableIntFieldUpdateOperationsInput | number | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationCreateManyInput = {
+    id?: number
+    userId: number
+    actorId: number
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    suggestionId?: number | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateManyMutationInput = {
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    actorId?: IntFieldUpdateOperationsInput | number
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    suggestionId?: NullableIntFieldUpdateOperationsInput | number | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -20635,6 +23837,18 @@ export namespace Prisma {
     none?: ActivityWhereInput
   }
 
+  export type TitleSuggestionListRelationFilter = {
+    every?: TitleSuggestionWhereInput
+    some?: TitleSuggestionWhereInput
+    none?: TitleSuggestionWhereInput
+  }
+
+  export type NotificationListRelationFilter = {
+    every?: NotificationWhereInput
+    some?: NotificationWhereInput
+    none?: NotificationWhereInput
+  }
+
   export type SessionListRelationFilter = {
     every?: SessionWhereInput
     some?: SessionWhereInput
@@ -20673,6 +23887,14 @@ export namespace Prisma {
   }
 
   export type ActivityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TitleSuggestionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NotificationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -21745,6 +24967,154 @@ export namespace Prisma {
     _max?: NestedBigIntFilter<$PrismaModel>
   }
 
+  export type EnumSuggestionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SuggestionStatus | EnumSuggestionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SuggestionStatus[] | ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SuggestionStatus[] | ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSuggestionStatusFilter<$PrismaModel> | $Enums.SuggestionStatus
+  }
+
+  export type TitleSuggestionSenderIdRecipientIdTmdbIdMediaTypeCompoundUniqueInput = {
+    senderId: number
+    recipientId: number
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+  }
+
+  export type TitleSuggestionCountOrderByAggregateInput = {
+    id?: SortOrder
+    senderId?: SortOrder
+    recipientId?: SortOrder
+    tmdbId?: SortOrder
+    mediaType?: SortOrder
+    note?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    respondedAt?: SortOrder
+  }
+
+  export type TitleSuggestionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    senderId?: SortOrder
+    recipientId?: SortOrder
+    tmdbId?: SortOrder
+  }
+
+  export type TitleSuggestionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    senderId?: SortOrder
+    recipientId?: SortOrder
+    tmdbId?: SortOrder
+    mediaType?: SortOrder
+    note?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    respondedAt?: SortOrder
+  }
+
+  export type TitleSuggestionMinOrderByAggregateInput = {
+    id?: SortOrder
+    senderId?: SortOrder
+    recipientId?: SortOrder
+    tmdbId?: SortOrder
+    mediaType?: SortOrder
+    note?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    respondedAt?: SortOrder
+  }
+
+  export type TitleSuggestionSumOrderByAggregateInput = {
+    id?: SortOrder
+    senderId?: SortOrder
+    recipientId?: SortOrder
+    tmdbId?: SortOrder
+  }
+
+  export type EnumSuggestionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SuggestionStatus | EnumSuggestionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SuggestionStatus[] | ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SuggestionStatus[] | ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSuggestionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SuggestionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSuggestionStatusFilter<$PrismaModel>
+    _max?: NestedEnumSuggestionStatusFilter<$PrismaModel>
+  }
+
+  export type EnumNotificationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+  }
+
+  export type TitleSuggestionNullableScalarRelationFilter = {
+    is?: TitleSuggestionWhereInput | null
+    isNot?: TitleSuggestionWhereInput | null
+  }
+
+  export type NotificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    tmdbId?: SortOrder
+    mediaType?: SortOrder
+    suggestionId?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationAvgOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+    tmdbId?: SortOrder
+    suggestionId?: SortOrder
+  }
+
+  export type NotificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    tmdbId?: SortOrder
+    mediaType?: SortOrder
+    suggestionId?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+    type?: SortOrder
+    tmdbId?: SortOrder
+    mediaType?: SortOrder
+    suggestionId?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationSumOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    actorId?: SortOrder
+    tmdbId?: SortOrder
+    suggestionId?: SortOrder
+  }
+
+  export type EnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNotificationTypeFilter<$PrismaModel>
+    _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
+  }
+
   export type WatchlistItemCreateNestedManyWithoutUserInput = {
     create?: XOR<WatchlistItemCreateWithoutUserInput, WatchlistItemUncheckedCreateWithoutUserInput> | WatchlistItemCreateWithoutUserInput[] | WatchlistItemUncheckedCreateWithoutUserInput[]
     connectOrCreate?: WatchlistItemCreateOrConnectWithoutUserInput | WatchlistItemCreateOrConnectWithoutUserInput[]
@@ -21798,6 +25168,34 @@ export namespace Prisma {
     connectOrCreate?: ActivityCreateOrConnectWithoutUserInput | ActivityCreateOrConnectWithoutUserInput[]
     createMany?: ActivityCreateManyUserInputEnvelope
     connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+  }
+
+  export type TitleSuggestionCreateNestedManyWithoutSenderInput = {
+    create?: XOR<TitleSuggestionCreateWithoutSenderInput, TitleSuggestionUncheckedCreateWithoutSenderInput> | TitleSuggestionCreateWithoutSenderInput[] | TitleSuggestionUncheckedCreateWithoutSenderInput[]
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutSenderInput | TitleSuggestionCreateOrConnectWithoutSenderInput[]
+    createMany?: TitleSuggestionCreateManySenderInputEnvelope
+    connect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+  }
+
+  export type TitleSuggestionCreateNestedManyWithoutRecipientInput = {
+    create?: XOR<TitleSuggestionCreateWithoutRecipientInput, TitleSuggestionUncheckedCreateWithoutRecipientInput> | TitleSuggestionCreateWithoutRecipientInput[] | TitleSuggestionUncheckedCreateWithoutRecipientInput[]
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutRecipientInput | TitleSuggestionCreateOrConnectWithoutRecipientInput[]
+    createMany?: TitleSuggestionCreateManyRecipientInputEnvelope
+    connect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+  }
+
+  export type NotificationCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type NotificationCreateNestedManyWithoutActorInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
   export type SessionCreateNestedManyWithoutUserInput = {
@@ -21867,6 +25265,34 @@ export namespace Prisma {
     connectOrCreate?: ActivityCreateOrConnectWithoutUserInput | ActivityCreateOrConnectWithoutUserInput[]
     createMany?: ActivityCreateManyUserInputEnvelope
     connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+  }
+
+  export type TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput = {
+    create?: XOR<TitleSuggestionCreateWithoutSenderInput, TitleSuggestionUncheckedCreateWithoutSenderInput> | TitleSuggestionCreateWithoutSenderInput[] | TitleSuggestionUncheckedCreateWithoutSenderInput[]
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutSenderInput | TitleSuggestionCreateOrConnectWithoutSenderInput[]
+    createMany?: TitleSuggestionCreateManySenderInputEnvelope
+    connect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+  }
+
+  export type TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput = {
+    create?: XOR<TitleSuggestionCreateWithoutRecipientInput, TitleSuggestionUncheckedCreateWithoutRecipientInput> | TitleSuggestionCreateWithoutRecipientInput[] | TitleSuggestionUncheckedCreateWithoutRecipientInput[]
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutRecipientInput | TitleSuggestionCreateOrConnectWithoutRecipientInput[]
+    createMany?: TitleSuggestionCreateManyRecipientInputEnvelope
+    connect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutActorInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
   }
 
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
@@ -22015,6 +25441,62 @@ export namespace Prisma {
     deleteMany?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
   }
 
+  export type TitleSuggestionUpdateManyWithoutSenderNestedInput = {
+    create?: XOR<TitleSuggestionCreateWithoutSenderInput, TitleSuggestionUncheckedCreateWithoutSenderInput> | TitleSuggestionCreateWithoutSenderInput[] | TitleSuggestionUncheckedCreateWithoutSenderInput[]
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutSenderInput | TitleSuggestionCreateOrConnectWithoutSenderInput[]
+    upsert?: TitleSuggestionUpsertWithWhereUniqueWithoutSenderInput | TitleSuggestionUpsertWithWhereUniqueWithoutSenderInput[]
+    createMany?: TitleSuggestionCreateManySenderInputEnvelope
+    set?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    disconnect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    delete?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    connect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    update?: TitleSuggestionUpdateWithWhereUniqueWithoutSenderInput | TitleSuggestionUpdateWithWhereUniqueWithoutSenderInput[]
+    updateMany?: TitleSuggestionUpdateManyWithWhereWithoutSenderInput | TitleSuggestionUpdateManyWithWhereWithoutSenderInput[]
+    deleteMany?: TitleSuggestionScalarWhereInput | TitleSuggestionScalarWhereInput[]
+  }
+
+  export type TitleSuggestionUpdateManyWithoutRecipientNestedInput = {
+    create?: XOR<TitleSuggestionCreateWithoutRecipientInput, TitleSuggestionUncheckedCreateWithoutRecipientInput> | TitleSuggestionCreateWithoutRecipientInput[] | TitleSuggestionUncheckedCreateWithoutRecipientInput[]
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutRecipientInput | TitleSuggestionCreateOrConnectWithoutRecipientInput[]
+    upsert?: TitleSuggestionUpsertWithWhereUniqueWithoutRecipientInput | TitleSuggestionUpsertWithWhereUniqueWithoutRecipientInput[]
+    createMany?: TitleSuggestionCreateManyRecipientInputEnvelope
+    set?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    disconnect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    delete?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    connect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    update?: TitleSuggestionUpdateWithWhereUniqueWithoutRecipientInput | TitleSuggestionUpdateWithWhereUniqueWithoutRecipientInput[]
+    updateMany?: TitleSuggestionUpdateManyWithWhereWithoutRecipientInput | TitleSuggestionUpdateManyWithWhereWithoutRecipientInput[]
+    deleteMany?: TitleSuggestionScalarWhereInput | TitleSuggestionScalarWhereInput[]
+  }
+
+  export type NotificationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type NotificationUpdateManyWithoutActorNestedInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutActorInput | NotificationUpsertWithWhereUniqueWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutActorInput | NotificationUpdateWithWhereUniqueWithoutActorInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutActorInput | NotificationUpdateManyWithWhereWithoutActorInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
   export type SessionUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -22157,6 +25639,62 @@ export namespace Prisma {
     update?: ActivityUpdateWithWhereUniqueWithoutUserInput | ActivityUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: ActivityUpdateManyWithWhereWithoutUserInput | ActivityUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
+  }
+
+  export type TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput = {
+    create?: XOR<TitleSuggestionCreateWithoutSenderInput, TitleSuggestionUncheckedCreateWithoutSenderInput> | TitleSuggestionCreateWithoutSenderInput[] | TitleSuggestionUncheckedCreateWithoutSenderInput[]
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutSenderInput | TitleSuggestionCreateOrConnectWithoutSenderInput[]
+    upsert?: TitleSuggestionUpsertWithWhereUniqueWithoutSenderInput | TitleSuggestionUpsertWithWhereUniqueWithoutSenderInput[]
+    createMany?: TitleSuggestionCreateManySenderInputEnvelope
+    set?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    disconnect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    delete?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    connect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    update?: TitleSuggestionUpdateWithWhereUniqueWithoutSenderInput | TitleSuggestionUpdateWithWhereUniqueWithoutSenderInput[]
+    updateMany?: TitleSuggestionUpdateManyWithWhereWithoutSenderInput | TitleSuggestionUpdateManyWithWhereWithoutSenderInput[]
+    deleteMany?: TitleSuggestionScalarWhereInput | TitleSuggestionScalarWhereInput[]
+  }
+
+  export type TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput = {
+    create?: XOR<TitleSuggestionCreateWithoutRecipientInput, TitleSuggestionUncheckedCreateWithoutRecipientInput> | TitleSuggestionCreateWithoutRecipientInput[] | TitleSuggestionUncheckedCreateWithoutRecipientInput[]
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutRecipientInput | TitleSuggestionCreateOrConnectWithoutRecipientInput[]
+    upsert?: TitleSuggestionUpsertWithWhereUniqueWithoutRecipientInput | TitleSuggestionUpsertWithWhereUniqueWithoutRecipientInput[]
+    createMany?: TitleSuggestionCreateManyRecipientInputEnvelope
+    set?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    disconnect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    delete?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    connect?: TitleSuggestionWhereUniqueInput | TitleSuggestionWhereUniqueInput[]
+    update?: TitleSuggestionUpdateWithWhereUniqueWithoutRecipientInput | TitleSuggestionUpdateWithWhereUniqueWithoutRecipientInput[]
+    updateMany?: TitleSuggestionUpdateManyWithWhereWithoutRecipientInput | TitleSuggestionUpdateManyWithWhereWithoutRecipientInput[]
+    deleteMany?: TitleSuggestionScalarWhereInput | TitleSuggestionScalarWhereInput[]
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput> | NotificationCreateWithoutUserInput[] | NotificationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutUserInput | NotificationCreateOrConnectWithoutUserInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutUserInput | NotificationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: NotificationCreateManyUserInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutUserInput | NotificationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutUserInput | NotificationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutActorNestedInput = {
+    create?: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput> | NotificationCreateWithoutActorInput[] | NotificationUncheckedCreateWithoutActorInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutActorInput | NotificationCreateOrConnectWithoutActorInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutActorInput | NotificationUpsertWithWhereUniqueWithoutActorInput[]
+    createMany?: NotificationCreateManyActorInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutActorInput | NotificationUpdateWithWhereUniqueWithoutActorInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutActorInput | NotificationUpdateManyWithWhereWithoutActorInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
   }
 
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
@@ -22553,6 +26091,128 @@ export namespace Prisma {
     decrement?: bigint | number
     multiply?: bigint | number
     divide?: bigint | number
+  }
+
+  export type UserCreateNestedOneWithoutSuggestionsSentInput = {
+    create?: XOR<UserCreateWithoutSuggestionsSentInput, UserUncheckedCreateWithoutSuggestionsSentInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSuggestionsSentInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutSuggestionsReceivedInput = {
+    create?: XOR<UserCreateWithoutSuggestionsReceivedInput, UserUncheckedCreateWithoutSuggestionsReceivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSuggestionsReceivedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type NotificationCreateNestedManyWithoutSuggestionInput = {
+    create?: XOR<NotificationCreateWithoutSuggestionInput, NotificationUncheckedCreateWithoutSuggestionInput> | NotificationCreateWithoutSuggestionInput[] | NotificationUncheckedCreateWithoutSuggestionInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutSuggestionInput | NotificationCreateOrConnectWithoutSuggestionInput[]
+    createMany?: NotificationCreateManySuggestionInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutSuggestionInput = {
+    create?: XOR<NotificationCreateWithoutSuggestionInput, NotificationUncheckedCreateWithoutSuggestionInput> | NotificationCreateWithoutSuggestionInput[] | NotificationUncheckedCreateWithoutSuggestionInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutSuggestionInput | NotificationCreateOrConnectWithoutSuggestionInput[]
+    createMany?: NotificationCreateManySuggestionInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type EnumSuggestionStatusFieldUpdateOperationsInput = {
+    set?: $Enums.SuggestionStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutSuggestionsSentNestedInput = {
+    create?: XOR<UserCreateWithoutSuggestionsSentInput, UserUncheckedCreateWithoutSuggestionsSentInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSuggestionsSentInput
+    upsert?: UserUpsertWithoutSuggestionsSentInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSuggestionsSentInput, UserUpdateWithoutSuggestionsSentInput>, UserUncheckedUpdateWithoutSuggestionsSentInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutSuggestionsReceivedNestedInput = {
+    create?: XOR<UserCreateWithoutSuggestionsReceivedInput, UserUncheckedCreateWithoutSuggestionsReceivedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSuggestionsReceivedInput
+    upsert?: UserUpsertWithoutSuggestionsReceivedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSuggestionsReceivedInput, UserUpdateWithoutSuggestionsReceivedInput>, UserUncheckedUpdateWithoutSuggestionsReceivedInput>
+  }
+
+  export type NotificationUpdateManyWithoutSuggestionNestedInput = {
+    create?: XOR<NotificationCreateWithoutSuggestionInput, NotificationUncheckedCreateWithoutSuggestionInput> | NotificationCreateWithoutSuggestionInput[] | NotificationUncheckedCreateWithoutSuggestionInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutSuggestionInput | NotificationCreateOrConnectWithoutSuggestionInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutSuggestionInput | NotificationUpsertWithWhereUniqueWithoutSuggestionInput[]
+    createMany?: NotificationCreateManySuggestionInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutSuggestionInput | NotificationUpdateWithWhereUniqueWithoutSuggestionInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutSuggestionInput | NotificationUpdateManyWithWhereWithoutSuggestionInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutSuggestionNestedInput = {
+    create?: XOR<NotificationCreateWithoutSuggestionInput, NotificationUncheckedCreateWithoutSuggestionInput> | NotificationCreateWithoutSuggestionInput[] | NotificationUncheckedCreateWithoutSuggestionInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutSuggestionInput | NotificationCreateOrConnectWithoutSuggestionInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutSuggestionInput | NotificationUpsertWithWhereUniqueWithoutSuggestionInput[]
+    createMany?: NotificationCreateManySuggestionInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutSuggestionInput | NotificationUpdateWithWhereUniqueWithoutSuggestionInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutSuggestionInput | NotificationUpdateManyWithWhereWithoutSuggestionInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutNotificationsInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutNotificationsCausedInput = {
+    create?: XOR<UserCreateWithoutNotificationsCausedInput, UserUncheckedCreateWithoutNotificationsCausedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsCausedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type TitleSuggestionCreateNestedOneWithoutNotificationsInput = {
+    create?: XOR<TitleSuggestionCreateWithoutNotificationsInput, TitleSuggestionUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutNotificationsInput
+    connect?: TitleSuggestionWhereUniqueInput
+  }
+
+  export type EnumNotificationTypeFieldUpdateOperationsInput = {
+    set?: $Enums.NotificationType
+  }
+
+  export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+    create?: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsInput
+    upsert?: UserUpsertWithoutNotificationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationsInput, UserUpdateWithoutNotificationsInput>, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutNotificationsCausedNestedInput = {
+    create?: XOR<UserCreateWithoutNotificationsCausedInput, UserUncheckedCreateWithoutNotificationsCausedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutNotificationsCausedInput
+    upsert?: UserUpsertWithoutNotificationsCausedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotificationsCausedInput, UserUpdateWithoutNotificationsCausedInput>, UserUncheckedUpdateWithoutNotificationsCausedInput>
+  }
+
+  export type TitleSuggestionUpdateOneWithoutNotificationsNestedInput = {
+    create?: XOR<TitleSuggestionCreateWithoutNotificationsInput, TitleSuggestionUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: TitleSuggestionCreateOrConnectWithoutNotificationsInput
+    upsert?: TitleSuggestionUpsertWithoutNotificationsInput
+    disconnect?: TitleSuggestionWhereInput | boolean
+    delete?: TitleSuggestionWhereInput | boolean
+    connect?: TitleSuggestionWhereUniqueInput
+    update?: XOR<XOR<TitleSuggestionUpdateToOneWithWhereWithoutNotificationsInput, TitleSuggestionUpdateWithoutNotificationsInput>, TitleSuggestionUncheckedUpdateWithoutNotificationsInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -22975,6 +26635,40 @@ export namespace Prisma {
     _max?: NestedBigIntFilter<$PrismaModel>
   }
 
+  export type NestedEnumSuggestionStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SuggestionStatus | EnumSuggestionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SuggestionStatus[] | ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SuggestionStatus[] | ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSuggestionStatusFilter<$PrismaModel> | $Enums.SuggestionStatus
+  }
+
+  export type NestedEnumSuggestionStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SuggestionStatus | EnumSuggestionStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SuggestionStatus[] | ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SuggestionStatus[] | ListEnumSuggestionStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSuggestionStatusWithAggregatesFilter<$PrismaModel> | $Enums.SuggestionStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSuggestionStatusFilter<$PrismaModel>
+    _max?: NestedEnumSuggestionStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumNotificationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeFilter<$PrismaModel> | $Enums.NotificationType
+  }
+
+  export type NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NotificationType | EnumNotificationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NotificationType[] | ListEnumNotificationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumNotificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.NotificationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNotificationTypeFilter<$PrismaModel>
+    _max?: NestedEnumNotificationTypeFilter<$PrismaModel>
+  }
+
   export type WatchlistItemCreateWithoutUserInput = {
     tmdbId: number
     mediaType: $Enums.TmdbMediaType
@@ -23209,6 +26903,134 @@ export namespace Prisma {
 
   export type ActivityCreateManyUserInputEnvelope = {
     data: ActivityCreateManyUserInput | ActivityCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TitleSuggestionCreateWithoutSenderInput = {
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+    recipient: UserCreateNestedOneWithoutSuggestionsReceivedInput
+    notifications?: NotificationCreateNestedManyWithoutSuggestionInput
+  }
+
+  export type TitleSuggestionUncheckedCreateWithoutSenderInput = {
+    id?: number
+    recipientId: number
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+    notifications?: NotificationUncheckedCreateNestedManyWithoutSuggestionInput
+  }
+
+  export type TitleSuggestionCreateOrConnectWithoutSenderInput = {
+    where: TitleSuggestionWhereUniqueInput
+    create: XOR<TitleSuggestionCreateWithoutSenderInput, TitleSuggestionUncheckedCreateWithoutSenderInput>
+  }
+
+  export type TitleSuggestionCreateManySenderInputEnvelope = {
+    data: TitleSuggestionCreateManySenderInput | TitleSuggestionCreateManySenderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TitleSuggestionCreateWithoutRecipientInput = {
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+    sender: UserCreateNestedOneWithoutSuggestionsSentInput
+    notifications?: NotificationCreateNestedManyWithoutSuggestionInput
+  }
+
+  export type TitleSuggestionUncheckedCreateWithoutRecipientInput = {
+    id?: number
+    senderId: number
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+    notifications?: NotificationUncheckedCreateNestedManyWithoutSuggestionInput
+  }
+
+  export type TitleSuggestionCreateOrConnectWithoutRecipientInput = {
+    where: TitleSuggestionWhereUniqueInput
+    create: XOR<TitleSuggestionCreateWithoutRecipientInput, TitleSuggestionUncheckedCreateWithoutRecipientInput>
+  }
+
+  export type TitleSuggestionCreateManyRecipientInputEnvelope = {
+    data: TitleSuggestionCreateManyRecipientInput | TitleSuggestionCreateManyRecipientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NotificationCreateWithoutUserInput = {
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    actor: UserCreateNestedOneWithoutNotificationsCausedInput
+    suggestion?: TitleSuggestionCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateWithoutUserInput = {
+    id?: number
+    actorId: number
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    suggestionId?: number | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateOrConnectWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationCreateManyUserInputEnvelope = {
+    data: NotificationCreateManyUserInput | NotificationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NotificationCreateWithoutActorInput = {
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutNotificationsInput
+    suggestion?: TitleSuggestionCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateWithoutActorInput = {
+    id?: number
+    userId: number
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    suggestionId?: number | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateOrConnectWithoutActorInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput>
+  }
+
+  export type NotificationCreateManyActorInputEnvelope = {
+    data: NotificationCreateManyActorInput | NotificationCreateManyActorInput[]
     skipDuplicates?: boolean
   }
 
@@ -23524,6 +27346,100 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Activity"> | Date | string
   }
 
+  export type TitleSuggestionUpsertWithWhereUniqueWithoutSenderInput = {
+    where: TitleSuggestionWhereUniqueInput
+    update: XOR<TitleSuggestionUpdateWithoutSenderInput, TitleSuggestionUncheckedUpdateWithoutSenderInput>
+    create: XOR<TitleSuggestionCreateWithoutSenderInput, TitleSuggestionUncheckedCreateWithoutSenderInput>
+  }
+
+  export type TitleSuggestionUpdateWithWhereUniqueWithoutSenderInput = {
+    where: TitleSuggestionWhereUniqueInput
+    data: XOR<TitleSuggestionUpdateWithoutSenderInput, TitleSuggestionUncheckedUpdateWithoutSenderInput>
+  }
+
+  export type TitleSuggestionUpdateManyWithWhereWithoutSenderInput = {
+    where: TitleSuggestionScalarWhereInput
+    data: XOR<TitleSuggestionUpdateManyMutationInput, TitleSuggestionUncheckedUpdateManyWithoutSenderInput>
+  }
+
+  export type TitleSuggestionScalarWhereInput = {
+    AND?: TitleSuggestionScalarWhereInput | TitleSuggestionScalarWhereInput[]
+    OR?: TitleSuggestionScalarWhereInput[]
+    NOT?: TitleSuggestionScalarWhereInput | TitleSuggestionScalarWhereInput[]
+    id?: IntFilter<"TitleSuggestion"> | number
+    senderId?: IntFilter<"TitleSuggestion"> | number
+    recipientId?: IntFilter<"TitleSuggestion"> | number
+    tmdbId?: IntFilter<"TitleSuggestion"> | number
+    mediaType?: EnumTmdbMediaTypeFilter<"TitleSuggestion"> | $Enums.TmdbMediaType
+    note?: StringNullableFilter<"TitleSuggestion"> | string | null
+    status?: EnumSuggestionStatusFilter<"TitleSuggestion"> | $Enums.SuggestionStatus
+    createdAt?: DateTimeFilter<"TitleSuggestion"> | Date | string
+    respondedAt?: DateTimeNullableFilter<"TitleSuggestion"> | Date | string | null
+  }
+
+  export type TitleSuggestionUpsertWithWhereUniqueWithoutRecipientInput = {
+    where: TitleSuggestionWhereUniqueInput
+    update: XOR<TitleSuggestionUpdateWithoutRecipientInput, TitleSuggestionUncheckedUpdateWithoutRecipientInput>
+    create: XOR<TitleSuggestionCreateWithoutRecipientInput, TitleSuggestionUncheckedCreateWithoutRecipientInput>
+  }
+
+  export type TitleSuggestionUpdateWithWhereUniqueWithoutRecipientInput = {
+    where: TitleSuggestionWhereUniqueInput
+    data: XOR<TitleSuggestionUpdateWithoutRecipientInput, TitleSuggestionUncheckedUpdateWithoutRecipientInput>
+  }
+
+  export type TitleSuggestionUpdateManyWithWhereWithoutRecipientInput = {
+    where: TitleSuggestionScalarWhereInput
+    data: XOR<TitleSuggestionUpdateManyMutationInput, TitleSuggestionUncheckedUpdateManyWithoutRecipientInput>
+  }
+
+  export type NotificationUpsertWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+    create: XOR<NotificationCreateWithoutUserInput, NotificationUncheckedCreateWithoutUserInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutUserInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutUserInput, NotificationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutUserInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type NotificationScalarWhereInput = {
+    AND?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    OR?: NotificationScalarWhereInput[]
+    NOT?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    id?: IntFilter<"Notification"> | number
+    userId?: IntFilter<"Notification"> | number
+    actorId?: IntFilter<"Notification"> | number
+    type?: EnumNotificationTypeFilter<"Notification"> | $Enums.NotificationType
+    tmdbId?: IntNullableFilter<"Notification"> | number | null
+    mediaType?: EnumTmdbMediaTypeNullableFilter<"Notification"> | $Enums.TmdbMediaType | null
+    suggestionId?: IntNullableFilter<"Notification"> | number | null
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+  }
+
+  export type NotificationUpsertWithWhereUniqueWithoutActorInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutActorInput, NotificationUncheckedUpdateWithoutActorInput>
+    create: XOR<NotificationCreateWithoutActorInput, NotificationUncheckedCreateWithoutActorInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutActorInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutActorInput, NotificationUncheckedUpdateWithoutActorInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutActorInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutActorInput>
+  }
+
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
     where: SessionWhereUniqueInput
     update: XOR<SessionUpdateWithoutUserInput, SessionUncheckedUpdateWithoutUserInput>
@@ -23713,6 +27629,10 @@ export namespace Prisma {
     followers?: FollowCreateNestedManyWithoutFollowingInput
     comments?: CommentCreateNestedManyWithoutUserInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -23740,6 +27660,10 @@ export namespace Prisma {
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -23838,6 +27762,10 @@ export namespace Prisma {
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -23865,6 +27793,10 @@ export namespace Prisma {
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -23953,6 +27885,10 @@ export namespace Prisma {
     followers?: FollowCreateNestedManyWithoutFollowingInput
     comments?: CommentCreateNestedManyWithoutUserInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -23980,6 +27916,10 @@ export namespace Prisma {
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -24022,6 +27962,10 @@ export namespace Prisma {
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -24049,6 +27993,10 @@ export namespace Prisma {
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -24075,6 +28023,10 @@ export namespace Prisma {
     followers?: FollowCreateNestedManyWithoutFollowingInput
     comments?: CommentCreateNestedManyWithoutUserInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -24102,6 +28054,10 @@ export namespace Prisma {
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -24144,6 +28100,10 @@ export namespace Prisma {
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -24171,6 +28131,10 @@ export namespace Prisma {
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -24197,6 +28161,10 @@ export namespace Prisma {
     followers?: FollowCreateNestedManyWithoutFollowingInput
     comments?: CommentCreateNestedManyWithoutUserInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -24224,6 +28192,10 @@ export namespace Prisma {
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -24322,6 +28294,10 @@ export namespace Prisma {
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -24349,6 +28325,10 @@ export namespace Prisma {
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -24437,6 +28417,10 @@ export namespace Prisma {
     followers?: FollowCreateNestedManyWithoutFollowingInput
     comments?: CommentCreateNestedManyWithoutUserInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -24464,6 +28448,10 @@ export namespace Prisma {
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -24495,6 +28483,10 @@ export namespace Prisma {
     following?: FollowCreateNestedManyWithoutFollowerInput
     comments?: CommentCreateNestedManyWithoutUserInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -24522,6 +28514,10 @@ export namespace Prisma {
     following?: FollowUncheckedCreateNestedManyWithoutFollowerInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -24564,6 +28560,10 @@ export namespace Prisma {
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -24591,6 +28591,10 @@ export namespace Prisma {
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -24628,6 +28632,10 @@ export namespace Prisma {
     following?: FollowUpdateManyWithoutFollowerNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -24655,6 +28663,10 @@ export namespace Prisma {
     following?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -24681,6 +28693,10 @@ export namespace Prisma {
     following?: FollowCreateNestedManyWithoutFollowerInput
     followers?: FollowCreateNestedManyWithoutFollowingInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -24708,6 +28724,10 @@ export namespace Prisma {
     following?: FollowUncheckedCreateNestedManyWithoutFollowerInput
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -24811,6 +28831,10 @@ export namespace Prisma {
     following?: FollowUpdateManyWithoutFollowerNestedInput
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -24838,6 +28862,10 @@ export namespace Prisma {
     following?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -24914,6 +28942,10 @@ export namespace Prisma {
     following?: FollowCreateNestedManyWithoutFollowerInput
     followers?: FollowCreateNestedManyWithoutFollowingInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
@@ -24941,6 +28973,10 @@ export namespace Prisma {
     following?: FollowUncheckedCreateNestedManyWithoutFollowerInput
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
@@ -24983,6 +29019,10 @@ export namespace Prisma {
     following?: FollowUpdateManyWithoutFollowerNestedInput
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
@@ -25010,6 +29050,10 @@ export namespace Prisma {
     following?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -25037,6 +29081,10 @@ export namespace Prisma {
     followers?: FollowCreateNestedManyWithoutFollowingInput
     comments?: CommentCreateNestedManyWithoutUserInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     accounts?: AccountCreateNestedManyWithoutUserInput
   }
 
@@ -25064,6 +29112,10 @@ export namespace Prisma {
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -25106,6 +29158,10 @@ export namespace Prisma {
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
   }
 
@@ -25133,6 +29189,10 @@ export namespace Prisma {
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
   }
 
@@ -25159,6 +29219,10 @@ export namespace Prisma {
     followers?: FollowCreateNestedManyWithoutFollowingInput
     comments?: CommentCreateNestedManyWithoutUserInput
     activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
     sessions?: SessionCreateNestedManyWithoutUserInput
   }
 
@@ -25186,6 +29250,10 @@ export namespace Prisma {
     followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
     activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
   }
 
@@ -25228,6 +29296,10 @@ export namespace Prisma {
     followers?: FollowUpdateManyWithoutFollowingNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
     activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
   }
 
@@ -25255,7 +29327,672 @@ export namespace Prisma {
     followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
     activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutSuggestionsSentInput = {
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationCreateNestedManyWithoutUserInput
+    following?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSuggestionsSentInput = {
+    id?: number
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileUncheckedCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationUncheckedCreateNestedManyWithoutUserInput
+    following?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSuggestionsSentInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSuggestionsSentInput, UserUncheckedCreateWithoutSuggestionsSentInput>
+  }
+
+  export type UserCreateWithoutSuggestionsReceivedInput = {
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationCreateNestedManyWithoutUserInput
+    following?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSuggestionsReceivedInput = {
+    id?: number
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileUncheckedCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationUncheckedCreateNestedManyWithoutUserInput
+    following?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSuggestionsReceivedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSuggestionsReceivedInput, UserUncheckedCreateWithoutSuggestionsReceivedInput>
+  }
+
+  export type NotificationCreateWithoutSuggestionInput = {
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutNotificationsInput
+    actor: UserCreateNestedOneWithoutNotificationsCausedInput
+  }
+
+  export type NotificationUncheckedCreateWithoutSuggestionInput = {
+    id?: number
+    userId: number
+    actorId: number
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateOrConnectWithoutSuggestionInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutSuggestionInput, NotificationUncheckedCreateWithoutSuggestionInput>
+  }
+
+  export type NotificationCreateManySuggestionInputEnvelope = {
+    data: NotificationCreateManySuggestionInput | NotificationCreateManySuggestionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutSuggestionsSentInput = {
+    update: XOR<UserUpdateWithoutSuggestionsSentInput, UserUncheckedUpdateWithoutSuggestionsSentInput>
+    create: XOR<UserCreateWithoutSuggestionsSentInput, UserUncheckedCreateWithoutSuggestionsSentInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSuggestionsSentInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSuggestionsSentInput, UserUncheckedUpdateWithoutSuggestionsSentInput>
+  }
+
+  export type UserUpdateWithoutSuggestionsSentInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUpdateManyWithoutUserNestedInput
+    following?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSuggestionsSentInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUncheckedUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUncheckedUpdateManyWithoutUserNestedInput
+    following?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUpsertWithoutSuggestionsReceivedInput = {
+    update: XOR<UserUpdateWithoutSuggestionsReceivedInput, UserUncheckedUpdateWithoutSuggestionsReceivedInput>
+    create: XOR<UserCreateWithoutSuggestionsReceivedInput, UserUncheckedCreateWithoutSuggestionsReceivedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSuggestionsReceivedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSuggestionsReceivedInput, UserUncheckedUpdateWithoutSuggestionsReceivedInput>
+  }
+
+  export type UserUpdateWithoutSuggestionsReceivedInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUpdateManyWithoutUserNestedInput
+    following?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSuggestionsReceivedInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUncheckedUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUncheckedUpdateManyWithoutUserNestedInput
+    following?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type NotificationUpsertWithWhereUniqueWithoutSuggestionInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutSuggestionInput, NotificationUncheckedUpdateWithoutSuggestionInput>
+    create: XOR<NotificationCreateWithoutSuggestionInput, NotificationUncheckedCreateWithoutSuggestionInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutSuggestionInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutSuggestionInput, NotificationUncheckedUpdateWithoutSuggestionInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutSuggestionInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutSuggestionInput>
+  }
+
+  export type UserCreateWithoutNotificationsInput = {
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationCreateNestedManyWithoutUserInput
+    following?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notificationsCaused?: NotificationCreateNestedManyWithoutActorInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutNotificationsInput = {
+    id?: number
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileUncheckedCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationUncheckedCreateNestedManyWithoutUserInput
+    following?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notificationsCaused?: NotificationUncheckedCreateNestedManyWithoutActorInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutNotificationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type UserCreateWithoutNotificationsCausedInput = {
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationCreateNestedManyWithoutUserInput
+    following?: FollowCreateNestedManyWithoutFollowerInput
+    followers?: FollowCreateNestedManyWithoutFollowingInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    activities?: ActivityCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutNotificationsCausedInput = {
+    id?: number
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    avatar?: string | null
+    role?: $Enums.UserRole
+    subscriptionStatus?: $Enums.SubscriptionStatus
+    username?: string | null
+    bio?: string | null
+    isWatchlistPublic?: boolean
+    isActivityPublic?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastSignInAt?: Date | string
+    watchlistItems?: WatchlistItemUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    tasteProfile?: TasteProfileUncheckedCreateNestedOneWithoutUserInput
+    recommendations?: RecommendationUncheckedCreateNestedManyWithoutUserInput
+    following?: FollowUncheckedCreateNestedManyWithoutFollowerInput
+    followers?: FollowUncheckedCreateNestedManyWithoutFollowingInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    activities?: ActivityUncheckedCreateNestedManyWithoutUserInput
+    suggestionsSent?: TitleSuggestionUncheckedCreateNestedManyWithoutSenderInput
+    suggestionsReceived?: TitleSuggestionUncheckedCreateNestedManyWithoutRecipientInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutNotificationsCausedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutNotificationsCausedInput, UserUncheckedCreateWithoutNotificationsCausedInput>
+  }
+
+  export type TitleSuggestionCreateWithoutNotificationsInput = {
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+    sender: UserCreateNestedOneWithoutSuggestionsSentInput
+    recipient: UserCreateNestedOneWithoutSuggestionsReceivedInput
+  }
+
+  export type TitleSuggestionUncheckedCreateWithoutNotificationsInput = {
+    id?: number
+    senderId: number
+    recipientId: number
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+  }
+
+  export type TitleSuggestionCreateOrConnectWithoutNotificationsInput = {
+    where: TitleSuggestionWhereUniqueInput
+    create: XOR<TitleSuggestionCreateWithoutNotificationsInput, TitleSuggestionUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type UserUpsertWithoutNotificationsInput = {
+    update: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+    create: XOR<UserCreateWithoutNotificationsInput, UserUncheckedCreateWithoutNotificationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutNotificationsInput, UserUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type UserUpdateWithoutNotificationsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUpdateManyWithoutUserNestedInput
+    following?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notificationsCaused?: NotificationUpdateManyWithoutActorNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutNotificationsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUncheckedUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUncheckedUpdateManyWithoutUserNestedInput
+    following?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notificationsCaused?: NotificationUncheckedUpdateManyWithoutActorNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUpsertWithoutNotificationsCausedInput = {
+    update: XOR<UserUpdateWithoutNotificationsCausedInput, UserUncheckedUpdateWithoutNotificationsCausedInput>
+    create: XOR<UserCreateWithoutNotificationsCausedInput, UserUncheckedCreateWithoutNotificationsCausedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutNotificationsCausedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutNotificationsCausedInput, UserUncheckedUpdateWithoutNotificationsCausedInput>
+  }
+
+  export type UserUpdateWithoutNotificationsCausedInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUpdateManyWithoutUserNestedInput
+    following?: FollowUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    activities?: ActivityUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutNotificationsCausedInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    subscriptionStatus?: EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    isWatchlistPublic?: BoolFieldUpdateOperationsInput | boolean
+    isActivityPublic?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastSignInAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    watchlistItems?: WatchlistItemUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    tasteProfile?: TasteProfileUncheckedUpdateOneWithoutUserNestedInput
+    recommendations?: RecommendationUncheckedUpdateManyWithoutUserNestedInput
+    following?: FollowUncheckedUpdateManyWithoutFollowerNestedInput
+    followers?: FollowUncheckedUpdateManyWithoutFollowingNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    activities?: ActivityUncheckedUpdateManyWithoutUserNestedInput
+    suggestionsSent?: TitleSuggestionUncheckedUpdateManyWithoutSenderNestedInput
+    suggestionsReceived?: TitleSuggestionUncheckedUpdateManyWithoutRecipientNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type TitleSuggestionUpsertWithoutNotificationsInput = {
+    update: XOR<TitleSuggestionUpdateWithoutNotificationsInput, TitleSuggestionUncheckedUpdateWithoutNotificationsInput>
+    create: XOR<TitleSuggestionCreateWithoutNotificationsInput, TitleSuggestionUncheckedCreateWithoutNotificationsInput>
+    where?: TitleSuggestionWhereInput
+  }
+
+  export type TitleSuggestionUpdateToOneWithWhereWithoutNotificationsInput = {
+    where?: TitleSuggestionWhereInput
+    data: XOR<TitleSuggestionUpdateWithoutNotificationsInput, TitleSuggestionUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type TitleSuggestionUpdateWithoutNotificationsInput = {
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sender?: UserUpdateOneRequiredWithoutSuggestionsSentNestedInput
+    recipient?: UserUpdateOneRequiredWithoutSuggestionsReceivedNestedInput
+  }
+
+  export type TitleSuggestionUncheckedUpdateWithoutNotificationsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    senderId?: IntFieldUpdateOperationsInput | number
+    recipientId?: IntFieldUpdateOperationsInput | number
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type WatchlistItemCreateManyUserInput = {
@@ -25321,6 +30058,50 @@ export namespace Prisma {
     tmdbId?: number | null
     mediaType?: $Enums.TmdbMediaType | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type TitleSuggestionCreateManySenderInput = {
+    id?: number
+    recipientId: number
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+  }
+
+  export type TitleSuggestionCreateManyRecipientInput = {
+    id?: number
+    senderId: number
+    tmdbId: number
+    mediaType: $Enums.TmdbMediaType
+    note?: string | null
+    status?: $Enums.SuggestionStatus
+    createdAt?: Date | string
+    respondedAt?: Date | string | null
+  }
+
+  export type NotificationCreateManyUserInput = {
+    id?: number
+    actorId: number
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    suggestionId?: number | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateManyActorInput = {
+    id?: number
+    userId: number
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    suggestionId?: number | null
+    readAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -25539,6 +30320,138 @@ export namespace Prisma {
     tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
     mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TitleSuggestionUpdateWithoutSenderInput = {
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    recipient?: UserUpdateOneRequiredWithoutSuggestionsReceivedNestedInput
+    notifications?: NotificationUpdateManyWithoutSuggestionNestedInput
+  }
+
+  export type TitleSuggestionUncheckedUpdateWithoutSenderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    recipientId?: IntFieldUpdateOperationsInput | number
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notifications?: NotificationUncheckedUpdateManyWithoutSuggestionNestedInput
+  }
+
+  export type TitleSuggestionUncheckedUpdateManyWithoutSenderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    recipientId?: IntFieldUpdateOperationsInput | number
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TitleSuggestionUpdateWithoutRecipientInput = {
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sender?: UserUpdateOneRequiredWithoutSuggestionsSentNestedInput
+    notifications?: NotificationUpdateManyWithoutSuggestionNestedInput
+  }
+
+  export type TitleSuggestionUncheckedUpdateWithoutRecipientInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    senderId?: IntFieldUpdateOperationsInput | number
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notifications?: NotificationUncheckedUpdateManyWithoutSuggestionNestedInput
+  }
+
+  export type TitleSuggestionUncheckedUpdateManyWithoutRecipientInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    senderId?: IntFieldUpdateOperationsInput | number
+    tmdbId?: IntFieldUpdateOperationsInput | number
+    mediaType?: EnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType
+    note?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumSuggestionStatusFieldUpdateOperationsInput | $Enums.SuggestionStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type NotificationUpdateWithoutUserInput = {
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    actor?: UserUpdateOneRequiredWithoutNotificationsCausedNestedInput
+    suggestion?: TitleSuggestionUpdateOneWithoutNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    actorId?: IntFieldUpdateOperationsInput | number
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    suggestionId?: NullableIntFieldUpdateOperationsInput | number | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    actorId?: IntFieldUpdateOperationsInput | number
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    suggestionId?: NullableIntFieldUpdateOperationsInput | number | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUpdateWithoutActorInput = {
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotificationsNestedInput
+    suggestion?: TitleSuggestionUpdateOneWithoutNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateWithoutActorInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    suggestionId?: NullableIntFieldUpdateOperationsInput | number | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutActorInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    suggestionId?: NullableIntFieldUpdateOperationsInput | number | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -25762,6 +30675,49 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type NotificationCreateManySuggestionInput = {
+    id?: number
+    userId: number
+    actorId: number
+    type: $Enums.NotificationType
+    tmdbId?: number | null
+    mediaType?: $Enums.TmdbMediaType | null
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateWithoutSuggestionInput = {
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutNotificationsNestedInput
+    actor?: UserUpdateOneRequiredWithoutNotificationsCausedNestedInput
+  }
+
+  export type NotificationUncheckedUpdateWithoutSuggestionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    actorId?: IntFieldUpdateOperationsInput | number
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutSuggestionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    actorId?: IntFieldUpdateOperationsInput | number
+    type?: EnumNotificationTypeFieldUpdateOperationsInput | $Enums.NotificationType
+    tmdbId?: NullableIntFieldUpdateOperationsInput | number | null
+    mediaType?: NullableEnumTmdbMediaTypeFieldUpdateOperationsInput | $Enums.TmdbMediaType | null
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

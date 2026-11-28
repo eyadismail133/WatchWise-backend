@@ -6,6 +6,8 @@ import { recordActivity } from "../services/activity.js";
 import { ActivityType } from "../../generated/prisma/index.js";
 import { computeTasteMatch, matchLabel } from "../services/taste-match.js";
 import { loadMatchInputs, socialUserSelect } from "../services/social-data.js";
+import { onFollowed } from "../services/social-events.js";
+import { computeBlend } from "../services/blend.js";
 
 const tmdbRefInput = z.object({
   tmdbId: z.number().int().positive(),
@@ -75,6 +77,7 @@ export const socialRouter = router({
         throw err;
       }
 
+      await onFollowed(ctx.userId, input.userId);
       await recordActivity(ctx.userId, ActivityType.followed_user, {
         metadata: {
           targetUserId: input.userId,
@@ -305,5 +308,34 @@ export const socialRouter = router({
         .sort((a, b) => (b.percent ?? -1) - (a.percent ?? -1));
 
       return { items: scored.slice(0, limit) };
+    }),
+
+  // Watch-together view with another user: shared wants, and what each should borrow from the other
+  blend: protectedProcedure
+    .input(z.object({ userId: z.number().int() }))
+    .query(async ({ ctx, input }) => {
+      if (input.userId === ctx.userId) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Pick someone else to blend with." });
+      }
+      const target = await prisma.user.findUnique({
+        where: { id: input.userId },
+        select: { ...socialUserSelect, isWatchlistPublic: true },
+      });
+      if (!target) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
+      if (!target.isWatchlistPublic) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This user's watchlist is private, so a blend isn't possible." });
+      }
+
+      const inputs = await loadMatchInputs([ctx.userId, target.id]);
+      const me = inputs.get(ctx.userId)!;
+      const them = inputs.get(target.id)!;
+      const match = computeTasteMatch(me, them);
+      const { isWatchlistPublic: _public, ...user } = target;
+      return {
+        user,
+        percent: match.percent,
+        label: matchLabel(match.percent),
+        ...computeBlend(me, them),
+      };
     }),
 });
