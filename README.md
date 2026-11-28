@@ -586,3 +586,15 @@ an in-memory Prisma fake with `DATABASE_URL` pointed at a dead loopback port).
 signed-in checks against a database (the only configured database is shared
 production Neon), a real Cloudinary upload, and the GPT-6.1 Sol review.
 Implemented directly by Claude at the user's request.
+
+## Avatar upload fix: 2026-11-28
+
+Profile-picture uploads failed in production after the social phase 1
+deploy. The account uses Cloudinary's dynamic folder mode, where the `folder`
+upload parameter no longer becomes part of the public ID. The returned URL
+therefore lacked `watchwise/avatars/`, and `user.updateProfile` rejected it.
+The signed parameters now put the path in `public_id`
+(`watchwise/avatars/user_<id>`), which gives the same URL in both fixed and
+dynamic folder modes. They also add `invalidate` so a replaced picture is not
+served from the CDN cache. Checks: `npm test` 47/47, `npx tsc --noEmit`,
+contract regenerated. A real upload still needs to be confirmed on the live site.

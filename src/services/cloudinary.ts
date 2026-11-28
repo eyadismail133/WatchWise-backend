@@ -39,11 +39,14 @@ export function signParams(params: Record<string, string | number>, apiSecret: s
 }
 
 export function avatarUploadParams(config: CloudinaryConfig, userId: number, now = Date.now()) {
+  // The folder goes in the public ID itself, not in `folder`: on accounts in
+  // Cloudinary's dynamic folder mode, `folder` no longer prefixes the public ID,
+  // so the delivery URL would lose the path that isOwnAvatarUrl checks.
   const params = {
     allowed_formats: "jpg,jpeg,png,webp,gif",
-    folder: AVATAR_FOLDER,
+    invalidate: "true",
     overwrite: "true",
-    public_id: `user_${userId}`,
+    public_id: `${AVATAR_FOLDER}/user_${userId}`,
     timestamp: Math.floor(now / 1000),
     transformation: "c_fill,g_face,w_400,h_400,q_auto,f_webp",
   };

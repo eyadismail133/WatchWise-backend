@@ -22,8 +22,9 @@ test("signature follows Cloudinary's sorted key=value&... + secret SHA-1 rule", 
 test("upload params pin the folder and per-user public id and never expose the secret", () => {
   const upload = avatarUploadParams(config, 42, 1_700_000_000_000);
 
-  assert.equal(upload.params.public_id, "user_42");
-  assert.equal(upload.params.folder, "watchwise/avatars");
+  // Path lives in the public ID so it survives Cloudinary's dynamic folder mode.
+  assert.equal(upload.params.public_id, "watchwise/avatars/user_42");
+  assert.ok(!("folder" in upload.params));
   assert.equal(upload.params.timestamp, 1_700_000_000);
   assert.equal(upload.signature, signParams(upload.params, "shh"));
   assert.ok(!JSON.stringify(upload).includes("shh"));
