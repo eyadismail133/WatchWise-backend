@@ -66,8 +66,10 @@ export const activityRouter = router({
     .query(async ({ input, ctx }) => {
       const { cursor, limit } = input;
 
+      // Only people whose activity is public: privacy applies to the feed too,
+      // not just to the profile timeline.
       const followingRows = await prisma.follow.findMany({
-        where: { followerId: ctx.userId },
+        where: { followerId: ctx.userId, following: { isActivityPublic: true } },
         select: { followingId: true },
       });
       const followingIds = followingRows.map((r) => r.followingId);

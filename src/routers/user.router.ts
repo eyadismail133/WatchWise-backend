@@ -3,6 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { router, protectedProcedure, publicProcedure, rateLimitedProcedure } from "../trpc.js";
 import prisma from "../../lib/prisma.js";
 import { getDetails, type MediaType } from "../../services/tmdb.js";
+import { avatarUploadParams, isOwnAvatarUrl, readCloudinaryConfig } from "../services/cloudinary.js";
 
 const RESERVED_USERNAMES = new Set([
   "admin", "api", "me", "settings", "feed", "users", "profile",
@@ -73,11 +74,18 @@ export const userRouter = router({
     .input(
       z.object({
         bio: z.string().max(500).optional(),
-        image: z.string().url().optional(),
+        // null removes the custom picture.
+        image: z.string().url().max(500).nullable().optional(),
         name: z.string().min(1).max(255).optional(),
       })
     )
     .mutation(async ({ input, ctx }) => {
+      if (input.image) {
+        const config = readCloudinaryConfig();
+        if (!config || !isOwnAvatarUrl(input.image, config, ctx.userId)) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Upload the picture through WatchWise first." });
+        }
+      }
       return prisma.user.update({
         where: { id: ctx.userId },
         data: {
@@ -88,6 +96,18 @@ export const userRouter = router({
         select: userPublicSelect,
       });
     }),
+
+  // Signed parameters for uploading a profile picture straight to Cloudinary
+  avatarUploadParams: rateLimitedProcedure.mutation(({ ctx }) => {
+    const config = readCloudinaryConfig();
+    if (!config) {
+      throw new TRPCError({
+        code: "PRECONDITION_FAILED",
+        message: "Profile picture uploads are not configured on this server yet.",
+      });
+    }
+    return avatarUploadParams(config, ctx.userId);
+  }),
 
   // Check if a username is available
   checkUsername: publicProcedure

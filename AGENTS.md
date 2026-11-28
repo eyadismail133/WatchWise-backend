@@ -170,3 +170,14 @@ Import heavy SDKs used by only one route (MCP SDK, OpenAI client) lazily with
 small. Measure backend speed in Vercel Observability → Functions. Speed
 Insights and Web Analytics are browser-only and stay empty for this API. Keep
 the function region co-located with Neon (`iad1` ↔ `us-east-1`).
+
+## Social signals workflow: 2026-11-28
+
+Anything that reveals another user's titles (friend badges, `friendsOnTitle`,
+match reasons, suggestions) must apply `isWatchlistPublic`, and anything built
+from activity must apply `isActivityPublic`, in the query itself, not only in
+the UI. Keep taste scoring in the pure `src/services/taste-match.ts` and cover
+it with unit tests. Router privacy tests use the in-memory Prisma fake in
+`test/social-privacy.test.ts`; keep its dead-loopback `DATABASE_URL` so tests
+can never reach Neon. Avatar uploads stay server-signed: never accept
+arbitrary image URLs in `user.updateProfile`.

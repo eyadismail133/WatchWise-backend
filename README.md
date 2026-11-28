@@ -69,6 +69,8 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 | `TRUSTED_ORIGINS` | Comma-separated frontend origins for CORS/auth; defaults to `http://localhost:5173` when absent |
 | `TMDB_API_KEY` | Server-side TMDB v3 API key |
 | `GROQ_API_KEY` | Private Groq key; missing key can prevent app imports/startup |
+| `CLOUDINARY_URL` | Optional `cloudinary://<api_key>:<api_secret>@<cloud_name>` for signed profile-picture uploads; or set the three variables below |
+| `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Alternative to `CLOUDINARY_URL`. Without either, `user.avatarUploadParams` returns `PRECONDITION_FAILED` |
 | `PORT` | Local listener port; defaults to 3000 |
 | `NODE_ENV` | `production` enables secure, cross-site session-cookie attributes |
 
@@ -549,3 +551,38 @@ Checks: `npx tsc --noEmit`, `npm run build` and `npm test` (27/27) pass.
 `npm run contract:check` passes after regenerating the frontend contract; only
 the source hash in its header changed. Not yet run: the GPT-6.1 Sol review
 and a post-deploy cold-start measurement on Vercel.
+
+## Social phase 1: profiles, friends on titles, taste match: 2026-11-28
+
+New and changed tRPC procedures (no schema change, no migration):
+
+| Procedure | Access | What it does |
+| --- | --- | --- |
+| `user.avatarUploadParams` | signed in, rate-limited | Returns Cloudinary upload parameters signed for `watchwise/avatars/user_<id>` (image formats only, 400×400 face crop). The secret never leaves the server. Missing config → `PRECONDITION_FAILED` |
+| `user.updateProfile` | signed in | `image` now only accepts this user's own Cloudinary avatar URL; `null` removes the picture |
+| `social.friendsOnTitle` | signed in | People I follow **with a public watchlist** who saved, watched, rated or favorited a title |
+| `social.friendSignals` | signed in | Compact index of the same data (latest 1,500 watchlist + 500 favorite rows) so every poster can show friend avatars from one cached query |
+| `social.tasteMatch` | signed in | 0–100 match with another user, a label ("Taste twins" … "Opposite tastes"), confidence, shared loves, biggest disagreements, titles you both want to watch and shared genres. A private watchlist contributes only its AI taste profile and no titles (`titlesHidden: true`) |
+| `social.suggestedUsers` | signed in | Up to 12 unfollowed users with public watchlists and usernames, ranked by match; falls back to most-followed users when nothing overlaps |
+| `activity.feed` | signed in | **Privacy fix:** now leaves out people whose `isActivityPublic` is false (backlog item 2) |
+
+The match score is in `src/services/taste-match.ts` and is a pure function. It
+blends rating agreement on titles both people rated or favorited, overlap of
+titles both lean towards, and AI taste-profile similarity. Each part is
+weighted by how much evidence exists, and it returns `null` instead of a
+guess when there is nothing to compare. `movie` and `tv` with the same TMDB id
+are different titles.
+
+Deploy note: profile pictures need `CLOUDINARY_URL` (or the three separate
+variables) set in Vercel. The live frontend was built without
+its old unsigned-upload variables, so uploads were posting to
+`api.cloudinary.com/v1_1/undefined`, and sign-up with a photo failed.
+
+Checks: `npx tsc --noEmit`, `npm run build`, `npm test` (47/47, including
+`taste-match`, `cloudinary` and `social-privacy` router tests that run against
+an in-memory Prisma fake with `DATABASE_URL` pointed at a dead loopback port).
+`npm run contract:generate`, `npm run contract:check` and
+`npm exec -- prisma validate` pass. Not run: live
+signed-in checks against a database (the only configured database is shared
+production Neon), a real Cloudinary upload, and the GPT-6.1 Sol review.
+Implemented directly by Claude at the user's request.

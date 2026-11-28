@@ -146,3 +146,11 @@ rejections. Original columns/rows and sequences survive successful legacy upgrad
 all 12 modern tables have fixture records and remain unchanged after history
 reconciliation. Build, four unit tests, schema validation and contract checks
 also pass. Production Neon was not changed; keep that limitation explicit.
+
+## Social phase 1 change record: 2026-11-28
+
+Process semantics unchanged. Implemented directly by Claude at the user's
+request (the Codex → Antigravity relay was not used). There was no schema
+change and no migration, so `test:migrations` was not needed. Gates and
+limitations are recorded in README. `npm exec -- prisma validate` passes. Run the GPT-6.1 Sol review before
+landing.
