@@ -44,7 +44,6 @@ export const suggestionRouter = router({
         where: {
           followingId: ctx.userId,
           follower: {
-            username: { not: null },
             ...(q && {
               OR: [
                 { username: { contains: q, mode: "insensitive" as const } },

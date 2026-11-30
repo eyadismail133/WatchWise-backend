@@ -676,3 +676,14 @@ Rollout 2026-11-28, with the user's approval: `prisma migrate deploy` applied
 `20261128120000_add_activity_reactions` to Neon and `prisma migrate status`
 reported "Database schema is up to date!". The code was deployed afterwards.
 
+## Profiles for people without a username: 2026-11-30
+
+Profiles were only reachable at `/u/<username>`, so anyone who hadn't picked a
+username (Google sign-ins start without one) had no profile page, and links
+to them went nowhere. `src/services/profile-handle.ts` resolves a profile
+address that is either a username or `user-<id>`. Usernames can't contain
+`-`, so the two never collide. `user.getProfile`, `getPublicWatchlist`,
+`getFeaturedFavorites`, `profileStats`, `wrapped` and `activity.userActivity`
+use it. `social.suggestedUsers` and `suggestion.recipients` no longer leave
+out people without a username. Checks: `npm test` 81/81 (new
+`profile-handle.test.ts`), `npm run build`, contract regenerated.

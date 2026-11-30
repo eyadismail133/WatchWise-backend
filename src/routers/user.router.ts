@@ -5,6 +5,7 @@ import prisma from "../../lib/prisma.js";
 import { getDetails, type MediaType } from "../../services/tmdb.js";
 import { avatarUploadParams, cloudinaryConfigProblem, isOwnAvatarUrl, readCloudinaryConfig } from "../services/cloudinary.js";
 import { computeProfileStats, computeWrapped } from "../services/profile-stats.js";
+import { profileWhere } from "../services/profile-handle.js";
 import { loadStatEntries } from "../services/stats-data.js";
 import { loadMatchInputs, socialUserSelect } from "../services/social-data.js";
 import { computeTasteMatch, matchLabel } from "../services/taste-match.js";
@@ -47,7 +48,7 @@ export const userRouter = router({
     .input(z.object({ username: z.string() }))
     .query(async ({ input, ctx }) => {
       const user = await prisma.user.findUnique({
-        where: { username: input.username.toLowerCase() },
+        where: profileWhere(input.username),
         select: {
           ...userPublicSelect,
           _count: { select: { followers: true, following: true } },
@@ -228,7 +229,7 @@ export const userRouter = router({
     }))
     .query(async ({ input, ctx }) => {
       const user = await prisma.user.findUnique({
-        where: { username: input.username.toLowerCase() },
+        where: profileWhere(input.username),
         select: { id: true, isWatchlistPublic: true },
       });
       if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
@@ -265,7 +266,7 @@ export const userRouter = router({
     .input(z.object({ username: z.string() }))
     .query(async ({ input }) => {
       const user = await prisma.user.findUnique({
-        where: { username: input.username.toLowerCase() },
+        where: profileWhere(input.username),
         select: { id: true },
       });
       if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
@@ -283,7 +284,7 @@ export const userRouter = router({
     .input(z.object({ username: z.string() }))
     .query(async ({ input, ctx }) => {
       const user = await prisma.user.findUnique({
-        where: { username: input.username.toLowerCase() },
+        where: profileWhere(input.username),
         select: { id: true, isWatchlistPublic: true },
       });
       if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
@@ -303,7 +304,7 @@ export const userRouter = router({
     .input(z.object({ username: z.string(), year: z.number().int().min(2020).max(2100) }))
     .query(async ({ input, ctx }) => {
       const user = await prisma.user.findUnique({
-        where: { username: input.username.toLowerCase() },
+        where: profileWhere(input.username),
         select: { id: true, name: true, username: true, image: true, avatar: true, isWatchlistPublic: true, isActivityPublic: true },
       });
       if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });

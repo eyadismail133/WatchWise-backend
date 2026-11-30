@@ -268,7 +268,7 @@ export const socialRouter = router({
         prisma.favorite.findMany({ where: { userId: ctx.userId }, select: { tmdbId: true }, take: 100 }),
       ]);
       const myTmdbIds = [...new Set([...myWatchlist, ...myFavorites].map((r) => r.tmdbId))];
-      const eligible = { id: { notIn: excluded }, username: { not: null }, isWatchlistPublic: true };
+      const eligible = { id: { notIn: excluded }, isWatchlistPublic: true };
 
       // Candidate pool: people who saved the same titles (mediaType is checked exactly when scoring).
       const grouped = myTmdbIds.length

@@ -4,6 +4,7 @@ import { router, publicProcedure, protectedProcedure, rateLimitedProcedure } fro
 import prisma from "../../lib/prisma.js";
 import { NotificationType } from "../../generated/prisma/index.js";
 import { REACTION_TYPES, reactionSummaries, withReactions } from "../services/reactions.js";
+import { profileWhere } from "../services/profile-handle.js";
 
 const cursorInput = z.object({
   cursor: z.string().optional(), // "<createdAt ISO>_<id>"
@@ -28,7 +29,7 @@ export const activityRouter = router({
       const { username, cursor, limit } = input;
 
       const user = await prisma.user.findUnique({
-        where: { username: username.toLowerCase() },
+        where: profileWhere(username),
         select: { id: true, isActivityPublic: true },
       });
       if (!user) throw new TRPCError({ code: "NOT_FOUND", message: "User not found" });
