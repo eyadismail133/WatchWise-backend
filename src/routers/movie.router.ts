@@ -34,6 +34,7 @@ import {
 } from "../../services/tmdb.js";
 
 import {
+  findMatch,
   getAiRecommendation,
   getAiTasteProfile,
   type AiTasteResult,
@@ -450,41 +451,46 @@ export const movieRouter = router({
       const topMoods =
         (profile?.favoriteMoods as string[] | null)?.slice(0, 4) ?? [];
 
-      // Ask the AI
-      const aiResult = await getAiRecommendation({
+      // Ask the AI (null when its reply is not a valid pick)
+      const pick = await getAiRecommendation({
         userPrompt: input.prompt,
         topGenres,
         topMoods,
         watchHistory: watchHistory.slice(0, 10),
       });
 
-      // Resolve against TMDB so we always return a real card
+      // Resolve against TMDB so we always return a real card, and keep the
+      // AI's explanation only when TMDB has the exact title it named.
       let titleDetail;
-      try {
-        const searchResults = await searchMulti(aiResult.title);
-        const match =
-          searchResults.results.find((r) => r.mediaType === aiResult.mediaType) ??
-          searchResults.results[0];
-
-        if (match) {
-          titleDetail = await getDetails(match.id, match.mediaType as MediaType);
+      let explanation = "";
+      if (pick) {
+        try {
+          const searchResults = await searchMulti(pick.title);
+          const match = findMatch(pick, searchResults.results);
+          if (match) {
+            titleDetail = await getDetails(match.id, pick.mediaType);
+            explanation = pick.explanation;
+          }
+        } catch {
+          // a catalog error is handled like "not found"
         }
-      } catch {
-        // ignore search failures
       }
 
-      // Fallback: pick a random trending title
+      // Fallback: a random top-rated title, with an honest explanation
       if (!titleDetail) {
-        const fallbackMediaType: MediaType =
-          aiResult.mediaType === "tv" ? "tv" : "movie";
-        const pick = await getRandomTrendingPick(fallbackMediaType);
-        titleDetail = await getDetails(pick.id, fallbackMediaType);
+        const fallbackMediaType: MediaType = pick?.mediaType ?? "movie";
+        const fallback = await getRandomTrendingPick(fallbackMediaType);
+        titleDetail = await getDetails(fallback.id, fallbackMediaType);
+        const kind = fallbackMediaType === "tv" ? "series" : "film";
+        explanation = pick
+          ? `Couldn't find "${pick.title}" in the catalog, so here is a highly rated ${kind} instead.`
+          : `The AI pick didn't come through this time, so here is a highly rated ${kind} instead. Try asking again.`;
       }
 
       return {
         title: titleDetail,
         confidence: Math.floor(80 + Math.random() * 15),
-        explanation: aiResult.explanation,
+        explanation,
         moodTags: titleDetail.genres.slice(0, 3).map((g) => g.toLowerCase()),
         isHiddenGem: (titleDetail.hidden_gem_score ?? 0) > 30,
       };
