@@ -2,6 +2,7 @@ import { z } from "zod";
 import { router, publicProcedure, protectedProcedure } from "../trpc.js";
 
 import prisma from "../../lib/prisma.js";
+import { computePickMatch } from "../services/pick-match.js";
 
 import {
   discoverAdvanced,
@@ -425,6 +426,9 @@ export const movieRouter = router({
 
       const genreCounts = new Map<string, number>();
       const watchHistory: string[] = [];
+      // For the % Match: the same titles minus the ones they skipped.
+      const matchGenreCounts = new Map<string, number>();
+      let matchTitleCount = 0;
 
       await Promise.all(
         [...watchlist, ...favorites].map(async (ref) => {
@@ -433,6 +437,12 @@ export const movieRouter = router({
             watchHistory.push(detail.title);
             for (const genre of detail.genres) {
               genreCounts.set(genre, (genreCounts.get(genre) ?? 0) + 1);
+            }
+            if (!("status" in ref) || ref.status !== "skipped") {
+              matchTitleCount++;
+              for (const genre of new Set(detail.genres)) {
+                matchGenreCounts.set(genre, (matchGenreCounts.get(genre) ?? 0) + 1);
+              }
             }
           } catch {
             // ignore
@@ -489,7 +499,11 @@ export const movieRouter = router({
 
       return {
         title: titleDetail,
-        confidence: Math.floor(80 + Math.random() * 15),
+        // Real fit with their saved titles; null when they have saved too few.
+        confidence: computePickMatch(titleDetail, {
+          genreCounts: matchGenreCounts,
+          titleCount: matchTitleCount,
+        }),
         explanation,
         moodTags: titleDetail.genres.slice(0, 3).map((g) => g.toLowerCase()),
         isHiddenGem: (titleDetail.hidden_gem_score ?? 0) > 30,
