@@ -722,3 +722,15 @@ the model and is not limited yet.
 **Rollout order:** apply the migration to Neon *before* deploying this code
 (`npx prisma migrate deploy` with the direct, non-pooler `DATABASE_URL`);
 with the code first, every ask fails because the table is missing.
+
+Checks: `npx tsc --noEmit`, `npm run build`, `npm test` 95/95 (new
+`test/ai-usage.test.ts`: limits, window resets, the daily allowance kept
+when the per-minute check refuses, the site-wide cap, and `askAi` refused
+before the database or the model is touched), `npx prisma validate`,
+`npm run contract:generate` (hash only). `npm run test:ai-usage` (new) passed
+on a disposable local PostgreSQL 16: 40 concurrent asks on one key got counts
+1 to 40 with none lost, the window resets on time, and 6 concurrent asks
+gave 5 allowed and 1 refused. `npm run test:migrations` passed scenarios A
+(fresh deploy of every migration, including this one) and B; scenario C
+fails the same way on `main` (it expects 12 model tables, the schema has had
+more since 2026-11-27), so that is not caused by this change.

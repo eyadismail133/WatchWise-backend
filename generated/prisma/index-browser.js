@@ -291,6 +291,12 @@ exports.Prisma.RateLimitScalarFieldEnum = {
   lastRequest: 'lastRequest'
 };
 
+exports.Prisma.AiUsageScalarFieldEnum = {
+  key: 'key',
+  count: 'count',
+  windowStart: 'windowStart'
+};
+
 exports.Prisma.TitleSuggestionScalarFieldEnum = {
   id: 'id',
   senderId: 'senderId',
@@ -431,6 +437,7 @@ exports.Prisma.ModelName = {
   Account: 'Account',
   Verification: 'Verification',
   RateLimit: 'RateLimit',
+  AiUsage: 'AiUsage',
   TitleSuggestion: 'TitleSuggestion',
   Notification: 'Notification',
   ActivityReaction: 'ActivityReaction'
