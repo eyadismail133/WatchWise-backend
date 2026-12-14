@@ -1,0 +1,148 @@
+import { TRPCError } from "@trpc/server";
+
+/**
+ * Usage limits for the Ask box (`movie.askAi`). Every ask is one paid model
+ * call, so counts live in the database (`ai_usage` table): on Vercel each
+ * serverless instance has its own memory, and an in-memory counter (like
+ * `rateLimitedProcedure`) would reset on every cold start.
+ *
+ * Each counter is a fixed window: it starts at the first ask, and the count
+ * resets once the window has passed. The checks run in order and stop at the
+ * first one that fails, so asks refused by the per-minute check don't use up
+ * the daily allowance.
+ */
+export const ASK_AI_LIMITS = {
+  /** Burst guard: a person reading each pick won't ask more often than this. */
+  perUserPerMinute: 5,
+  /** Plenty for a real evening of picks; stops one account from running up the bill. */
+  perUserPerDay: 30,
+  /** Backstop for the whole site, so many new accounts can't run up the bill either. */
+  allUsersPerDay: 1000,
+} as const;
+
+const MINUTE_MS = 60_000;
+const DAY_MS = 24 * 60 * 60_000;
+
+export type UsageScope = "user-minute" | "user-day" | "all-day";
+
+export interface UsageWindow {
+  scope: UsageScope;
+  key: string;
+  windowMs: number;
+  max: number;
+}
+
+export interface UsageCount {
+  count: number;
+  windowStart: Date;
+}
+
+/**
+ * Counts one use of `key` and returns the count in the current window
+ * (including this use). Must be atomic across serverless instances.
+ */
+export interface UsageStore {
+  consume(key: string, windowMs: number, now: Date): Promise<UsageCount>;
+}
+
+export function askAiWindows(userId: number): UsageWindow[] {
+  return [
+    { scope: "user-minute", key: `askAi:user:${userId}:minute`, windowMs: MINUTE_MS, max: ASK_AI_LIMITS.perUserPerMinute },
+    { scope: "user-day", key: `askAi:user:${userId}:day`, windowMs: DAY_MS, max: ASK_AI_LIMITS.perUserPerDay },
+    { scope: "all-day", key: "askAi:all:day", windowMs: DAY_MS, max: ASK_AI_LIMITS.allUsersPerDay },
+  ];
+}
+
+/** "about 3 hours", "about 25 minutes", "20 seconds" */
+export function describeWait(ms: number): string {
+  const seconds = Math.max(1, Math.ceil(ms / 1000));
+  if (seconds < 60) return `${seconds} second${seconds === 1 ? "" : "s"}`;
+  const minutes = Math.ceil(seconds / 60);
+  if (minutes < 60) return `about ${minutes} minute${minutes === 1 ? "" : "s"}`;
+  const hours = Math.ceil(minutes / 60);
+  return `about ${hours} hour${hours === 1 ? "" : "s"}`;
+}
+
+export function limitMessage(window: UsageWindow, retryAfterMs: number): string {
+  const wait = describeWait(retryAfterMs);
+  switch (window.scope) {
+    case "user-minute":
+      return `You're asking a little fast. Try again in ${wait}.`;
+    case "user-day":
+      return `You've used your ${window.max} AI picks for today. You can ask again in ${wait}.`;
+    case "all-day":
+      return `AI picks are paused for today because of high demand. Try again in ${wait}.`;
+  }
+}
+
+/**
+ * Counts this ask against each window in turn. Throws TOO_MANY_REQUESTS with
+ * a message the Ask box can show as-is when any limit is reached.
+ */
+export async function enforceUsageLimits(
+  windows: UsageWindow[],
+  store: UsageStore,
+  now: Date = new Date(),
+): Promise<void> {
+  for (const window of windows) {
+    const { count, windowStart } = await store.consume(window.key, window.windowMs, now);
+    if (count > window.max) {
+      const retryAfterMs = windowStart.getTime() + window.windowMs - now.getTime();
+      throw new TRPCError({
+        code: "TOO_MANY_REQUESTS",
+        message: limitMessage(window, retryAfterMs),
+      });
+    }
+  }
+}
+
+/** Same semantics as the database store; for tests and local experiments. */
+export function createMemoryUsageStore(): UsageStore & { rows: Map<string, UsageCount> } {
+  const rows = new Map<string, UsageCount>();
+  return {
+    rows,
+    async consume(key, windowMs, now) {
+      const row = rows.get(key);
+      const next =
+        !row || row.windowStart.getTime() <= now.getTime() - windowMs
+          ? { count: 1, windowStart: now }
+          : { count: row.count + 1, windowStart: row.windowStart };
+      rows.set(key, next);
+      return { ...next };
+    },
+  };
+}
+
+/**
+ * One atomic upsert per check: Postgres serialises concurrent asks on the
+ * row, so two instances can't both read the same count.
+ */
+export const prismaUsageStore: UsageStore = {
+  async consume(key, windowMs, now) {
+    const { default: prisma } = await import("../../lib/prisma.js");
+    // Epoch milliseconds, as in Better Auth's "rateLimit" table.
+    const nowMs = BigInt(now.getTime());
+    const cutoffMs = BigInt(now.getTime() - windowMs);
+    const rows = await prisma.$queryRaw<{ count: number; windowStart: bigint }[]>`
+      INSERT INTO "ai_usage" ("key", "count", "windowStart")
+      VALUES (${key}, 1, ${nowMs})
+      ON CONFLICT ("key") DO UPDATE SET
+        "count" = CASE WHEN "ai_usage"."windowStart" <= ${cutoffMs} THEN 1 ELSE "ai_usage"."count" + 1 END,
+        "windowStart" = CASE WHEN "ai_usage"."windowStart" <= ${cutoffMs} THEN ${nowMs} ELSE "ai_usage"."windowStart" END
+      RETURNING "count", "windowStart"`;
+    const row = rows[0];
+    if (!row) throw new Error("ai_usage upsert returned no row");
+    return { count: Number(row.count), windowStart: new Date(Number(row.windowStart)) };
+  },
+};
+
+let activeStore: UsageStore = prismaUsageStore;
+
+/** Lets router tests count in memory instead of the database. */
+export function setUsageStoreForTests(store: UsageStore | null): void {
+  activeStore = store ?? prismaUsageStore;
+}
+
+export function enforceAskAiLimit(userId: number, now: Date = new Date()): Promise<void> {
+  return enforceUsageLimits(askAiWindows(userId), activeStore, now);
+}

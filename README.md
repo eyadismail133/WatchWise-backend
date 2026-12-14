@@ -687,3 +687,38 @@ address that is either a username or `user-<id>`. Usernames can't contain
 use it. `social.suggestedUsers` and `suggestion.recipients` no longer leave
 out people without a username. Checks: `npm test` 81/81 (new
 `profile-handle.test.ts`), `npm run build`, contract regenerated.
+
+## Ask box usage limit: 2026-12-14
+
+`movie.askAi` (the Ask box on Discover) had no limit: every ask is a paid
+model call on Groq, and a signed-in account could call it as often as it
+liked. It now counts each ask before reading anything or calling the model,
+in `src/services/ai-usage.ts`:
+
+| Limit | Value | Why |
+| --- | --- | --- |
+| per person, per minute | 5 | a person reading each pick won't ask faster; stops scripts |
+| per person, per day | 30 | plenty for a real evening of picks |
+| whole site, per day | 1,000 | cost backstop if many new accounts are made |
+
+Each counter is a fixed window that starts at the first ask and resets when
+the window has passed (so "per day" is 24 hours from the first ask). The
+checks run in that order and stop at the first refusal, so asks refused by
+the per-minute check don't use up the daily allowance. Over a limit the
+procedure throws `TOO_MANY_REQUESTS` with a message the frontend shows as
+is, for example "You've used your 30 AI picks for today. You can ask again
+in about 5 hours." Invalid prompts (Zod) and signed-out callers are refused
+before anything is counted. The limits are constants in `ASK_AI_LIMITS`.
+
+Counters live in the new `ai_usage` table
+(`prisma/migrations/20261214000000_add_ai_usage`, additive only), updated
+with one atomic `INSERT ... ON CONFLICT` per check, so all Vercel instances
+share them. The `rateLimit` table could not be reused: Better Auth deletes
+its rows after its own longest window (10 minutes), which would reset a
+daily count. `rateLimitedProcedure` is per-instance memory and is not used.
+The taste profile (`getAiTasteProfile`, `regenerateTasteProfile`) also calls
+the model and is not limited yet.
+
+**Rollout order:** apply the migration to Neon *before* deploying this code
+(`npx prisma migrate deploy` with the direct, non-pooler `DATABASE_URL`);
+with the code first, every ask fails because the table is missing.

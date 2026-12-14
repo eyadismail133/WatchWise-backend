@@ -11,7 +11,8 @@
     "test:migrations": "tsx scripts/check-migrations.ts",
     "contract:generate": "tsx scripts/generate-contract.ts",
     "contract:check": "tsx scripts/generate-contract.ts --check",
-    "test:rate-limit": "tsx scripts/check-rate-limit.ts"
+    "test:rate-limit": "tsx scripts/check-rate-limit.ts",
+    "test:ai-usage": "tsx scripts/check-ai-usage.ts"
   },
   "keywords": [],
   "author": "",
