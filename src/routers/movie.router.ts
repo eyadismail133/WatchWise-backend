@@ -3,6 +3,7 @@ import { router, publicProcedure, protectedProcedure } from "../trpc.js";
 
 import prisma from "../../lib/prisma.js";
 import { computePickMatch } from "../services/pick-match.js";
+import { enforceAskAiLimit } from "../services/ai-usage.js";
 
 import {
   discoverAdvanced,
@@ -410,6 +411,10 @@ export const movieRouter = router({
   askAi: protectedProcedure
     .input(z.object({ prompt: z.string().min(3).max(500) }))
     .mutation(async ({ input, ctx }) => {
+      // Each ask is a paid model call: count it first, and refuse with
+      // TOO_MANY_REQUESTS (a message the Ask box shows) once over the limit.
+      await enforceAskAiLimit(ctx.userId);
+
       // Gather light taste context to help the AI personalise the pick
       const [watchlist, favorites] = await Promise.all([
         prisma.watchlistItem.findMany({

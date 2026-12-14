@@ -382,6 +382,18 @@ model RateLimit {
   @@map("rateLimit")
 }
 
+// Ask box usage counters (src/services/ai-usage.ts). One row per counter key,
+// e.g. "askAi:user:12:day"; the window starts at windowStart (epoch ms, like
+// "rateLimit", so no time-zone casts). Kept apart from "rateLimit", whose rows
+// Better Auth deletes after its own short windows.
+model AiUsage {
+  key         String @id
+  count       Int
+  windowStart BigInt
+
+  @@map("ai_usage")
+}
+
 // "You should watch this": one person sends a title to someone who follows them.
 model TitleSuggestion {
   id          Int              @id @default(autoincrement())

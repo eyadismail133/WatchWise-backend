@@ -200,3 +200,15 @@ Bound TMDB lookups (`DETAIL_LIMIT`, limited concurrency). Stats follow
 `isWatchlistPublic`; Wrapped needs both flags (or the owner). Never add these
 procedures to the public edge-cache allowlist. Reactions follow
 `isActivityPublic` and notify only on a first reaction.
+
+## AI usage limit workflow: 2026-12-14
+
+Every procedure that calls the model must count usage in the database through
+`src/services/ai-usage.ts` (never `rateLimitedProcedure`, which is
+per-instance memory, and never the `rateLimit` table, which Better Auth
+prunes). Count after input validation and before any database read or model
+call. Keep the error code `TOO_MANY_REQUESTS` and a message the frontend can
+show as is. Unit-test limits with `createMemoryUsageStore` and
+`setUsageStoreForTests`; check the SQL with `npm run test:ai-usage` and a
+loopback `MIGRATION_TEST_ADMIN_URL`. The `ai_usage` migration must reach Neon
+before the code deploy, with the user's explicit approval.

@@ -79,6 +79,11 @@ export type Verification = $Result.DefaultSelection<Prisma.$VerificationPayload>
  */
 export type RateLimit = $Result.DefaultSelection<Prisma.$RateLimitPayload>
 /**
+ * Model AiUsage
+ * 
+ */
+export type AiUsage = $Result.DefaultSelection<Prisma.$AiUsagePayload>
+/**
  * Model TitleSuggestion
  * 
  */
@@ -495,6 +500,16 @@ export class PrismaClient<
     * ```
     */
   get rateLimit(): Prisma.RateLimitDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aiUsage`: Exposes CRUD operations for the **AiUsage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AiUsages
+    * const aiUsages = await prisma.aiUsage.findMany()
+    * ```
+    */
+  get aiUsage(): Prisma.AiUsageDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.titleSuggestion`: Exposes CRUD operations for the **TitleSuggestion** model.
@@ -985,6 +1000,7 @@ export namespace Prisma {
     Account: 'Account',
     Verification: 'Verification',
     RateLimit: 'RateLimit',
+    AiUsage: 'AiUsage',
     TitleSuggestion: 'TitleSuggestion',
     Notification: 'Notification',
     ActivityReaction: 'ActivityReaction'
@@ -1003,7 +1019,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "title" | "watchlistItem" | "favorite" | "tasteProfile" | "recommendation" | "follow" | "comment" | "activity" | "session" | "account" | "verification" | "rateLimit" | "titleSuggestion" | "notification" | "activityReaction"
+      modelProps: "user" | "title" | "watchlistItem" | "favorite" | "tasteProfile" | "recommendation" | "follow" | "comment" | "activity" | "session" | "account" | "verification" | "rateLimit" | "aiUsage" | "titleSuggestion" | "notification" | "activityReaction"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1969,6 +1985,80 @@ export namespace Prisma {
           }
         }
       }
+      AiUsage: {
+        payload: Prisma.$AiUsagePayload<ExtArgs>
+        fields: Prisma.AiUsageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AiUsageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AiUsageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload>
+          }
+          findFirst: {
+            args: Prisma.AiUsageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AiUsageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload>
+          }
+          findMany: {
+            args: Prisma.AiUsageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload>[]
+          }
+          create: {
+            args: Prisma.AiUsageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload>
+          }
+          createMany: {
+            args: Prisma.AiUsageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AiUsageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload>[]
+          }
+          delete: {
+            args: Prisma.AiUsageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload>
+          }
+          update: {
+            args: Prisma.AiUsageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload>
+          }
+          deleteMany: {
+            args: Prisma.AiUsageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AiUsageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AiUsageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload>[]
+          }
+          upsert: {
+            args: Prisma.AiUsageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AiUsagePayload>
+          }
+          aggregate: {
+            args: Prisma.AiUsageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAiUsage>
+          }
+          groupBy: {
+            args: Prisma.AiUsageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AiUsageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AiUsageCountArgs<ExtArgs>
+            result: $Utils.Optional<AiUsageCountAggregateOutputType> | number
+          }
+        }
+      }
       TitleSuggestion: {
         payload: Prisma.$TitleSuggestionPayload<ExtArgs>
         fields: Prisma.TitleSuggestionFieldRefs
@@ -2327,6 +2417,7 @@ export namespace Prisma {
     account?: AccountOmit
     verification?: VerificationOmit
     rateLimit?: RateLimitOmit
+    aiUsage?: AiUsageOmit
     titleSuggestion?: TitleSuggestionOmit
     notification?: NotificationOmit
     activityReaction?: ActivityReactionOmit
@@ -18316,6 +18407,1018 @@ export namespace Prisma {
 
 
   /**
+   * Model AiUsage
+   */
+
+  export type AggregateAiUsage = {
+    _count: AiUsageCountAggregateOutputType | null
+    _avg: AiUsageAvgAggregateOutputType | null
+    _sum: AiUsageSumAggregateOutputType | null
+    _min: AiUsageMinAggregateOutputType | null
+    _max: AiUsageMaxAggregateOutputType | null
+  }
+
+  export type AiUsageAvgAggregateOutputType = {
+    count: number | null
+    windowStart: number | null
+  }
+
+  export type AiUsageSumAggregateOutputType = {
+    count: number | null
+    windowStart: bigint | null
+  }
+
+  export type AiUsageMinAggregateOutputType = {
+    key: string | null
+    count: number | null
+    windowStart: bigint | null
+  }
+
+  export type AiUsageMaxAggregateOutputType = {
+    key: string | null
+    count: number | null
+    windowStart: bigint | null
+  }
+
+  export type AiUsageCountAggregateOutputType = {
+    key: number
+    count: number
+    windowStart: number
+    _all: number
+  }
+
+
+  export type AiUsageAvgAggregateInputType = {
+    count?: true
+    windowStart?: true
+  }
+
+  export type AiUsageSumAggregateInputType = {
+    count?: true
+    windowStart?: true
+  }
+
+  export type AiUsageMinAggregateInputType = {
+    key?: true
+    count?: true
+    windowStart?: true
+  }
+
+  export type AiUsageMaxAggregateInputType = {
+    key?: true
+    count?: true
+    windowStart?: true
+  }
+
+  export type AiUsageCountAggregateInputType = {
+    key?: true
+    count?: true
+    windowStart?: true
+    _all?: true
+  }
+
+  export type AiUsageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AiUsage to aggregate.
+     */
+    where?: AiUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiUsages to fetch.
+     */
+    orderBy?: AiUsageOrderByWithRelationInput | AiUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AiUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AiUsages
+    **/
+    _count?: true | AiUsageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AiUsageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AiUsageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AiUsageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AiUsageMaxAggregateInputType
+  }
+
+  export type GetAiUsageAggregateType<T extends AiUsageAggregateArgs> = {
+        [P in keyof T & keyof AggregateAiUsage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAiUsage[P]>
+      : GetScalarType<T[P], AggregateAiUsage[P]>
+  }
+
+
+
+
+  export type AiUsageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AiUsageWhereInput
+    orderBy?: AiUsageOrderByWithAggregationInput | AiUsageOrderByWithAggregationInput[]
+    by: AiUsageScalarFieldEnum[] | AiUsageScalarFieldEnum
+    having?: AiUsageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AiUsageCountAggregateInputType | true
+    _avg?: AiUsageAvgAggregateInputType
+    _sum?: AiUsageSumAggregateInputType
+    _min?: AiUsageMinAggregateInputType
+    _max?: AiUsageMaxAggregateInputType
+  }
+
+  export type AiUsageGroupByOutputType = {
+    key: string
+    count: number
+    windowStart: bigint
+    _count: AiUsageCountAggregateOutputType | null
+    _avg: AiUsageAvgAggregateOutputType | null
+    _sum: AiUsageSumAggregateOutputType | null
+    _min: AiUsageMinAggregateOutputType | null
+    _max: AiUsageMaxAggregateOutputType | null
+  }
+
+  type GetAiUsageGroupByPayload<T extends AiUsageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AiUsageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AiUsageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AiUsageGroupByOutputType[P]>
+            : GetScalarType<T[P], AiUsageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AiUsageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    count?: boolean
+    windowStart?: boolean
+  }, ExtArgs["result"]["aiUsage"]>
+
+  export type AiUsageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    count?: boolean
+    windowStart?: boolean
+  }, ExtArgs["result"]["aiUsage"]>
+
+  export type AiUsageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    count?: boolean
+    windowStart?: boolean
+  }, ExtArgs["result"]["aiUsage"]>
+
+  export type AiUsageSelectScalar = {
+    key?: boolean
+    count?: boolean
+    windowStart?: boolean
+  }
+
+  export type AiUsageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"key" | "count" | "windowStart", ExtArgs["result"]["aiUsage"]>
+
+  export type $AiUsagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AiUsage"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      key: string
+      count: number
+      windowStart: bigint
+    }, ExtArgs["result"]["aiUsage"]>
+    composites: {}
+  }
+
+  type AiUsageGetPayload<S extends boolean | null | undefined | AiUsageDefaultArgs> = $Result.GetResult<Prisma.$AiUsagePayload, S>
+
+  type AiUsageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AiUsageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AiUsageCountAggregateInputType | true
+    }
+
+  export interface AiUsageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AiUsage'], meta: { name: 'AiUsage' } }
+    /**
+     * Find zero or one AiUsage that matches the filter.
+     * @param {AiUsageFindUniqueArgs} args - Arguments to find a AiUsage
+     * @example
+     * // Get one AiUsage
+     * const aiUsage = await prisma.aiUsage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AiUsageFindUniqueArgs>(args: SelectSubset<T, AiUsageFindUniqueArgs<ExtArgs>>): Prisma__AiUsageClient<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AiUsage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AiUsageFindUniqueOrThrowArgs} args - Arguments to find a AiUsage
+     * @example
+     * // Get one AiUsage
+     * const aiUsage = await prisma.aiUsage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AiUsageFindUniqueOrThrowArgs>(args: SelectSubset<T, AiUsageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AiUsageClient<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AiUsage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiUsageFindFirstArgs} args - Arguments to find a AiUsage
+     * @example
+     * // Get one AiUsage
+     * const aiUsage = await prisma.aiUsage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AiUsageFindFirstArgs>(args?: SelectSubset<T, AiUsageFindFirstArgs<ExtArgs>>): Prisma__AiUsageClient<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AiUsage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiUsageFindFirstOrThrowArgs} args - Arguments to find a AiUsage
+     * @example
+     * // Get one AiUsage
+     * const aiUsage = await prisma.aiUsage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AiUsageFindFirstOrThrowArgs>(args?: SelectSubset<T, AiUsageFindFirstOrThrowArgs<ExtArgs>>): Prisma__AiUsageClient<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AiUsages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiUsageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AiUsages
+     * const aiUsages = await prisma.aiUsage.findMany()
+     * 
+     * // Get first 10 AiUsages
+     * const aiUsages = await prisma.aiUsage.findMany({ take: 10 })
+     * 
+     * // Only select the `key`
+     * const aiUsageWithKeyOnly = await prisma.aiUsage.findMany({ select: { key: true } })
+     * 
+     */
+    findMany<T extends AiUsageFindManyArgs>(args?: SelectSubset<T, AiUsageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AiUsage.
+     * @param {AiUsageCreateArgs} args - Arguments to create a AiUsage.
+     * @example
+     * // Create one AiUsage
+     * const AiUsage = await prisma.aiUsage.create({
+     *   data: {
+     *     // ... data to create a AiUsage
+     *   }
+     * })
+     * 
+     */
+    create<T extends AiUsageCreateArgs>(args: SelectSubset<T, AiUsageCreateArgs<ExtArgs>>): Prisma__AiUsageClient<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AiUsages.
+     * @param {AiUsageCreateManyArgs} args - Arguments to create many AiUsages.
+     * @example
+     * // Create many AiUsages
+     * const aiUsage = await prisma.aiUsage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AiUsageCreateManyArgs>(args?: SelectSubset<T, AiUsageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AiUsages and returns the data saved in the database.
+     * @param {AiUsageCreateManyAndReturnArgs} args - Arguments to create many AiUsages.
+     * @example
+     * // Create many AiUsages
+     * const aiUsage = await prisma.aiUsage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AiUsages and only return the `key`
+     * const aiUsageWithKeyOnly = await prisma.aiUsage.createManyAndReturn({
+     *   select: { key: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AiUsageCreateManyAndReturnArgs>(args?: SelectSubset<T, AiUsageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AiUsage.
+     * @param {AiUsageDeleteArgs} args - Arguments to delete one AiUsage.
+     * @example
+     * // Delete one AiUsage
+     * const AiUsage = await prisma.aiUsage.delete({
+     *   where: {
+     *     // ... filter to delete one AiUsage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AiUsageDeleteArgs>(args: SelectSubset<T, AiUsageDeleteArgs<ExtArgs>>): Prisma__AiUsageClient<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AiUsage.
+     * @param {AiUsageUpdateArgs} args - Arguments to update one AiUsage.
+     * @example
+     * // Update one AiUsage
+     * const aiUsage = await prisma.aiUsage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AiUsageUpdateArgs>(args: SelectSubset<T, AiUsageUpdateArgs<ExtArgs>>): Prisma__AiUsageClient<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AiUsages.
+     * @param {AiUsageDeleteManyArgs} args - Arguments to filter AiUsages to delete.
+     * @example
+     * // Delete a few AiUsages
+     * const { count } = await prisma.aiUsage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AiUsageDeleteManyArgs>(args?: SelectSubset<T, AiUsageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AiUsages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiUsageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AiUsages
+     * const aiUsage = await prisma.aiUsage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AiUsageUpdateManyArgs>(args: SelectSubset<T, AiUsageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AiUsages and returns the data updated in the database.
+     * @param {AiUsageUpdateManyAndReturnArgs} args - Arguments to update many AiUsages.
+     * @example
+     * // Update many AiUsages
+     * const aiUsage = await prisma.aiUsage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AiUsages and only return the `key`
+     * const aiUsageWithKeyOnly = await prisma.aiUsage.updateManyAndReturn({
+     *   select: { key: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AiUsageUpdateManyAndReturnArgs>(args: SelectSubset<T, AiUsageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AiUsage.
+     * @param {AiUsageUpsertArgs} args - Arguments to update or create a AiUsage.
+     * @example
+     * // Update or create a AiUsage
+     * const aiUsage = await prisma.aiUsage.upsert({
+     *   create: {
+     *     // ... data to create a AiUsage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AiUsage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AiUsageUpsertArgs>(args: SelectSubset<T, AiUsageUpsertArgs<ExtArgs>>): Prisma__AiUsageClient<$Result.GetResult<Prisma.$AiUsagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AiUsages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiUsageCountArgs} args - Arguments to filter AiUsages to count.
+     * @example
+     * // Count the number of AiUsages
+     * const count = await prisma.aiUsage.count({
+     *   where: {
+     *     // ... the filter for the AiUsages we want to count
+     *   }
+     * })
+    **/
+    count<T extends AiUsageCountArgs>(
+      args?: Subset<T, AiUsageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AiUsageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AiUsage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiUsageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AiUsageAggregateArgs>(args: Subset<T, AiUsageAggregateArgs>): Prisma.PrismaPromise<GetAiUsageAggregateType<T>>
+
+    /**
+     * Group by AiUsage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AiUsageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AiUsageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AiUsageGroupByArgs['orderBy'] }
+        : { orderBy?: AiUsageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AiUsageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAiUsageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AiUsage model
+   */
+  readonly fields: AiUsageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AiUsage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AiUsageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AiUsage model
+   */
+  interface AiUsageFieldRefs {
+    readonly key: FieldRef<"AiUsage", 'String'>
+    readonly count: FieldRef<"AiUsage", 'Int'>
+    readonly windowStart: FieldRef<"AiUsage", 'BigInt'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AiUsage findUnique
+   */
+  export type AiUsageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which AiUsage to fetch.
+     */
+    where: AiUsageWhereUniqueInput
+  }
+
+  /**
+   * AiUsage findUniqueOrThrow
+   */
+  export type AiUsageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which AiUsage to fetch.
+     */
+    where: AiUsageWhereUniqueInput
+  }
+
+  /**
+   * AiUsage findFirst
+   */
+  export type AiUsageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which AiUsage to fetch.
+     */
+    where?: AiUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiUsages to fetch.
+     */
+    orderBy?: AiUsageOrderByWithRelationInput | AiUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AiUsages.
+     */
+    cursor?: AiUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AiUsages.
+     */
+    distinct?: AiUsageScalarFieldEnum | AiUsageScalarFieldEnum[]
+  }
+
+  /**
+   * AiUsage findFirstOrThrow
+   */
+  export type AiUsageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which AiUsage to fetch.
+     */
+    where?: AiUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiUsages to fetch.
+     */
+    orderBy?: AiUsageOrderByWithRelationInput | AiUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AiUsages.
+     */
+    cursor?: AiUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AiUsages.
+     */
+    distinct?: AiUsageScalarFieldEnum | AiUsageScalarFieldEnum[]
+  }
+
+  /**
+   * AiUsage findMany
+   */
+  export type AiUsageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which AiUsages to fetch.
+     */
+    where?: AiUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AiUsages to fetch.
+     */
+    orderBy?: AiUsageOrderByWithRelationInput | AiUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AiUsages.
+     */
+    cursor?: AiUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AiUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AiUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AiUsages.
+     */
+    distinct?: AiUsageScalarFieldEnum | AiUsageScalarFieldEnum[]
+  }
+
+  /**
+   * AiUsage create
+   */
+  export type AiUsageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * The data needed to create a AiUsage.
+     */
+    data: XOR<AiUsageCreateInput, AiUsageUncheckedCreateInput>
+  }
+
+  /**
+   * AiUsage createMany
+   */
+  export type AiUsageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AiUsages.
+     */
+    data: AiUsageCreateManyInput | AiUsageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AiUsage createManyAndReturn
+   */
+  export type AiUsageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * The data used to create many AiUsages.
+     */
+    data: AiUsageCreateManyInput | AiUsageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AiUsage update
+   */
+  export type AiUsageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * The data needed to update a AiUsage.
+     */
+    data: XOR<AiUsageUpdateInput, AiUsageUncheckedUpdateInput>
+    /**
+     * Choose, which AiUsage to update.
+     */
+    where: AiUsageWhereUniqueInput
+  }
+
+  /**
+   * AiUsage updateMany
+   */
+  export type AiUsageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AiUsages.
+     */
+    data: XOR<AiUsageUpdateManyMutationInput, AiUsageUncheckedUpdateManyInput>
+    /**
+     * Filter which AiUsages to update
+     */
+    where?: AiUsageWhereInput
+    /**
+     * Limit how many AiUsages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AiUsage updateManyAndReturn
+   */
+  export type AiUsageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * The data used to update AiUsages.
+     */
+    data: XOR<AiUsageUpdateManyMutationInput, AiUsageUncheckedUpdateManyInput>
+    /**
+     * Filter which AiUsages to update
+     */
+    where?: AiUsageWhereInput
+    /**
+     * Limit how many AiUsages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AiUsage upsert
+   */
+  export type AiUsageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * The filter to search for the AiUsage to update in case it exists.
+     */
+    where: AiUsageWhereUniqueInput
+    /**
+     * In case the AiUsage found by the `where` argument doesn't exist, create a new AiUsage with this data.
+     */
+    create: XOR<AiUsageCreateInput, AiUsageUncheckedCreateInput>
+    /**
+     * In case the AiUsage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AiUsageUpdateInput, AiUsageUncheckedUpdateInput>
+  }
+
+  /**
+   * AiUsage delete
+   */
+  export type AiUsageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+    /**
+     * Filter which AiUsage to delete.
+     */
+    where: AiUsageWhereUniqueInput
+  }
+
+  /**
+   * AiUsage deleteMany
+   */
+  export type AiUsageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AiUsages to delete
+     */
+    where?: AiUsageWhereInput
+    /**
+     * Limit how many AiUsages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AiUsage without action
+   */
+  export type AiUsageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AiUsage
+     */
+    select?: AiUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AiUsage
+     */
+    omit?: AiUsageOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model TitleSuggestion
    */
 
@@ -22051,6 +23154,15 @@ export namespace Prisma {
   export type RateLimitScalarFieldEnum = (typeof RateLimitScalarFieldEnum)[keyof typeof RateLimitScalarFieldEnum]
 
 
+  export const AiUsageScalarFieldEnum: {
+    key: 'key',
+    count: 'count',
+    windowStart: 'windowStart'
+  };
+
+  export type AiUsageScalarFieldEnum = (typeof AiUsageScalarFieldEnum)[keyof typeof AiUsageScalarFieldEnum]
+
+
   export const TitleSuggestionScalarFieldEnum: {
     id: 'id',
     senderId: 'senderId',
@@ -23521,6 +24633,50 @@ export namespace Prisma {
     lastRequest?: BigIntWithAggregatesFilter<"RateLimit"> | bigint | number
   }
 
+  export type AiUsageWhereInput = {
+    AND?: AiUsageWhereInput | AiUsageWhereInput[]
+    OR?: AiUsageWhereInput[]
+    NOT?: AiUsageWhereInput | AiUsageWhereInput[]
+    key?: StringFilter<"AiUsage"> | string
+    count?: IntFilter<"AiUsage"> | number
+    windowStart?: BigIntFilter<"AiUsage"> | bigint | number
+  }
+
+  export type AiUsageOrderByWithRelationInput = {
+    key?: SortOrder
+    count?: SortOrder
+    windowStart?: SortOrder
+  }
+
+  export type AiUsageWhereUniqueInput = Prisma.AtLeast<{
+    key?: string
+    AND?: AiUsageWhereInput | AiUsageWhereInput[]
+    OR?: AiUsageWhereInput[]
+    NOT?: AiUsageWhereInput | AiUsageWhereInput[]
+    count?: IntFilter<"AiUsage"> | number
+    windowStart?: BigIntFilter<"AiUsage"> | bigint | number
+  }, "key">
+
+  export type AiUsageOrderByWithAggregationInput = {
+    key?: SortOrder
+    count?: SortOrder
+    windowStart?: SortOrder
+    _count?: AiUsageCountOrderByAggregateInput
+    _avg?: AiUsageAvgOrderByAggregateInput
+    _max?: AiUsageMaxOrderByAggregateInput
+    _min?: AiUsageMinOrderByAggregateInput
+    _sum?: AiUsageSumOrderByAggregateInput
+  }
+
+  export type AiUsageScalarWhereWithAggregatesInput = {
+    AND?: AiUsageScalarWhereWithAggregatesInput | AiUsageScalarWhereWithAggregatesInput[]
+    OR?: AiUsageScalarWhereWithAggregatesInput[]
+    NOT?: AiUsageScalarWhereWithAggregatesInput | AiUsageScalarWhereWithAggregatesInput[]
+    key?: StringWithAggregatesFilter<"AiUsage"> | string
+    count?: IntWithAggregatesFilter<"AiUsage"> | number
+    windowStart?: BigIntWithAggregatesFilter<"AiUsage"> | bigint | number
+  }
+
   export type TitleSuggestionWhereInput = {
     AND?: TitleSuggestionWhereInput | TitleSuggestionWhereInput[]
     OR?: TitleSuggestionWhereInput[]
@@ -24980,6 +26136,48 @@ export namespace Prisma {
     key?: StringFieldUpdateOperationsInput | string
     count?: IntFieldUpdateOperationsInput | number
     lastRequest?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type AiUsageCreateInput = {
+    key: string
+    count: number
+    windowStart: bigint | number
+  }
+
+  export type AiUsageUncheckedCreateInput = {
+    key: string
+    count: number
+    windowStart: bigint | number
+  }
+
+  export type AiUsageUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    windowStart?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type AiUsageUncheckedUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    windowStart?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type AiUsageCreateManyInput = {
+    key: string
+    count: number
+    windowStart: bigint | number
+  }
+
+  export type AiUsageUpdateManyMutationInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    windowStart?: BigIntFieldUpdateOperationsInput | bigint | number
+  }
+
+  export type AiUsageUncheckedUpdateManyInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    count?: IntFieldUpdateOperationsInput | number
+    windowStart?: BigIntFieldUpdateOperationsInput | bigint | number
   }
 
   export type TitleSuggestionCreateInput = {
@@ -26444,6 +27642,34 @@ export namespace Prisma {
     _sum?: NestedBigIntFilter<$PrismaModel>
     _min?: NestedBigIntFilter<$PrismaModel>
     _max?: NestedBigIntFilter<$PrismaModel>
+  }
+
+  export type AiUsageCountOrderByAggregateInput = {
+    key?: SortOrder
+    count?: SortOrder
+    windowStart?: SortOrder
+  }
+
+  export type AiUsageAvgOrderByAggregateInput = {
+    count?: SortOrder
+    windowStart?: SortOrder
+  }
+
+  export type AiUsageMaxOrderByAggregateInput = {
+    key?: SortOrder
+    count?: SortOrder
+    windowStart?: SortOrder
+  }
+
+  export type AiUsageMinOrderByAggregateInput = {
+    key?: SortOrder
+    count?: SortOrder
+    windowStart?: SortOrder
+  }
+
+  export type AiUsageSumOrderByAggregateInput = {
+    count?: SortOrder
+    windowStart?: SortOrder
   }
 
   export type EnumSuggestionStatusFilter<$PrismaModel = never> = {
