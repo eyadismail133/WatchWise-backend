@@ -3,7 +3,7 @@ import { router, publicProcedure, protectedProcedure } from "../trpc.js";
 
 import prisma from "../../lib/prisma.js";
 import { computePickMatch } from "../services/pick-match.js";
-import { enforceAskAiLimit } from "../services/ai-usage.js";
+import { enforceAskAiLimit, enforceRegenerateTasteLimit } from "../services/ai-usage.js";
 
 import {
   discoverAdvanced,
@@ -649,6 +649,9 @@ export const movieRouter = router({
 
   // Force-regenerate the AI taste profile (clears cache)
   regenerateTasteProfile: protectedProcedure.mutation(async ({ ctx }) => {
+    // Count first: over the limit, the saved profile must stay as it is.
+    await enforceRegenerateTasteLimit(ctx.userId);
+
     // Clear the cached AI summary to force recompute on next getAiTasteProfile call
     await prisma.tasteProfile.upsert({
       where: { userId: ctx.userId },

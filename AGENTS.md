@@ -212,3 +212,9 @@ show as is. Unit-test limits with `createMemoryUsageStore` and
 `setUsageStoreForTests`; check the SQL with `npm run test:ai-usage` and a
 loopback `MIGRATION_TEST_ADMIN_URL`. The `ai_usage` migration must reach Neon
 before the code deploy, with the user's explicit approval.
+
+2026-12-15: `regenerateTasteProfile` now counts through
+`enforceRegenerateTasteLimit` (own per-person keys, shared site-wide key
+`SITE_AI_DAY_KEY`). Give each new feature its own per-person keys and its own
+messages via `UsageWindow.feature`; share only the site-wide window. Count
+before the procedure changes any saved data. Checks are recorded in README.
