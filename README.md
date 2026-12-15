@@ -717,7 +717,8 @@ share them. The `rateLimit` table could not be reused: Better Auth deletes
 its rows after its own longest window (10 minutes), which would reset a
 daily count. `rateLimitedProcedure` is per-instance memory and is not used.
 The taste profile (`getAiTasteProfile`, `regenerateTasteProfile`) also calls
-the model and is not limited yet.
+the model and is not limited yet (Regenerate is limited since 2026-12-15, see
+below).
 
 **Rollout order:** apply the migration to Neon *before* deploying this code
 (`npx prisma migrate deploy` with the direct, non-pooler `DATABASE_URL`);
@@ -734,3 +735,31 @@ gave 5 allowed and 1 refused. `npm run test:migrations` passed scenarios A
 (fresh deploy of every migration, including this one) and B; scenario C
 fails the same way on `main` (it expects 12 model tables, the schema has had
 more since 2026-11-27), so that is not caused by this change.
+
+## Regenerate usage limit: 2026-12-15
+
+`movie.regenerateTasteProfile` (Regenerate on the taste profile page) called
+the model on every press with no limit, and cleared the saved profile first.
+It now counts each press in the same `ai_usage` table, before clearing or
+reading anything:
+
+| Limit | Value | Why |
+| --- | --- | --- |
+| per person, per minute | 1 | each press is a full profile from the model |
+| per person, per day | 5 | the profile only changes as titles are rated |
+| whole site, per day | 1,000, shared with the Ask box | one cap on the total bill |
+
+Regenerate has its own per-person counters (`regenTaste:user:<id>:minute`,
+`regenTaste:user:<id>:day`), so regenerating never uses up Ask box picks, and
+asking never blocks Regenerate. The site-wide counter is shared: both count
+against `askAi:all:day` (kept under its original key, `SITE_AI_DAY_KEY`, so
+the count already running carries on). Over a limit it throws
+`TOO_MANY_REQUESTS` with a message such as "You've regenerated your taste
+profile 5 times today. You can do it again in about 19 hours."; over a limit
+the saved profile is left as it was. The limits are constants in
+`REGENERATE_TASTE_LIMITS`. No schema change and no migration: the table and
+its columns are unchanged.
+
+Not limited yet: `getAiTasteProfile` calls the model only when there is no
+fresh cached profile (7 days), but a failed model reply is not cached, so a
+page load after a failure calls the model again.

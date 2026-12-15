@@ -1,7 +1,8 @@
 import { TRPCError } from "@trpc/server";
 
 /**
- * Usage limits for the Ask box (`movie.askAi`). Every ask is one paid model
+ * Usage limits for the model calls: the Ask box (`movie.askAi`) and the taste
+ * profile's Regenerate button (`movie.regenerateTasteProfile`). Every call is one paid model
  * call, so counts live in the database (`ai_usage` table): on Vercel each
  * serverless instance has its own memory, and an in-memory counter (like
  * `rateLimitedProcedure`) would reset on every cold start.
@@ -20,12 +21,33 @@ export const ASK_AI_LIMITS = {
   allUsersPerDay: 1000,
 } as const;
 
+/**
+ * Regenerate on the taste profile (`movie.regenerateTasteProfile`). The
+ * profile only changes as titles are saved and rated, so a person needs this
+ * rarely; it has its own per-person counts so it never eats into Ask box picks.
+ */
+export const REGENERATE_TASTE_LIMITS = {
+  /** One at a time: each regenerate is a full profile from the model. */
+  perUserPerMinute: 1,
+  /** Room to regenerate after a few rounds of rating titles in one day. */
+  perUserPerDay: 5,
+} as const;
+
+/**
+ * The site-wide daily backstop is shared by every model call (Ask box and
+ * Regenerate), so the total bill has one cap. The key keeps its original name
+ * so the count already running in production carries on.
+ */
+export const SITE_AI_DAY_KEY = "askAi:all:day";
+
 const MINUTE_MS = 60_000;
 const DAY_MS = 24 * 60 * 60_000;
 
 export type UsageScope = "user-minute" | "user-day" | "all-day";
+export type AiFeature = "askAi" | "regenerateTaste";
 
 export interface UsageWindow {
+  feature: AiFeature;
   scope: UsageScope;
   key: string;
   windowMs: number;
@@ -47,9 +69,17 @@ export interface UsageStore {
 
 export function askAiWindows(userId: number): UsageWindow[] {
   return [
-    { scope: "user-minute", key: `askAi:user:${userId}:minute`, windowMs: MINUTE_MS, max: ASK_AI_LIMITS.perUserPerMinute },
-    { scope: "user-day", key: `askAi:user:${userId}:day`, windowMs: DAY_MS, max: ASK_AI_LIMITS.perUserPerDay },
-    { scope: "all-day", key: "askAi:all:day", windowMs: DAY_MS, max: ASK_AI_LIMITS.allUsersPerDay },
+    { feature: "askAi", scope: "user-minute", key: `askAi:user:${userId}:minute`, windowMs: MINUTE_MS, max: ASK_AI_LIMITS.perUserPerMinute },
+    { feature: "askAi", scope: "user-day", key: `askAi:user:${userId}:day`, windowMs: DAY_MS, max: ASK_AI_LIMITS.perUserPerDay },
+    { feature: "askAi", scope: "all-day", key: SITE_AI_DAY_KEY, windowMs: DAY_MS, max: ASK_AI_LIMITS.allUsersPerDay },
+  ];
+}
+
+export function regenerateTasteWindows(userId: number): UsageWindow[] {
+  return [
+    { feature: "regenerateTaste", scope: "user-minute", key: `regenTaste:user:${userId}:minute`, windowMs: MINUTE_MS, max: REGENERATE_TASTE_LIMITS.perUserPerMinute },
+    { feature: "regenerateTaste", scope: "user-day", key: `regenTaste:user:${userId}:day`, windowMs: DAY_MS, max: REGENERATE_TASTE_LIMITS.perUserPerDay },
+    { feature: "regenerateTaste", scope: "all-day", key: SITE_AI_DAY_KEY, windowMs: DAY_MS, max: ASK_AI_LIMITS.allUsersPerDay },
   ];
 }
 
@@ -65,6 +95,16 @@ export function describeWait(ms: number): string {
 
 export function limitMessage(window: UsageWindow, retryAfterMs: number): string {
   const wait = describeWait(retryAfterMs);
+  if (window.feature === "regenerateTaste") {
+    switch (window.scope) {
+      case "user-minute":
+        return `Your taste profile was just regenerated. Try again in ${wait}.`;
+      case "user-day":
+        return `You've regenerated your taste profile ${window.max} times today. You can do it again in ${wait}.`;
+      case "all-day":
+        return `Regenerating is paused for today because of high demand. Try again in ${wait}.`;
+    }
+  }
   switch (window.scope) {
     case "user-minute":
       return `You're asking a little fast. Try again in ${wait}.`;
@@ -145,4 +185,8 @@ export function setUsageStoreForTests(store: UsageStore | null): void {
 
 export function enforceAskAiLimit(userId: number, now: Date = new Date()): Promise<void> {
   return enforceUsageLimits(askAiWindows(userId), activeStore, now);
+}
+
+export function enforceRegenerateTasteLimit(userId: number, now: Date = new Date()): Promise<void> {
+  return enforceUsageLimits(regenerateTasteWindows(userId), activeStore, now);
 }

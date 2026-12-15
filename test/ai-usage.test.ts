@@ -9,7 +9,9 @@ process.env.GROQ_API_KEY = "test-key";
 
 const {
   ASK_AI_LIMITS,
+  REGENERATE_TASTE_LIMITS,
   askAiWindows,
+  regenerateTasteWindows,
   createMemoryUsageStore,
   describeWait,
   enforceUsageLimits,
@@ -77,6 +79,64 @@ test("the site-wide daily cap refuses everyone once reached", async () => {
   assert.equal(await ask(store, 3, at(24 * HOUR)), "ok");
 });
 
+async function regenerate(store: ReturnType<typeof createMemoryUsageStore>, userId: number, now: Date) {
+  try {
+    await enforceUsageLimits(regenerateTasteWindows(userId), store, now);
+    return "ok";
+  } catch (error) {
+    assert.ok(error instanceof TRPCError);
+    assert.equal(error.code, "TOO_MANY_REQUESTS");
+    return error.message;
+  }
+}
+
+test("Regenerate limits are the documented ones", () => {
+  assert.deepEqual(REGENERATE_TASTE_LIMITS, { perUserPerMinute: 1, perUserPerDay: 5 });
+});
+
+test("a second Regenerate within a minute is refused, and allowed a minute later", async () => {
+  const store = createMemoryUsageStore();
+  assert.equal(await regenerate(store, 1, at(0)), "ok");
+  assert.equal(
+    await regenerate(store, 1, at(20_000)),
+    "Your taste profile was just regenerated. Try again in 40 seconds.",
+  );
+  assert.equal(await regenerate(store, 1, at(MINUTE)), "ok");
+  // Refused attempts don't use up the daily allowance.
+  assert.equal(store.rows.get("regenTaste:user:1:day")?.count, 2);
+});
+
+test("the 6th Regenerate in a day is refused until the day window has passed", async () => {
+  const store = createMemoryUsageStore();
+  for (let i = 0; i < 5; i++) assert.equal(await regenerate(store, 4, at(i * HOUR)), "ok", `regenerate ${i + 1}`);
+  assert.equal(
+    await regenerate(store, 4, at(5 * HOUR)),
+    "You've regenerated your taste profile 5 times today. You can do it again in about 19 hours.",
+  );
+  assert.equal(await regenerate(store, 4, at(24 * HOUR)), "ok");
+  assert.equal(await regenerate(store, 5, at(5 * HOUR)), "ok");
+});
+
+test("Regenerate and the Ask box keep separate per-person counts", async () => {
+  const store = createMemoryUsageStore();
+  for (let i = 0; i < 5; i++) await ask(store, 2, at(i));
+  assert.equal(await regenerate(store, 2, at(10)), "ok");
+  assert.equal(store.rows.get("askAi:user:2:day")?.count, 5);
+  assert.equal(store.rows.get("regenTaste:user:2:day")?.count, 1);
+});
+
+test("Regenerate counts toward the shared site-wide daily cap", async () => {
+  const store = createMemoryUsageStore();
+  await ask(store, 2, at(0));
+  await regenerate(store, 2, at(1));
+  assert.equal(store.rows.get("askAi:all:day")?.count, 2);
+  store.rows.set("askAi:all:day", { count: ASK_AI_LIMITS.allUsersPerDay, windowStart: start });
+  assert.equal(
+    await regenerate(store, 6, at(2 * HOUR)),
+    "Regenerating is paused for today because of high demand. Try again in about 22 hours.",
+  );
+});
+
 test("wait times read naturally", () => {
   assert.equal(describeWait(0), "1 second");
   assert.equal(describeWait(1_500), "2 seconds");
@@ -121,6 +181,51 @@ test("askAi is refused before it reads the database or calls the model", async (
     // Signed-out callers are refused before anything is counted.
     const anon = appRouter.createCaller({ session: null, user: null, userId: null });
     await assert.rejects(anon.movie.askAi({ prompt: "something cosy" }), /Sign in required/);
+    assert.equal(store.rows.size, 1);
+  } finally {
+    setUsageStoreForTests(null);
+    if (originalDescriptor) {
+      Object.defineProperty(completionApi, "create", originalDescriptor);
+    } else {
+      delete (completionApi as { create?: unknown }).create;
+    }
+  }
+});
+
+test("regenerateTasteProfile is refused before it clears the profile or calls the model", async () => {
+  const { openai } = await import("../lib/openai.js");
+  const { appRouter } = await import("../src/router.js");
+  const completionApi = openai.chat.completions;
+  const originalDescriptor = Object.getOwnPropertyDescriptor(completionApi, "create");
+  let modelCalls = 0;
+  Object.defineProperty(completionApi, "create", {
+    configurable: true,
+    value: async () => {
+      modelCalls++;
+      throw new Error("the model must not be called");
+    },
+  });
+
+  const store = createMemoryUsageStore();
+  store.rows.set("regenTaste:user:42:minute", { count: REGENERATE_TASTE_LIMITS.perUserPerMinute, windowStart: new Date() });
+  setUsageStoreForTests(store);
+  try {
+    // The database points at a dead port: reaching it would fail with a
+    // connection error, not TOO_MANY_REQUESTS.
+    const caller = appRouter.createCaller({ session: null, user: null, userId: 42 });
+    await assert.rejects(
+      caller.movie.regenerateTasteProfile(),
+      (error: unknown) =>
+        error instanceof TRPCError &&
+        error.code === "TOO_MANY_REQUESTS" &&
+        error.message.startsWith("Your taste profile was just regenerated."),
+    );
+    assert.equal(modelCalls, 0);
+
+    // Signed-out callers are refused before anything is counted.
+    const anon = appRouter.createCaller({ session: null, user: null, userId: null });
+    await assert.rejects(anon.movie.regenerateTasteProfile(), /Sign in required/);
+    assert.equal(store.rows.get("regenTaste:user:42:minute")?.count, REGENERATE_TASTE_LIMITS.perUserPerMinute + 1);
     assert.equal(store.rows.size, 1);
   } finally {
     setUsageStoreForTests(null);

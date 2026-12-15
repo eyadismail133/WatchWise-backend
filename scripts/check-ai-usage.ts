@@ -37,7 +37,7 @@ try {
 
   process.env.DATABASE_URL = dbUrl.toString();
   const { default: prisma } = await import("../lib/prisma.js");
-  const { prismaUsageStore, enforceUsageLimits, askAiWindows, ASK_AI_LIMITS } = await import("../src/services/ai-usage.js");
+  const { prismaUsageStore, enforceUsageLimits, askAiWindows, regenerateTasteWindows, ASK_AI_LIMITS } = await import("../src/services/ai-usage.js");
 
   try {
     const t0 = new Date("2026-12-14T08:00:00Z");
@@ -64,17 +64,25 @@ try {
     const refused = results.find((r) => r.status === "rejected") as PromiseRejectedResult;
     assert.equal(refused.reason.code, "TOO_MANY_REQUESTS");
 
+    // Regenerate: 2 at once, 1 passes; it shares the site-wide day count.
+    const regen = await Promise.allSettled(
+      [0, 1].map(() => enforceUsageLimits(regenerateTasteWindows(9), prismaUsageStore, t0)),
+    );
+    assert.equal(regen.filter((r) => r.status === "fulfilled").length, 1);
+
     const rows = await prisma.$queryRaw<{ key: string; count: number }[]>`SELECT "key", "count" FROM "ai_usage" ORDER BY "key"`;
     assert.deepEqual(
       rows.map((r) => [r.key, Number(r.count)]),
       [
-        ["askAi:all:day", 5],
+        ["askAi:all:day", 6],
         ["askAi:user:9:day", 5],
         ["askAi:user:9:minute", 6],
         ["check:burst", 1],
+        ["regenTaste:user:9:day", 1],
+        ["regenTaste:user:9:minute", 2],
       ],
     );
-    console.log("ai_usage check passed: atomic counts, window reset, 5 per minute enforced.");
+    console.log("ai_usage check passed: atomic counts, window reset, 5 asks and 1 Regenerate per minute enforced.");
   } finally {
     await prisma.$disconnect();
   }
