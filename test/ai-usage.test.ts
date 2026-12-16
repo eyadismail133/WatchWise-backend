@@ -10,8 +10,10 @@ process.env.GROQ_API_KEY = "test-key";
 const {
   ASK_AI_LIMITS,
   REGENERATE_TASTE_LIMITS,
+  TASTE_BUILD_LIMITS,
   askAiWindows,
   regenerateTasteWindows,
+  tasteBuildWindows,
   createMemoryUsageStore,
   describeWait,
   enforceUsageLimits,
@@ -135,6 +137,63 @@ test("Regenerate counts toward the shared site-wide daily cap", async () => {
     await regenerate(store, 6, at(2 * HOUR)),
     "Regenerating is paused for today because of high demand. Try again in about 22 hours.",
   );
+});
+
+async function build(store: ReturnType<typeof createMemoryUsageStore>, userId: number, now: Date) {
+  try {
+    await enforceUsageLimits(tasteBuildWindows(userId), store, now);
+    return "ok";
+  } catch (error) {
+    assert.ok(error instanceof TRPCError);
+    assert.equal(error.code, "TOO_MANY_REQUESTS");
+    return error.message;
+  }
+}
+
+test("taste profile build limits are the documented ones", () => {
+  assert.deepEqual(TASTE_BUILD_LIMITS, { perUserPer10Minutes: 1, perUserPerDay: 3 });
+});
+
+test("a second taste profile build within 10 minutes is refused, and allowed after", async () => {
+  const store = createMemoryUsageStore();
+  assert.equal(await build(store, 7, at(0)), "ok");
+  assert.equal(
+    await build(store, 7, at(4 * MINUTE)),
+    "Your taste profile couldn't be built a moment ago. It will try again in about 6 minutes.",
+  );
+  assert.equal(await build(store, 7, at(10 * MINUTE)), "ok");
+});
+
+test("the 4th taste profile build in a day is refused until the day window has passed", async () => {
+  const store = createMemoryUsageStore();
+  for (let i = 0; i < TASTE_BUILD_LIMITS.perUserPerDay; i++) {
+    assert.equal(await build(store, 7, at(i * 15 * MINUTE)), "ok");
+  }
+  assert.equal(
+    await build(store, 7, at(3 * HOUR)),
+    "Your taste profile couldn't be built today. It will try again in about 21 hours.",
+  );
+  assert.equal(await build(store, 7, at(24 * HOUR)), "ok");
+});
+
+test("taste profile builds keep their own per-person counts", async () => {
+  const store = createMemoryUsageStore();
+  assert.equal(await build(store, 7, at(0)), "ok");
+  assert.equal(await ask(store, 7, at(1_000)), "ok");
+  assert.equal(await enforceUsageLimits(regenerateTasteWindows(7), store, at(2_000)), undefined);
+  assert.equal(store.rows.get("tasteBuild:user:7:10min")?.count, 1);
+  assert.equal(store.rows.get("askAi:user:7:minute")?.count, 1);
+  assert.equal(store.rows.get("regenTaste:user:7:minute")?.count, 1);
+});
+
+test("taste profile builds count toward the shared site-wide daily cap", async () => {
+  const store = createMemoryUsageStore();
+  store.rows.set("askAi:all:day", { count: ASK_AI_LIMITS.allUsersPerDay, windowStart: at(0) });
+  assert.equal(
+    await build(store, 9, at(HOUR)),
+    "Taste profiles are paused for today because of high demand. Try again in about 23 hours.",
+  );
+  assert.ok(tasteBuildWindows(9).some((w) => w.key === "askAi:all:day"));
 });
 
 test("wait times read naturally", () => {
