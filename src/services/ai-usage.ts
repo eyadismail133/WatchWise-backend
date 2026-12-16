@@ -1,8 +1,9 @@
 import { TRPCError } from "@trpc/server";
 
 /**
- * Usage limits for the model calls: the Ask box (`movie.askAi`) and the taste
- * profile's Regenerate button (`movie.regenerateTasteProfile`). Every call is one paid model
+ * Usage limits for the model calls: the Ask box (`movie.askAi`), the taste
+ * profile's Regenerate button (`movie.regenerateTasteProfile`) and the
+ * automatic taste profile build on page load (`movie.getAiTasteProfile`). Every call is one paid model
  * call, so counts live in the database (`ai_usage` table): on Vercel each
  * serverless instance has its own memory, and an in-memory counter (like
  * `rateLimitedProcedure`) would reset on every cold start.
@@ -34,17 +35,32 @@ export const REGENERATE_TASTE_LIMITS = {
 } as const;
 
 /**
- * The site-wide daily backstop is shared by every model call (Ask box and
- * Regenerate), so the total bill has one cap. The key keeps its original name
+ * The automatic taste profile build (`movie.getAiTasteProfile`). A built
+ * profile is saved for 7 days, so this only counts when there is no fresh
+ * saved profile and the model is about to be asked. A failed build is not
+ * saved, so the short window doubles as the cooldown after a failure: page
+ * loads in the next 10 minutes don't ask the model again.
+ */
+export const TASTE_BUILD_LIMITS = {
+  /** One build, then wait: also the cooldown after a failed build. */
+  perUserPer10Minutes: 1,
+  /** A person needs about one build a week; this leaves room for a few failures. */
+  perUserPerDay: 3,
+} as const;
+
+/**
+ * The site-wide daily backstop is shared by every model call (Ask box,
+ * Regenerate and the taste profile build), so the total bill has one cap. The key keeps its original name
  * so the count already running in production carries on.
  */
 export const SITE_AI_DAY_KEY = "askAi:all:day";
 
 const MINUTE_MS = 60_000;
+const TEN_MINUTES_MS = 10 * MINUTE_MS;
 const DAY_MS = 24 * 60 * 60_000;
 
-export type UsageScope = "user-minute" | "user-day" | "all-day";
-export type AiFeature = "askAi" | "regenerateTaste";
+export type UsageScope = "user-minute" | "user-cooldown" | "user-day" | "all-day";
+export type AiFeature = "askAi" | "regenerateTaste" | "tasteBuild";
 
 export interface UsageWindow {
   feature: AiFeature;
@@ -83,6 +99,14 @@ export function regenerateTasteWindows(userId: number): UsageWindow[] {
   ];
 }
 
+export function tasteBuildWindows(userId: number): UsageWindow[] {
+  return [
+    { feature: "tasteBuild", scope: "user-cooldown", key: `tasteBuild:user:${userId}:10min`, windowMs: TEN_MINUTES_MS, max: TASTE_BUILD_LIMITS.perUserPer10Minutes },
+    { feature: "tasteBuild", scope: "user-day", key: `tasteBuild:user:${userId}:day`, windowMs: DAY_MS, max: TASTE_BUILD_LIMITS.perUserPerDay },
+    { feature: "tasteBuild", scope: "all-day", key: SITE_AI_DAY_KEY, windowMs: DAY_MS, max: ASK_AI_LIMITS.allUsersPerDay },
+  ];
+}
+
 /** "about 3 hours", "about 25 minutes", "20 seconds" */
 export function describeWait(ms: number): string {
   const seconds = Math.max(1, Math.ceil(ms / 1000));
@@ -95,9 +119,21 @@ export function describeWait(ms: number): string {
 
 export function limitMessage(window: UsageWindow, retryAfterMs: number): string {
   const wait = describeWait(retryAfterMs);
+  if (window.feature === "tasteBuild") {
+    switch (window.scope) {
+      case "user-minute":
+      case "user-cooldown":
+        return `Your taste profile couldn't be built a moment ago. It will try again in ${wait}.`;
+      case "user-day":
+        return `Your taste profile couldn't be built today. It will try again in ${wait}.`;
+      case "all-day":
+        return `Taste profiles are paused for today because of high demand. Try again in ${wait}.`;
+    }
+  }
   if (window.feature === "regenerateTaste") {
     switch (window.scope) {
       case "user-minute":
+      case "user-cooldown":
         return `Your taste profile was just regenerated. Try again in ${wait}.`;
       case "user-day":
         return `You've regenerated your taste profile ${window.max} times today. You can do it again in ${wait}.`;
@@ -107,6 +143,7 @@ export function limitMessage(window: UsageWindow, retryAfterMs: number): string 
   }
   switch (window.scope) {
     case "user-minute":
+    case "user-cooldown":
       return `You're asking a little fast. Try again in ${wait}.`;
     case "user-day":
       return `You've used your ${window.max} AI picks for today. You can ask again in ${wait}.`;
@@ -189,4 +226,8 @@ export function enforceAskAiLimit(userId: number, now: Date = new Date()): Promi
 
 export function enforceRegenerateTasteLimit(userId: number, now: Date = new Date()): Promise<void> {
   return enforceUsageLimits(regenerateTasteWindows(userId), activeStore, now);
+}
+
+export function enforceTasteBuildLimit(userId: number, now: Date = new Date()): Promise<void> {
+  return enforceUsageLimits(tasteBuildWindows(userId), activeStore, now);
 }

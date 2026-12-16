@@ -762,4 +762,40 @@ its columns are unchanged.
 
 Not limited yet: `getAiTasteProfile` calls the model only when there is no
 fresh cached profile (7 days), but a failed model reply is not cached, so a
-page load after a failure calls the model again.
+page load after a failure calls the model again. (Limited since 2026-12-16,
+see below.)
+
+## Taste profile build limit: 2026-12-16
+
+`movie.getAiTasteProfile` (opening the taste profile page) asks the model
+whenever there is no fresh saved profile (7 days). It had no usage count, and a
+failed build is not saved, so every page load after a failure asked the model
+again (twice per load, with the frontend's one retry). It now counts each
+build in the same `ai_usage` table, through `enforceTasteBuildLimit`:
+
+| Limit | Value | Why |
+| --- | --- | --- |
+| per person, per 10 minutes | 1 | also the cooldown after a failed build |
+| per person, per day | 3 | about one build a week is normal; room for a few failures |
+| whole site, per day | 1,000, shared with the Ask box and Regenerate | one cap on the total bill |
+
+The count runs only when a build is about to happen: after the saved profile
+and the person's saved titles are read (a fresh saved profile, or no saved
+titles, never counts), and before the TMDB lookups and the model call. Keys
+are `tasteBuild:user:<id>:10min` and `tasteBuild:user:<id>:day`; the site-wide
+key is the shared `SITE_AI_DAY_KEY`. When the limit refuses, or the model
+fails, an older saved profile (past 7 days) is returned as it is. With no
+saved profile, a refusal throws `TOO_MANY_REQUESTS` ("Your taste profile
+couldn't be built a moment ago. It will try again in about 6 minutes.") and a
+model failure throws `INTERNAL_SERVER_ERROR` with a message the page can show.
+If every TMDB lookup fails, a counted build ends without asking the model
+(rare). No schema change and no migration. The limits are constants in
+`TASTE_BUILD_LIMITS`.
+
+Checks: `npx tsc --noEmit`, `npm run build`, `npm test` 111/111 (new
+`test/taste-build-limit.test.ts`: no second model call after a failure, the
+older profile kept, fresh profiles and people with no titles not counted, a
+successful build counted once and saved; new window tests in
+`test/ai-usage.test.ts`), `npx prisma validate`, `npm run contract:check`
+after regenerating the frontend snapshot (source hash only, no type change).
+`npm run test:ai-usage` not run: the SQL is unchanged.

@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { router, publicProcedure, protectedProcedure } from "../trpc.js";
 
 import prisma from "../../lib/prisma.js";
 import { computePickMatch } from "../services/pick-match.js";
-import { enforceAskAiLimit, enforceRegenerateTasteLimit } from "../services/ai-usage.js";
+import { enforceAskAiLimit, enforceRegenerateTasteLimit, enforceTasteBuildLimit } from "../services/ai-usage.js";
 
 import {
   discoverAdvanced,
@@ -522,27 +523,32 @@ export const movieRouter = router({
       where: { userId: ctx.userId },
     });
 
+    // The saved AI profile, fresh or not. An older one is still shown when a
+    // new build is refused by the usage limit or the model fails.
+    const saved: AiTasteResult | null =
+      cached?.aiSummary && cached.narrativeScore !== null
+        ? {
+            narrative: cached.narrativeScore ?? 50,
+            visual: cached.visualScore ?? 50,
+            emotional: cached.emotionalScore ?? 50,
+            pacing: cached.pacingScore ?? 50,
+            era: cached.eraScore ?? 50,
+            breadth: cached.genreBreadthScore ?? 50,
+            topGenres: (cached.favoriteGenres as string[] | null) ?? [],
+            topMoods: (cached.favoriteMoods as string[] | null) ?? [],
+            personality:
+              (cached.dislikedPatterns as { personality?: string } | null)
+                ?.personality ?? "Cinema Wanderer",
+            summary: cached.aiSummary,
+          }
+        : null;
+
     // Return cache if fresh and has AI scores
-    if (cached?.aiSummary && cached.narrativeScore !== null) {
+    if (saved && cached) {
       const age =
         (Date.now() - new Date(cached.updatedAt).getTime()) /
         (1000 * 60 * 60 * 24);
-      if (age < CACHE_DAYS) {
-        return {
-          narrative: cached.narrativeScore ?? 50,
-          visual: cached.visualScore ?? 50,
-          emotional: cached.emotionalScore ?? 50,
-          pacing: cached.pacingScore ?? 50,
-          era: cached.eraScore ?? 50,
-          breadth: cached.genreBreadthScore ?? 50,
-          topGenres: (cached.favoriteGenres as string[] | null) ?? [],
-          topMoods: (cached.favoriteMoods as string[] | null) ?? [],
-          personality:
-            (cached.dislikedPatterns as { personality?: string } | null)
-              ?.personality ?? "Cinema Wanderer",
-          summary: cached.aiSummary,
-        } satisfies AiTasteResult;
-      }
+      if (age < CACHE_DAYS) return saved;
     }
 
     // Build activity context
@@ -558,6 +564,22 @@ export const movieRouter = router({
         orderBy: { createdAt: "desc" },
       }),
     ]);
+
+    // A build is about to ask the model: count it first, before the title
+    // lookups. A failed build is not saved, so this short window is also the
+    // cooldown that stops page loads from asking again straight after a
+    // failure. People with no saved titles never reach the model and are not
+    // counted. Over the limit, an older saved profile is shown instead.
+    if (watchlist.length + favorites.length > 0) {
+      try {
+        await enforceTasteBuildLimit(ctx.userId);
+      } catch (error) {
+        if (saved && error instanceof TRPCError && error.code === "TOO_MANY_REQUESTS") {
+          return saved;
+        }
+        throw error;
+      }
+    }
 
     const favoriteSet = new Set(
       favorites.map((f) => `${f.tmdbId}-${f.mediaType}`),
@@ -612,7 +634,19 @@ export const movieRouter = router({
       } satisfies AiTasteResult;
     }
 
-    const result = await getAiTasteProfile(activity);
+    let result: AiTasteResult;
+    try {
+      result = await getAiTasteProfile(activity);
+    } catch (error) {
+      // Keep showing the older saved profile; the build is tried again once
+      // the cooldown above has passed.
+      if (saved) return saved;
+      throw new TRPCError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: "Your taste profile couldn't be built just now. It will try again in about 10 minutes.",
+        cause: error,
+      });
+    }
 
     // Persist to cache
     await prisma.tasteProfile.upsert({

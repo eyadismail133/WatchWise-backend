@@ -218,3 +218,11 @@ before the code deploy, with the user's explicit approval.
 `SITE_AI_DAY_KEY`). Give each new feature its own per-person keys and its own
 messages via `UsageWindow.feature`; share only the site-wide window. Count
 before the procedure changes any saved data. Checks are recorded in README.
+
+2026-12-16: `getAiTasteProfile` now counts through `enforceTasteBuildLimit`
+(own per-person keys, shared site-wide key). It is the one exception to
+"count before any database read": it reads the saved profile and the saved
+titles first, so page loads that need no model call are never counted. A
+procedure that asks the model on its own (not on a press) must also stop
+retrying straight after a failure; here the short per-person window is that
+cooldown. Checks are recorded in README.
