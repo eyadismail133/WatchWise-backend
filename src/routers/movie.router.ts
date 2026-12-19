@@ -63,6 +63,9 @@ const pageInput = z.number().int().min(1).max(500).optional();
 const idInput = z.number().int().positive();
 const yearInput = z.number().int().min(1870).max(2100);
 
+const REGENERATE_FAILED_MESSAGE =
+  "Your taste profile couldn't be regenerated just now. Your current profile is kept.";
+
 export const movieRouter = router({
   discoverMovie: publicProcedure
     .input(discoverInput.optional())
@@ -681,17 +684,11 @@ export const movieRouter = router({
     return result;
   }),
 
-  // Force-regenerate the AI taste profile (clears cache)
+  // Force-regenerate the AI taste profile. The saved profile is only
+  // replaced once a new one has been built, so a failed Regenerate keeps it.
   regenerateTasteProfile: protectedProcedure.mutation(async ({ ctx }) => {
     // Count first: over the limit, the saved profile must stay as it is.
     await enforceRegenerateTasteLimit(ctx.userId);
-
-    // Clear the cached AI summary to force recompute on next getAiTasteProfile call
-    await prisma.tasteProfile.upsert({
-      where: { userId: ctx.userId },
-      create: { userId: ctx.userId, aiSummary: null, narrativeScore: null },
-      update: { aiSummary: null, narrativeScore: null },
-    });
 
     // Build fresh activity context
     const [watchlist, favorites] = await Promise.all([
@@ -745,6 +742,20 @@ export const movieRouter = router({
     );
 
     if (activity.length === 0) {
+      // Titles are saved but none could be looked up (the film database is
+      // down): that is a failure, so the saved profile stays as it is.
+      if (watchlist.length + favorites.length > 0) {
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: REGENERATE_FAILED_MESSAGE,
+        });
+      }
+      // No saved titles at all: there is nothing to build from, so the old
+      // AI summary is cleared, as before.
+      await prisma.tasteProfile.updateMany({
+        where: { userId: ctx.userId },
+        data: { aiSummary: null, narrativeScore: null },
+      });
       return {
         narrative: 50,
         visual: 50,
@@ -760,22 +771,35 @@ export const movieRouter = router({
       } satisfies AiTasteResult;
     }
 
-    const result = await getAiTasteProfile(activity);
+    let result: AiTasteResult;
+    try {
+      result = await getAiTasteProfile(activity);
+    } catch (error) {
+      // Nothing has been written yet, so the saved profile is untouched.
+      throw new TRPCError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: REGENERATE_FAILED_MESSAGE,
+        cause: error,
+      });
+    }
 
-    await prisma.tasteProfile.update({
+    const scores = {
+      narrativeScore: result.narrative,
+      visualScore: result.visual,
+      emotionalScore: result.emotional,
+      pacingScore: result.pacing,
+      eraScore: result.era,
+      genreBreadthScore: result.breadth,
+      favoriteGenres: result.topGenres,
+      favoriteMoods: result.topMoods,
+      aiSummary: result.summary,
+      dislikedPatterns: { personality: result.personality },
+    };
+    // Only now is the old profile replaced, in one write.
+    await prisma.tasteProfile.upsert({
       where: { userId: ctx.userId },
-      data: {
-        narrativeScore: result.narrative,
-        visualScore: result.visual,
-        emotionalScore: result.emotional,
-        pacingScore: result.pacing,
-        eraScore: result.era,
-        genreBreadthScore: result.breadth,
-        favoriteGenres: result.topGenres,
-        favoriteMoods: result.topMoods,
-        aiSummary: result.summary,
-        dislikedPatterns: { personality: result.personality },
-      },
+      create: { userId: ctx.userId, ...scores },
+      update: scores,
     });
 
     return result;
